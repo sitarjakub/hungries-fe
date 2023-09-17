@@ -1,7 +1,7 @@
 import { FC } from "react"
-import { Login } from "../pages/auth/Login"
-import { Register } from "../pages/auth/Register"
-import { Homepage } from "../pages/Homepage"
+import { Login } from "@/pages/auth/Login"
+import { Register } from "@/pages/auth/Register"
+import { Homepage } from "@/pages/Homepage"
 
 interface PublicRoute {
     path: string
@@ -9,7 +9,7 @@ interface PublicRoute {
 }
 
 export const publicRoutes: PublicRoute[] = [
-    { path: '', element: Homepage },
+    { path: '/', element: Homepage },
     { path: 'login', element: Login},
     { path: 'register', element: Register},
 ]

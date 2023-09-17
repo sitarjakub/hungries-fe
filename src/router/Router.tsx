@@ -1,6 +1,8 @@
+import '@/styles/globals.css'
 import { BrowserRouter, Route, Routes } from "react-router-dom"
-import { publicRoutes } from "./public-routes"
-import { AuthHOC } from "./components/AuthHOC"
+import { publicRoutes } from "@/router/public-routes"
+import { AuthHOC } from "@/router/components/AuthHOC"
+import { Toaster } from "@/components/ui/toaster"
 
 export const Router = () => {
     return(
@@ -13,6 +15,7 @@ export const Router = () => {
                     )
                 })}
             </Routes>
+            <Toaster />
         </BrowserRouter>
     )
 }
