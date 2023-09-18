@@ -1,14 +1,9 @@
-import { FC } from "react"
 import { Login } from "@/pages/auth/Login"
 import { Register } from "@/pages/auth/Register"
 import { Homepage } from "@/pages/Homepage"
+import { IRoute } from "@/router/router.interface"
 
-interface PublicRoute {
-    path: string
-    element: FC
-}
-
-export const publicRoutes: PublicRoute[] = [
+export const publicRoutes: IRoute[] = [
     { path: '/', element: Homepage },
     { path: 'login', element: Login},
     { path: 'register', element: Register},

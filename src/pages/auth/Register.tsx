@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { createUserWithEmailAndPassword } from "firebase/auth"
-import { auth } from "@/services/firebase"
+import { auth, db } from "@/services/firebase"
 import { SubmitHandler, useForm } from "react-hook-form"
 import { useToast } from "@/components/ui/use-toast"
 import { useNavigate } from "react-router-dom"
@@ -8,6 +8,7 @@ import { useAppSelector } from "@/redux/store"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
+import { doc, setDoc } from "firebase/firestore"
 
 interface Credentials {
     email: string
@@ -26,12 +27,26 @@ export const Register = () => {
         if(data.password === data.repeatPassword){
             setLoading(true)
             createUserWithEmailAndPassword(auth, data.email, data.password)
+                .then(user => {
+                    setDoc(doc(db, "users", user.user.uid), {
+                        email: data.email,
+                        posts: []
+                    })
+                        .then(() => {
+                            toast({ title: "Successfully registered" })
+                        })
+                        .catch(err => {
+                            toast({ title: err.message ?? "Server error" })
+                        })
+                        .finally(() => {
+                            setLoading(false)
+                        })
+                })
                 .catch(err => {
                     toast({title: err.message ?? "Server error"})
-                })
-                .finally(() => {
                     setLoading(false)
                 })
+                
         }else{
             toast({title: "Passwords don't match"})
         }
