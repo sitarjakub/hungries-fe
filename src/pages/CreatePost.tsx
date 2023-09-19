@@ -7,11 +7,13 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { addDoc, arrayUnion, collection, doc, updateDoc } from "firebase/firestore"
-import { auth, db } from "../services/firebase"
+import { auth, db, storage } from "@/services/firebase"
+import { ref, uploadBytes } from "firebase/storage"
 
 interface PostData {
     name: string
     description: string
+    picture: FileList
     ingredient: string
 }
 
@@ -25,18 +27,44 @@ export const CreatePost = () => {
     const [loading, setLoading] = useState<boolean>(false)
 
     const onSubmit: SubmitHandler<PostData> = async (data) => {
-        const userId = auth.currentUser?.uid ?? false
-        if(userId){
+        const user = auth.currentUser ?? false
+        if(user){
             setLoading(true)
-            
+
             addDoc(collection(db, "posts"), {
                 name: data.name,
+                author: {
+                    id: user.uid,
+                    email: user.email
+                },
                 description: data.description,
                 ingredients: ingredients
             })
-                .then(docRef => {
-                    const washingtonRef = doc(db, "users", userId)
-                    updateDoc(washingtonRef, {
+                .then(async (docRef) => {
+                    if(data.picture.length > 0){
+                        const storageRef = ref(storage, `${user.uid}/${docRef.id}`);
+                        await uploadBytes(storageRef, data.picture[0])
+                            .then(uploadResult => {
+                                updateDoc(docRef, {
+                                    image: uploadResult.ref.fullPath
+                                })
+                                    .catch(err => {
+                                        toast({
+                                            title: err.message ?? "Server error",
+                                            variant: 'destructive',
+                                        })
+                                    })
+                            })
+                            .catch(err => {
+                                toast({
+                                    title: err.message ?? "Server error",
+                                    variant: 'destructive',
+                                })
+                            })
+                    }
+
+                    const userRef = doc(db, "users", user.uid)
+                    updateDoc(userRef, {
                         posts: arrayUnion(docRef.id)
                     })
                         .then(() => {
@@ -83,6 +111,8 @@ export const CreatePost = () => {
                 <Input {...register("name")} placeholder="Name..." className="mb-4" />
                 <Label>Description</Label>
                 <Textarea {...register("description")} placeholder="Description..." className="mb-4" />
+                <Label>Picture</Label>
+                <Input {...register("picture")} type="file" multiple={false} />
                 <Label>Ingredients</Label>
                 <div className="flex items-center">
                     <Input {...register("ingredient")} placeholder="Ingredient..." className="rounded-r-none" />

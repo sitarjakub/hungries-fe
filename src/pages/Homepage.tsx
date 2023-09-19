@@ -1,9 +1,14 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { SubmitHandler, useForm } from "react-hook-form"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { useToast } from "@/components/ui/use-toast"
+import { collection, getDocs, limit, query, where } from "firebase/firestore"
+import { db } from "@/services/firebase"
+import { Post } from "@/services/posts/posts.interface"
+import { SearchedPost } from "@/components/ui/post/SearchedPost"
+import { SkeletonPost } from "@/components/ui/post/SkeletonPost"
 
 export const Homepage = () => {
     const [ingredients, setIngredients] = useState<string[]>([])
@@ -11,11 +16,15 @@ export const Homepage = () => {
     const { toast } = useToast()
     const { register, handleSubmit, reset } = useForm<{ingredient: string}>()
 
+    const [posts, setPosts] = useState<Post[]>([])
+
     const onSubmit: SubmitHandler<{ingredient: string}> = async (data) => {
-        if(ingredients.includes(data.ingredient)){
+        const loweredIngredient = data.ingredient.toLowerCase()
+
+        if(ingredients.includes(loweredIngredient)){
             toast({ title: "Ingredient already included" })
         }else{
-            setIngredients(prev => [...prev, data.ingredient])
+            setIngredients(prev => [...prev, loweredIngredient])
             reset()
         }
     }
@@ -25,8 +34,35 @@ export const Homepage = () => {
         setIngredients(newIngredients)
     }
 
+    useEffect(() => {
+        const q = ingredients.length > 0 ?
+            query(collection(db, "posts"), where("ingredients", "array-contains-any", ingredients)) :
+            query(collection(db, "posts"), limit(3))
+
+        getDocs(q)
+            .then(result => {
+                setPosts([])
+                if(result.empty){
+                    toast({ title: "Nothing found" })
+                }else{
+                    result.forEach(doc => {
+                        setPosts(prev => [
+                            ...prev,
+                            {
+                                id: doc.id,
+                                ...doc.data()
+                            } as Post
+                        ])
+                    })
+                }
+            })
+            .catch(err => {
+                toast({ title: err.message ?? "Server error" })
+            })
+    }, [ingredients])
+
     return(
-        <div className="flex flex-col h-full justify-center w-2/3 mx-auto">
+        <div className="flex flex-col h-full justify-center w-2/3 mx-auto py-[100px]">
             <h1 className="text-center text-4xl mb-10">Hungries</h1>
 
             <form onSubmit={handleSubmit(onSubmit)}>
@@ -46,6 +82,19 @@ export const Homepage = () => {
                     })}
                 </div>
             )}
+
+            
+            <div className="flex flex-col w-full gap-8 mt-10">
+                {posts.length > 0 ? (
+                    posts.map(post => {
+                        return <SearchedPost post={post} key={post.id} />
+                    })
+                ) : (
+                    [...Array(3)].map((x) =>
+                        <SkeletonPost key={x} />
+                    )
+                )}
+            </div>
         </div>
     )
 }
