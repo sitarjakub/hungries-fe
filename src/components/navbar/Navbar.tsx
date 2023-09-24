@@ -1,15 +1,14 @@
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { Avatar, AvatarImage } from "@/components/ui/avatar"
-import { useAppSelector } from "@/redux/store"
+import { Avatar } from "@/components/ui/avatar"
 import { auth } from "@/services/firebase"
 import { useNavigate } from "react-router-dom"
 import { useToast } from "@/components/ui/use-toast"
 import { NavbarLink } from "@/components/navbar/NavbarLink"
+import { useAppSelector } from "@/redux/store"
 
-export const Navbar = () => {
-    const userId = useAppSelector(state => state.user.id)
+export const Navbar = () => {    
+    const currentUser = useAppSelector(state => state.user)
     const navigate = useNavigate()
-    
     const { toast } = useToast()
 
     const handleLogout = () => {                
@@ -27,12 +26,15 @@ export const Navbar = () => {
         <div className="fixed top-0 right-5 flex gap-10 justify-end p-2 bg-white">
             <NavbarLink path="/" title="Home" />
             <NavbarLink path="/explore" title="Explore" />
-            {userId !== undefined ? (
+            {currentUser !== null ? (
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                        <Avatar className="h-8 w-8 cursor-pointer">
-                            <AvatarImage src="/src/assets/avatar.svg" alt="Profile picture" />
-                        </Avatar>
+                        <Avatar
+                            className="h-8 w-8 cursor-pointer"
+                            style={{
+                                backgroundImage: `url(${currentUser.profilePic !== undefined ? currentUser.profilePic : "/src/assets/avatar.svg"})`
+                            }}
+                        />
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-[160px]">
                         <DropdownMenuItem onClick={() => navigate('/profile')}>Profile</DropdownMenuItem>

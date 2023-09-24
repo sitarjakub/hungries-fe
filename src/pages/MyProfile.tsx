@@ -1,21 +1,24 @@
 import { ChangeEvent, useEffect, useState } from "react"
-import { Post } from "@/services/posts/posts.interface"
-import { SearchedPost } from "@/components/ui/post/SearchedPost"
+import { IPost } from "@/services/posts/posts.interface"
+import { Post } from "@/components/ui/post/Post"
 import { SkeletonPost } from "@/components/ui/skeletons/SkeletonPost"
-import { auth, db, storage } from "@/services/firebase"
+import { db, storage } from "@/services/firebase"
 import { useNavigate } from "react-router-dom"
 import { IUser } from "@/services/users/users.interface"
 import { collection, doc, getDoc, getDocs, query, updateDoc, where } from "firebase/firestore"
 import { toast } from "@/components/ui/use-toast"
-import { Skeleton } from "@/components/ui/skeleton"
 import { getDownloadURL, ref, uploadBytes } from "firebase/storage"
 import { Avatar } from "@/components/ui/avatar"
 import { SkeletonProfile } from "@/components/ui/skeletons/SkeletonProfile"
+import { Button } from "@/components/ui/button"
+import { useAppDispatch, useAppSelector } from "@/redux/store"
+import { setCurrentUser } from "../redux/user/userSlice"
 
-export const Profile = () => {
-    const [posts, setPosts] = useState<Post[]>([])
+export const MyProfile = () => {
+    const currentUser = useAppSelector(state => state.user)
+    const dispatch = useAppDispatch()
+    const [posts, setPosts] = useState<IPost[]>([])
     const [user, setUser] = useState<IUser | undefined>()
-    const [profilePic, setProfilePic] = useState<string | undefined>()
     const navigate = useNavigate()
 
     const uploadProfilePic = (e: ChangeEvent<HTMLInputElement>) => {
@@ -29,22 +32,35 @@ export const Profile = () => {
                             profilePic: uploadResult.ref.fullPath
                         })
                             .then(() => {
-                                setUser(prev => {
-                                    if(prev === undefined){
-                                        toast({
-                                            title: "Server error",
-                                            variant: 'destructive',
-                                        })
+                                getDownloadURL(ref(storage, uploadResult.ref.fullPath))
+                                    .then((imageUrl) => {
+                                        dispatch(setCurrentUser({
+                                            ...currentUser,
+                                            profilePic: imageUrl
+                                        }))
                                         
-                                        return undefined
-                                    }else{
-                                        return {
-                                            ...prev,
-                                            profilePic: uploadResult.ref.fullPath
-                                        }                                    
-                                    }
-
-                                })
+                                        setUser(prev => {
+                                            if(prev === undefined){
+                                                toast({
+                                                    title: "Server error",
+                                                    variant: 'destructive',
+                                                })
+                                                
+                                                return undefined
+                                            }else{
+                                                return {
+                                                    ...prev,
+                                                    profilePic: uploadResult.ref.fullPath
+                                                }                                    
+                                            }
+                                        })
+                                    })
+                                    .catch(err => {
+                                        toast({
+                                            title: "Reload required",
+                                            description: err.message ?? "Image uploaded"
+                                        })
+                                    })
                             })
                             .catch(err => {
                                 toast({
@@ -66,10 +82,9 @@ export const Profile = () => {
     }
 
     useEffect(() => {
-        const userId = auth.currentUser?.uid
-        if(userId === undefined) navigate('/')
+        if(currentUser.id === undefined) navigate('/')
         else {
-            const userRef = doc(db, "users", userId)
+            const userRef = doc(db, "users", currentUser.id)
             getDoc(userRef)
                 .then(newUser => {
                     const newUserData = {
@@ -77,12 +92,6 @@ export const Profile = () => {
                         ...newUser.data()
                     } as IUser
                     setUser(newUserData)
-                    if(newUserData.profilePic !== undefined){
-                        getDownloadURL(ref(storage, newUserData.profilePic))
-                            .then((imageUrl) => {
-                                setProfilePic(imageUrl)
-                            })
-                    }
                 })
                 .catch(err => {
                     toast({
@@ -91,7 +100,7 @@ export const Profile = () => {
                     })
                 })
             
-            const q = query(collection(db, "posts"), where("author.id", "==", userId))
+            const q = query(collection(db, "posts"), where("author.id", "==", currentUser.id))
             getDocs(q)
                 .then(result => {
                     setPosts([])
@@ -104,7 +113,7 @@ export const Profile = () => {
                                 {
                                     id: doc.id,
                                     ...doc.data()
-                                } as Post
+                                } as IPost
                             ])
                         })
                     }
@@ -119,16 +128,23 @@ export const Profile = () => {
         <div className="flex flex-col h-full justify-center w-2/3 mx-auto py-[100px]">
             {user !== undefined ? (
                 <div className="flex items-center gap-3 mb-10">
-                    {profilePic !== undefined ? (
-                        <Avatar className="h-16 w-16" style={{ backgroundImage: `url(${profilePic})` }} />
-                    ) : (
-                        <>
-                            <input id="uploadProfilePicInput" type="file" style={{ display: 'none' }} onChange={e => uploadProfilePic(e)} multiple={false} />
-                            <Skeleton className="h-16 w-16 rounded-full" onClick={() => {
+                    <div>
+                        <input id="uploadProfilePicInput" type="file" style={{ display: 'none' }} onChange={e => uploadProfilePic(e)} multiple={false} />
+                        <Button
+                            variant={"ghost"}
+                            onClick={() => {
                                 document.getElementById('uploadProfilePicInput')?.click()
-                            }} />
-                        </>
-                    )}
+                            }}
+                        >
+                            <Avatar
+                                className="h-16 w-16"
+                                style={{
+                                    backgroundImage: `url(${currentUser.profilePic !== undefined ? currentUser.profilePic : "/src/assets/avatar.svg"})`
+                                }}
+                            />
+                        </Button>
+                    </div>
+                    
                     <div>
                         <p className="text-xl">{user.email}</p>
                     </div>
@@ -137,7 +153,7 @@ export const Profile = () => {
             <div className="flex flex-col w-full gap-8 mt-10">
                 {posts.length > 0 ? (
                     posts.map(post => {
-                        return <SearchedPost post={post} key={post.id} />
+                        return <Post post={post} key={post.id} />
                     })
                 ) : (
                     [...Array(3)].map((x, i) =>

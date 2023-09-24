@@ -3,11 +3,12 @@ interface Author {
     email: string
 }
 
-export interface Post {
+export interface IPost {
     id: string
     name: string
     author: Author
     image?: string
     description?: string
     ingredients: string[]
+    likes: string[]
 }

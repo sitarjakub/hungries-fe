@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button"
 import { useToast } from "@/components/ui/use-toast"
 import { collection, getDocs, limit, query, where } from "firebase/firestore"
 import { db } from "@/services/firebase"
-import { Post } from "@/services/posts/posts.interface"
-import { SearchedPost } from "@/components/ui/post/SearchedPost"
+import { IPost } from "@/services/posts/posts.interface"
+import { Post } from "@/components/ui/post/Post"
 import { SkeletonPost } from "@/components/ui/skeletons/SkeletonPost"
 
 export const Homepage = () => {
@@ -16,7 +16,7 @@ export const Homepage = () => {
     const { toast } = useToast()
     const { register, handleSubmit, reset } = useForm<{ingredient: string}>()
 
-    const [posts, setPosts] = useState<Post[]>([])
+    const [posts, setPosts] = useState<IPost[]>([])
 
     const onSubmit: SubmitHandler<{ingredient: string}> = async (data) => {
         const loweredIngredient = data.ingredient.toLowerCase()
@@ -51,7 +51,7 @@ export const Homepage = () => {
                             {
                                 id: doc.id,
                                 ...doc.data()
-                            } as Post
+                            } as IPost
                         ])
                     })
                 }
@@ -87,7 +87,7 @@ export const Homepage = () => {
             <div className="flex flex-col w-full gap-8 mt-10">
                 {posts.length > 0 ? (
                     posts.map(post => {
-                        return <SearchedPost post={post} key={post.id} />
+                        return <Post post={post} key={post.id} />
                     })
                 ) : (
                     [...Array(3)].map((x, i) =>

@@ -1,18 +1,43 @@
 import { Navbar } from "@/components/navbar/Navbar"
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "@/services/firebase";
+import { auth, db, storage } from "@/services/firebase";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { removeCurrentUser, setCurrentUser } from "@/redux/user/userSlice";
 import { ComponentType } from "react";
 import { Navigate } from "react-router-dom";
+import { doc, getDoc } from "firebase/firestore";
+import { IUser } from "@/services/users/users.interface";
+import { getDownloadURL, ref } from "firebase/storage";
+import { useToast } from "@/components/ui/use-toast";
 
 export const AuthHOC = (Component: ComponentType, authenticate?: boolean) => {
     const dispatch = useAppDispatch()
     const userId = useAppSelector(state => state.user.id)
+    const { toast } = useToast()
 
     onAuthStateChanged(auth, (user) => {
         if (user) {
-          dispatch(setCurrentUser({ id: user.uid }))
+            const userRef = doc(db, "users", user.uid)
+            getDoc(userRef)
+                .then(newUser => {
+                    const newUserData = newUser.data() as IUser
+                    if(newUserData.profilePic !== undefined){
+                        getDownloadURL(ref(storage, newUserData.profilePic))
+                            .then((imageUrl) => {
+                                dispatch(setCurrentUser({
+                                    id: user.uid,
+                                    profilePic: imageUrl
+                                }))
+                            })
+                    }
+                })
+                .catch(err => {
+                    toast({
+                        title: err.message ?? "Server error",
+                        variant: "destructive"
+                    })
+                })
+            
         } else {
             dispatch(removeCurrentUser())
         }
