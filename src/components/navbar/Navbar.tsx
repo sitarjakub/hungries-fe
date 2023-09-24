@@ -24,13 +24,13 @@ export const Navbar = () => {
     }
 
     return(
-        <div className="fixed top-0 right-5 flex gap-10 justify-end p-2">
+        <div className="fixed top-0 right-5 flex gap-10 justify-end p-2 bg-white">
             <NavbarLink path="/" title="Home" />
             <NavbarLink path="/explore" title="Explore" />
             {userId !== undefined ? (
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                        <Avatar className="h-8 w-8">
+                        <Avatar className="h-8 w-8 cursor-pointer">
                             <AvatarImage src="/src/assets/avatar.svg" alt="Profile picture" />
                         </Avatar>
                     </DropdownMenuTrigger>

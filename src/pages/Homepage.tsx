@@ -8,7 +8,7 @@ import { collection, getDocs, limit, query, where } from "firebase/firestore"
 import { db } from "@/services/firebase"
 import { Post } from "@/services/posts/posts.interface"
 import { SearchedPost } from "@/components/ui/post/SearchedPost"
-import { SkeletonPost } from "@/components/ui/post/SkeletonPost"
+import { SkeletonPost } from "@/components/ui/skeletons/SkeletonPost"
 
 export const Homepage = () => {
     const [ingredients, setIngredients] = useState<string[]>([])
@@ -37,7 +37,7 @@ export const Homepage = () => {
     useEffect(() => {
         const q = ingredients.length > 0 ?
             query(collection(db, "posts"), where("ingredients", "array-contains-any", ingredients)) :
-            query(collection(db, "posts"), limit(3))
+            query(collection(db, "posts"), limit(10))
 
         getDocs(q)
             .then(result => {
@@ -90,8 +90,8 @@ export const Homepage = () => {
                         return <SearchedPost post={post} key={post.id} />
                     })
                 ) : (
-                    [...Array(3)].map((x) =>
-                        <SkeletonPost key={x} />
+                    [...Array(3)].map((x, i) =>
+                        <SkeletonPost key={i} />
                     )
                 )}
             </div>

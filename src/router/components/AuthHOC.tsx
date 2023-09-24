@@ -20,8 +20,8 @@ export const AuthHOC = (Component: ComponentType, authenticate?: boolean) => {
 
     return (authenticate === true && userId !== undefined) || authenticate !== true ? (
         <div className="w-100 flex min-h-screen">
-            <div className="w-2/5 picnic-img bg-cover"></div>
-            <div className="w-3/5 min-h-screen">
+            <div className="fixed top-0 left-0 overflow-hidden w-2/5 h-screen picnic-img bg-cover"></div>
+            <div className="ml-auto w-3/5 min-h-screen">
                 <Navbar />
                 <Component />
             </div>
