@@ -2,7 +2,7 @@ import { configureStore } from '@reduxjs/toolkit'
 import { rootReducer } from '@/redux/rootReducer'
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux'
 
-export const store =  configureStore({
+export const store = configureStore({
     reducer: rootReducer,
     devTools: true,
 })

@@ -7,7 +7,7 @@ interface User {
 
 const initialState: User = {
     id: undefined,
-    profilePic: undefined
+    profilePic: undefined,
 }
 
 const userSlice = createSlice({
@@ -21,7 +21,7 @@ const userSlice = createSlice({
         removeCurrentUser: (state) => {
             state.id = undefined
             state.profilePic = undefined
-        }
+        },
     },
 })
 

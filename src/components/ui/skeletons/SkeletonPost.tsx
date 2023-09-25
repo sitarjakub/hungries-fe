@@ -1,7 +1,7 @@
-import { Skeleton } from "../skeleton"
+import { Skeleton } from '../skeleton'
 
 export const SkeletonPost = () => {
-    return(
+    return (
         <div className="flex w-full h-[150px] gap-3">
             <Skeleton className="w-2/5 h-full" />
             <div className="w-3/5">
