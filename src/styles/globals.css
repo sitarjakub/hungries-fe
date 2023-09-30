@@ -24,8 +24,16 @@
       font-size: 16px;
     }
   }
-}
 
-.picnic-img {
-  background-image: url("/src/assets/main.jpg");
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+  }
+  
+  .picnic-img {
+    background-image: url("/src/assets/main.jpg");
+  }
 }

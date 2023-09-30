@@ -12,3 +12,8 @@ export interface IPost {
     ingredients: string[]
     likes: string[]
 }
+
+export interface IError {
+    status: 'error'
+    message: string
+}

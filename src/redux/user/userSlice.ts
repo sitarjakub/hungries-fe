@@ -1,8 +1,8 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit'
 
 interface User {
-    id: string | undefined
-    profilePic: string | undefined
+    id?: string
+    profilePic?: string
 }
 
 const initialState: User = {
