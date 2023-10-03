@@ -33,9 +33,9 @@ export const PostDetail = ({ post, updatePosts }: { post: IPost, updatePosts: ()
     }, [openComments, post.image])
 
     return (
-        <DialogContent className="w-2/3 min-h-[500px] max-h-[80vh] bg-white">
+        <DialogContent className="w-2/3 h-[80vh] bg-white">
             {post !== undefined ? (
-                <div className="flex">
+                <div className="flex max-h-[80vh]">
                     {image !== undefined ? (
                         <div
                             className="w-2/5 h-full bg-cover bg-center rounded-l-md"
@@ -46,8 +46,8 @@ export const PostDetail = ({ post, updatePosts }: { post: IPost, updatePosts: ()
                     ) : (
                         <Skeleton className="w-2/5 h-full rounded-md" />
                     )}
-                    <div className="w-3/5 px-5 min-h-full overflow-y-scroll no-scrollbar">
-                        <div className="relative flex flex-col justify-center min-h-full">
+                    <div className="w-3/5 px-5 min-h-full overflow-y-auto no-scrollbar">
+                        <div className="relative flex flex-col justify-center min-h-[80vh] py-16">
                             <h4>{post.name}</h4>
                             {post.ingredients.length > 0 && (
                                 <>
@@ -67,7 +67,7 @@ export const PostDetail = ({ post, updatePosts }: { post: IPost, updatePosts: ()
                                 updatePosts={updatePosts}
                             />
                         </div>
-                        <div ref={commentsRef} className="">
+                        <div ref={commentsRef} className="pb-10">
                             <NewComment ref={newCommentRef} postId={post.id} />
                             <p className='my-3'>Comments</p>
                             <CommentsList comments={post.comments} />
