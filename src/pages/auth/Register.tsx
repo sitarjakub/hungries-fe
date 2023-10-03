@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button/button'
 import { doc, setDoc } from 'firebase/firestore'
 
 interface Credentials {
+    displayName: string,
     email: string
     password: string
     repeatPassword: string
@@ -29,6 +30,7 @@ export const Register = () => {
             createUserWithEmailAndPassword(auth, data.email, data.password)
                 .then((user) => {
                     setDoc(doc(db, 'users', user.user.uid), {
+                        displayName: data.displayName,
                         email: data.email,
                         posts: [],
                     })
@@ -59,6 +61,12 @@ export const Register = () => {
         <div className="flex flex-col h-full justify-center w-2/3 mx-auto">
             <h1 className="font-serif text-center text-4xl mb-10">Register</h1>
             <form onSubmit={handleSubmit(onSubmit)}>
+                <Label>Name</Label>
+                <Input
+                    {...register('displayName')}
+                    placeholder="How shoud we call you?"
+                    className="mb-4"
+                />
                 <Label>Email</Label>
                 <Input
                     {...register('email')}

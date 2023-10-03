@@ -1,6 +1,13 @@
 interface Author {
     id: string
-    email: string
+    displayName: string
+}
+
+export interface IComment {
+    id: string
+    author: Author
+    content: string
+    createdAt: string
 }
 
 export interface IPost {
@@ -11,9 +18,5 @@ export interface IPost {
     description?: string
     ingredients: string[]
     likes: string[]
-}
-
-export interface IError {
-    status: 'error'
-    message: string
+    comments: IComment[]
 }

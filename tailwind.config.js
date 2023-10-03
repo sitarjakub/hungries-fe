@@ -21,8 +21,7 @@ module.exports = {
       colors: {
         'primary': "#963D3D",
         'primary-foreground': "#FFF",
-        'text-secondary': "#666",
-        'light-gray': "#F0F0F0"
+        'text-secondary': "#666"
       },
       borderRadius: {
         lg: "var(--radius)",

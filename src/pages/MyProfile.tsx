@@ -1,7 +1,4 @@
 import { ChangeEvent, useEffect, useState } from 'react'
-import { IPost } from '@/services/posts/posts.interface'
-import { Post } from '@/components/ui/post/Post'
-import { SkeletonPost } from '@/components/ui/skeletons/SkeletonPost'
 import { db, storage } from '@/services/firebase'
 import { useNavigate } from 'react-router-dom'
 import { IUser } from '@/services/users/users.interface'
@@ -9,7 +6,6 @@ import {
     collection,
     doc,
     getDoc,
-    getDocs,
     query,
     updateDoc,
     where,
@@ -21,13 +17,17 @@ import { SkeletonProfile } from '@/components/ui/skeletons/SkeletonProfile'
 import { Button } from '@/components/ui/button/button'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { setCurrentUser } from '@/redux/user/userSlice'
+import { PostList } from '../components/ui/post/PostList'
 
 export const MyProfile = () => {
     const currentUser = useAppSelector((state) => state.user)
     const dispatch = useAppDispatch()
-    const [posts, setPosts] = useState<IPost[]>([])
     const [user, setUser] = useState<IUser | undefined>()
     const navigate = useNavigate()
+    const searchQuery = query(
+        collection(db, 'posts'),
+        where('author.id', '==', currentUser.id)
+    )
 
     const uploadProfilePic = (e: ChangeEvent<HTMLInputElement>) => {
         if (e.target.files?.length === 1) {
@@ -115,34 +115,6 @@ export const MyProfile = () => {
                         variant: 'destructive',
                     })
                 })
-
-            const q = query(
-                collection(db, 'posts'),
-                where('author.id', '==', currentUser.id)
-            )
-            getDocs(q)
-                .then((result) => {
-                    setPosts([])
-                    if (result.empty) {
-                        toast({
-                            title: 'Nothing found',
-                            variant: 'destructive',
-                        })
-                    } else {
-                        result.forEach((doc) => {
-                            setPosts((prev) => [
-                                ...prev,
-                                {
-                                    id: doc.id,
-                                    ...doc.data(),
-                                } as IPost,
-                            ])
-                        })
-                    }
-                })
-                .catch((err) => {
-                    toast({ title: err.message ?? 'Server error' })
-                })
         }
     }, [currentUser.id, navigate])
 
@@ -180,19 +152,14 @@ export const MyProfile = () => {
                     </div>
 
                     <div>
-                        <p className="text-xl">{user.email}</p>
+                        <p className="text-xl">{user.displayName}</p>
                     </div>
                 </div>
             ) : (
                 <SkeletonProfile />
             )}
-            <div className="flex flex-col w-full gap-8 mt-10">
-                {posts.length > 0
-                    ? posts.map((post) => {
-                          return <Post post={post} key={post.id} />
-                      })
-                    : [...Array(3)].map((_, i) => <SkeletonPost key={i} />)}
-            </div>
+
+            <PostList query={searchQuery} />
         </div>
     )
 }

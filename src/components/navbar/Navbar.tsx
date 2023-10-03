@@ -10,16 +10,19 @@ import { auth } from '@/services/firebase'
 import { useNavigate } from 'react-router-dom'
 import { useToast } from '@/components/ui/use-toast'
 import { NavbarLink } from '@/components/navbar/NavbarLink'
-import { useAppSelector } from '@/redux/store'
+import { useAppDispatch, useAppSelector } from '@/redux/store'
+import { removeCurrentUser } from '@/redux/user/userSlice'
 
 export const Navbar = () => {
     const currentUser = useAppSelector((state) => state.user)
+    const dispatch = useAppDispatch()
     const navigate = useNavigate()
     const { toast } = useToast()
 
     const handleLogout = () => {
         auth.signOut()
             .then(() => {
+                dispatch(removeCurrentUser())
                 navigate('/login')
                 toast({ title: 'Signed out' })
             })
@@ -32,7 +35,7 @@ export const Navbar = () => {
         <div className="fixed top-0 right-5 flex gap-10 justify-end p-2 bg-white">
             <NavbarLink path="/" title="Home" />
             <NavbarLink path="/explore" title="Explore" />
-            {currentUser !== null ? (
+            {currentUser.id !== undefined ? (
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                         <Avatar

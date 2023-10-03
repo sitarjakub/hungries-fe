@@ -45,6 +45,8 @@ export const CreatePost = () => {
                 },
                 description: data.description,
                 ingredients: ingredients,
+                likes: [],
+                comments: [],
             })
                 .then(async (docRef) => {
                     if (data.picture.length > 0) {

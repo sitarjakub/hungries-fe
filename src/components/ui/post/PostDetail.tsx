@@ -6,9 +6,12 @@ import { storage } from '@/services/firebase'
 import { IPost } from '@/services/posts/posts.interface'
 import { PostActions } from '@/components/ui/post/PostActions'
 import { useAppSelector } from '@/redux/store'
+import { NewComment } from '../comments/NewComment'
+import { CommentsList } from '../comments/CommentsList'
 
-export const PostDetail = ({ post }: { post: IPost }) => {
+export const PostDetail = ({ post, updatePosts }: { post: IPost, updatePosts: () => void }) => {
     const commentsRef = useRef<HTMLDivElement>(null)
+    const newCommentRef = useRef<HTMLInputElement>(null)
     const openComments = useAppSelector(
         (state) => state.openedPost.openComments
     )
@@ -16,9 +19,8 @@ export const PostDetail = ({ post }: { post: IPost }) => {
     const [image, setImage] = useState<string>()
 
     const scrollToComments = () => {
-        console.log('hi')
-
         commentsRef.current?.scrollIntoView({ behavior: 'smooth' })
+        newCommentRef.current?.focus()
     }
 
     useEffect(() => {
@@ -28,7 +30,7 @@ export const PostDetail = ({ post }: { post: IPost }) => {
                 setImage(imageUrl)
             })
         }
-    }, [])
+    }, [openComments, post.image])
 
     return (
         <DialogContent className="w-2/3 min-h-[500px] max-h-[80vh] bg-white">
@@ -36,7 +38,7 @@ export const PostDetail = ({ post }: { post: IPost }) => {
                 <div className="flex">
                     {image !== undefined ? (
                         <div
-                            className="w-2/5 bg-cover bg-center rounded-l-md"
+                            className="w-2/5 h-full bg-cover bg-center rounded-l-md"
                             style={{
                                 backgroundImage: `url(${image})`,
                             }}
@@ -45,7 +47,7 @@ export const PostDetail = ({ post }: { post: IPost }) => {
                         <Skeleton className="w-2/5 h-full rounded-md" />
                     )}
                     <div className="w-3/5 px-5 min-h-full overflow-y-scroll no-scrollbar">
-                        <div className="relative flex flex-col justify-center py-10 min-h-full">
+                        <div className="relative flex flex-col justify-center min-h-full">
                             <h4>{post.name}</h4>
                             {post.ingredients.length > 0 && (
                                 <>
@@ -62,10 +64,13 @@ export const PostDetail = ({ post }: { post: IPost }) => {
                                 post={post}
                                 commentsAction={scrollToComments}
                                 containerClass="absolute bottom-5 left-0"
+                                updatePosts={updatePosts}
                             />
                         </div>
-                        <div ref={commentsRef} className="py-10">
-                            <p>Comments</p>
+                        <div ref={commentsRef} className="">
+                            <NewComment ref={newCommentRef} postId={post.id} />
+                            <p className='my-3'>Comments</p>
+                            <CommentsList comments={post.comments} />
                         </div>
                     </div>
                 </div>

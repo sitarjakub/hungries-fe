@@ -4,19 +4,16 @@ import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
 import { useToast } from '@/components/ui/use-toast'
-import { collection, getDocs, limit, query, where } from 'firebase/firestore'
+import { Query, collection, limit, query, where } from 'firebase/firestore'
 import { db } from '@/services/firebase'
-import { IPost } from '@/services/posts/posts.interface'
-import { Post } from '@/components/ui/post/Post'
-import { SkeletonPost } from '@/components/ui/skeletons/SkeletonPost'
+import { PostList } from '../components/ui/post/PostList'
 
 export const Homepage = () => {
     const [ingredients, setIngredients] = useState<string[]>([])
 
     const { toast } = useToast()
     const { register, handleSubmit, reset } = useForm<{ ingredient: string }>()
-
-    const [posts, setPosts] = useState<IPost[]>([])
+    const [searchQuery, setSearchQuery] = useState<Query>(query(collection(db, 'posts'), limit(10)))
 
     const onSubmit: SubmitHandler<{ ingredient: string }> = async (data) => {
         const loweredIngredient = data.ingredient.toLowerCase()
@@ -35,34 +32,14 @@ export const Homepage = () => {
     }
 
     useEffect(() => {
-        const q =
+        setSearchQuery(
             ingredients.length > 0
                 ? query(
                       collection(db, 'posts'),
                       where('ingredients', 'array-contains-any', ingredients)
                   )
                 : query(collection(db, 'posts'), limit(10))
-
-        getDocs(q)
-            .then((result) => {
-                setPosts([])
-                if (result.empty) {
-                    toast({ title: 'Nothing found' })
-                } else {
-                    result.forEach((doc) => {
-                        setPosts((prev) => [
-                            ...prev,
-                            {
-                                id: doc.id,
-                                ...doc.data(),
-                            } as IPost,
-                        ])
-                    })
-                }
-            })
-            .catch((err) => {
-                toast({ title: err.message ?? 'Server error' })
-            })
+        )
     }, [ingredients, toast])
 
     return (
@@ -99,13 +76,7 @@ export const Homepage = () => {
                 </div>
             )}
 
-            <div className="flex flex-col w-full gap-8 mt-10">
-                {posts.length > 0
-                    ? posts.map((post) => {
-                          return <Post post={post} key={post.id} />
-                      })
-                    : [...Array(3)].map((_, i) => <SkeletonPost key={i} />)}
-            </div>
+            <PostList query={searchQuery} />
         </div>
     )
 }

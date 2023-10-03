@@ -17,6 +17,7 @@ export const AuthHOC = (Component: ComponentType, authenticate?: boolean) => {
     const dispatch = useAppDispatch()
     const userId = useAppSelector((state) => state.user.id)
     const openedPost = useAppSelector((state) => state.openedPost.post)
+    const updatePosts = useAppSelector((state) => state.openedPost.updatePosts)
     const { toast } = useToast()
 
     onAuthStateChanged(auth, (user) => {
@@ -32,10 +33,20 @@ export const AuthHOC = (Component: ComponentType, authenticate?: boolean) => {
                             dispatch(
                                 setCurrentUser({
                                     id: user.uid,
+                                    displayName: newUserData.displayName,
+                                    email: user.email ?? "undefined",
                                     profilePic: imageUrl,
                                 })
                             )
                         })
+                    }else{
+                        dispatch(
+                            setCurrentUser({
+                                id: user.uid,
+                                displayName: newUserData.displayName,
+                                email: user.email ?? "undefined",
+                            })
+                        )
                     }
                 })
                 .catch((err) => {
@@ -64,8 +75,8 @@ export const AuthHOC = (Component: ComponentType, authenticate?: boolean) => {
                     open={openedPost !== undefined}
                     onOpenChange={handleOpenChange}
                 >
-                    {openedPost !== undefined && (
-                        <PostDetail post={openedPost} />
+                    {openedPost !== undefined && updatePosts !== undefined && (
+                        <PostDetail post={openedPost} updatePosts={updatePosts} />
                     )}
                 </Dialog>
             </div>
