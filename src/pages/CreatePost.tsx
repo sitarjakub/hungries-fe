@@ -1,7 +1,7 @@
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { useToast } from '@/components/ui/use-toast'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
@@ -15,11 +15,11 @@ import {
 } from 'firebase/firestore'
 import { auth, db, storage } from '@/services/firebase'
 import { ref, uploadBytes } from 'firebase/storage'
+import { Camera } from 'lucide-react'
 
 interface PostData {
     name: string
     description: string
-    picture: FileList
     ingredient: string
 }
 
@@ -27,6 +27,8 @@ export const CreatePost = () => {
     const { register, watch, resetField, handleSubmit } = useForm<PostData>()
     const ingredient = watch('ingredient')
     const [ingredients, setIngredients] = useState<string[]>([])
+    const [uploadedPic, setUploadedPic] = useState<string>()
+    const picUploadRef = useRef<HTMLInputElement>(null)
 
     const navigate = useNavigate()
     const { toast } = useToast()
@@ -49,12 +51,15 @@ export const CreatePost = () => {
                 comments: [],
             })
                 .then(async (docRef) => {
-                    if (data.picture.length > 0) {
+                    if (picUploadRef.current?.files?.length === 1) {
                         const storageRef = ref(
                             storage,
                             `${user.uid}/${docRef.id}`
                         )
-                        await uploadBytes(storageRef, data.picture[0])
+                        await uploadBytes(
+                            storageRef,
+                            picUploadRef.current.files[0]
+                        )
                             .then((uploadResult) => {
                                 updateDoc(docRef, {
                                     image: uploadResult.ref.fullPath,
@@ -108,6 +113,12 @@ export const CreatePost = () => {
         }
     }
 
+    const handlePicChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files?.length === 1) {
+            setUploadedPic(URL.createObjectURL(e.target.files[0]))
+        }
+    }
+
     const removeIngredient = (ingr: string) => {
         const newIngredients = ingredients.filter((item) => item !== ingr)
         setIngredients(newIngredients)
@@ -119,6 +130,26 @@ export const CreatePost = () => {
                 Create post
             </h1>
             <form onSubmit={handleSubmit(onSubmit)}>
+                <span
+                    onClick={() => picUploadRef.current?.click()}
+                    className="mb-8 mx-auto flex items-center justify-center h-32 w-32 rounded-md bg-gray-100 cursor-pointer bg-center bg-cover"
+                    style={{ backgroundImage: `url(${uploadedPic})` }}
+                >
+                    {uploadedPic === undefined && (
+                        <Camera className="stroke-gray-300" size={'4rem'} />
+                    )}
+                </span>
+                <Input
+                    id="uploadPicInput"
+                    ref={picUploadRef}
+                    onChange={(e) => {
+                        handlePicChange(e)
+                    }}
+                    type="file"
+                    multiple={false}
+                    className="hidden"
+                />
+
                 <Label>Name</Label>
                 <Input
                     {...register('name')}
@@ -131,19 +162,16 @@ export const CreatePost = () => {
                     placeholder="Description..."
                     className="mb-4"
                 />
-                <Label>Picture</Label>
-                <Input {...register('picture')} type="file" multiple={false} />
                 <Label>Ingredients</Label>
-                <div className="flex items-center">
+                <div className="flex items-center gap-3">
                     <Input
                         {...register('ingredient')}
                         placeholder="Ingredient..."
-                        className="rounded-r-none"
                     />
                     <Button
                         variant={'secondary'}
                         type="button"
-                        className="rounded-l-none px-10"
+                        className="px-10"
                         onClick={addIngredient}
                     >
                         Add

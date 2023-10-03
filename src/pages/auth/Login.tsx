@@ -47,18 +47,13 @@ export const Login = () => {
                     className="mb-4"
                 />
                 <Label>Password</Label>
-                <div className="flex items-center">
+                <div className="flex items-center gap-3">
                     <Input
                         {...register('password')}
                         type="password"
                         placeholder="Your password..."
-                        className="rounded-r-none"
                     />
-                    <Button
-                        type="submit"
-                        className="rounded-l-none px-10"
-                        disabled={loading}
-                    >
+                    <Button type="submit" className="px-10" disabled={loading}>
                         Login
                     </Button>
                 </div>

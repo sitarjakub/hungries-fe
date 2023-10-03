@@ -7,7 +7,13 @@ import { PostActions } from '@/components/ui/post/PostActions'
 import { useAppDispatch } from '@/redux/store'
 import { openPost } from '@/redux/openedPost/openedPostSlice'
 
-export const Post = ({ post, updatePosts }: { post: IPost, updatePosts: () => void }) => {
+export const Post = ({
+    post,
+    updatePosts,
+}: {
+    post: IPost
+    updatePosts: () => void
+}) => {
     const dispatch = useAppDispatch()
     const [image, setImage] = useState<string | undefined>()
 
@@ -16,7 +22,7 @@ export const Post = ({ post, updatePosts }: { post: IPost, updatePosts: () => vo
             openPost({
                 post: post,
                 openComments: false,
-                updatePosts: updatePosts
+                updatePosts: updatePosts,
             })
         )
     }
@@ -65,7 +71,9 @@ export const Post = ({ post, updatePosts }: { post: IPost, updatePosts: () => vo
 
                 <div className="h-full flex flex-col gap-3 justify-center">
                     <h4>{post.name}</h4>
-                    <p className="block max-h-14 overflow-y-hidden text-sm">{post.description}</p>
+                    <p className="block max-h-14 overflow-y-hidden text-sm">
+                        {post.description}
+                    </p>
                 </div>
                 <div className="flex absolute bottom-3 right-3 gap-2">
                     {post.ingredients.map((ingre) => {

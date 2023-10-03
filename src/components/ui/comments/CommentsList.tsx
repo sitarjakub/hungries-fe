@@ -1,12 +1,14 @@
-import { IComment } from "@/services/posts/posts.interface"
-import { Comment } from "./Comment"
+import { IComment } from '@/services/posts/posts.interface'
+import { Comment } from './Comment'
 
 export const CommentsList = ({ comments }: { comments: IComment[] }) => {
-    return(
+    return (
         <div className="flex flex-col gap-y-3">
-            {comments.length > 0 ? comments.map((comment) => (
-                <Comment comment={comment} />
-            )) : <p className="text-gray-300 text-center">No comments found</p>}
+            {comments.length > 0 ? (
+                comments.map((comment) => <Comment comment={comment} />)
+            ) : (
+                <p className="text-gray-300 text-center">No comments found</p>
+            )}
         </div>
     )
 }

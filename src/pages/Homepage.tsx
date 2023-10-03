@@ -6,14 +6,16 @@ import { Button } from '@/components/ui/button/button'
 import { useToast } from '@/components/ui/use-toast'
 import { Query, collection, limit, query, where } from 'firebase/firestore'
 import { db } from '@/services/firebase'
-import { PostList } from '../components/ui/post/PostList'
+import { PostList } from '@/components/ui/post/PostList'
 
 export const Homepage = () => {
     const [ingredients, setIngredients] = useState<string[]>([])
 
     const { toast } = useToast()
     const { register, handleSubmit, reset } = useForm<{ ingredient: string }>()
-    const [searchQuery, setSearchQuery] = useState<Query>(query(collection(db, 'posts'), limit(10)))
+    const [searchQuery, setSearchQuery] = useState<Query>(
+        query(collection(db, 'posts'), limit(10))
+    )
 
     const onSubmit: SubmitHandler<{ ingredient: string }> = async (data) => {
         const loweredIngredient = data.ingredient.toLowerCase()
@@ -48,13 +50,9 @@ export const Homepage = () => {
 
             <form onSubmit={handleSubmit(onSubmit)}>
                 <Label>Type available ingredients:</Label>
-                <div className="flex items-center mt-1">
-                    <Input
-                        {...register('ingredient')}
-                        placeholder="Eggs.."
-                        className="rounded-r-none"
-                    />
-                    <Button type="submit" className="rounded-l-none px-10">
+                <div className="flex items-center gap-3 mt-1">
+                    <Input {...register('ingredient')} placeholder="Eggs.." />
+                    <Button type="submit" className="px-10">
                         Add
                     </Button>
                 </div>

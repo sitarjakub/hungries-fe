@@ -4,19 +4,25 @@ import { IPost } from '@/services/posts/posts.interface'
 import { useState } from 'react'
 import { auth, db } from '@/services/firebase'
 import { toast } from '@/components/ui/use-toast'
-import { arrayRemove, arrayUnion, deleteDoc, doc, updateDoc } from 'firebase/firestore'
+import {
+    arrayRemove,
+    arrayUnion,
+    deleteDoc,
+    doc,
+    updateDoc,
+} from 'firebase/firestore'
 import { cn } from '@/lib/utils'
 
 export const PostActions = ({
     post,
     commentsAction,
     containerClass,
-    updatePosts
+    updatePosts,
 }: {
     post: IPost
     commentsAction: () => void
     containerClass?: string
-    updatePosts: () => void 
+    updatePosts: () => void
 }) => {
     const currentUser = auth.currentUser
     const [liked, setLiked] = useState<boolean>(
@@ -83,23 +89,23 @@ export const PostActions = ({
     }
 
     const deletePost = () => {
-        if(currentUser !== null && currentUser.uid === post.author.id){
+        if (currentUser !== null && currentUser.uid === post.author.id) {
             const postRef = doc(db, 'posts', post.id)
             deleteDoc(postRef)
                 .then(() => {
-                    toast({ title: "Post deleted" })
+                    toast({ title: 'Post deleted' })
                     updatePosts()
                 })
                 .catch((err) => {
                     toast({
-                        title: err.message ?? "Server error",
-                        variant: 'destructive'
+                        title: err.message ?? 'Server error',
+                        variant: 'destructive',
                     })
                 })
-        }else{
+        } else {
             toast({
                 title: "You're not the author",
-                variant: 'destructive'
+                variant: 'destructive',
             })
         }
     }
@@ -121,7 +127,7 @@ export const PostActions = ({
                 <MessageCircle size={'1rem'} className="stroke-gray-400" />
             </Button>
 
-            {currentUser && (currentUser.uid === post.author.id) && (
+            {currentUser && currentUser.uid === post.author.id && (
                 <Button variant={'ghost'} size={'icon'} onClick={deletePost}>
                     <Trash2 size={'1rem'} className="stroke-gray-400" />
                 </Button>

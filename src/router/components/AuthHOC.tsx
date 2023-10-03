@@ -34,17 +34,17 @@ export const AuthHOC = (Component: ComponentType, authenticate?: boolean) => {
                                 setCurrentUser({
                                     id: user.uid,
                                     displayName: newUserData.displayName,
-                                    email: user.email ?? "undefined",
+                                    email: user.email ?? 'undefined',
                                     profilePic: imageUrl,
                                 })
                             )
                         })
-                    }else{
+                    } else {
                         dispatch(
                             setCurrentUser({
                                 id: user.uid,
                                 displayName: newUserData.displayName,
-                                email: user.email ?? "undefined",
+                                email: user.email ?? 'undefined',
                             })
                         )
                     }
@@ -76,7 +76,10 @@ export const AuthHOC = (Component: ComponentType, authenticate?: boolean) => {
                     onOpenChange={handleOpenChange}
                 >
                     {openedPost !== undefined && updatePosts !== undefined && (
-                        <PostDetail post={openedPost} updatePosts={updatePosts} />
+                        <PostDetail
+                            post={openedPost}
+                            updatePosts={updatePosts}
+                        />
                     )}
                 </Dialog>
             </div>

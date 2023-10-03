@@ -9,7 +9,13 @@ import { useAppSelector } from '@/redux/store'
 import { NewComment } from '../comments/NewComment'
 import { CommentsList } from '../comments/CommentsList'
 
-export const PostDetail = ({ post, updatePosts }: { post: IPost, updatePosts: () => void }) => {
+export const PostDetail = ({
+    post,
+    updatePosts,
+}: {
+    post: IPost
+    updatePosts: () => void
+}) => {
     const commentsRef = useRef<HTMLDivElement>(null)
     const newCommentRef = useRef<HTMLInputElement>(null)
     const openComments = useAppSelector(
@@ -69,7 +75,7 @@ export const PostDetail = ({ post, updatePosts }: { post: IPost, updatePosts: ()
                         </div>
                         <div ref={commentsRef} className="pb-10">
                             <NewComment ref={newCommentRef} postId={post.id} />
-                            <p className='my-3'>Comments</p>
+                            <p className="my-3">Comments</p>
                             <CommentsList comments={post.comments} />
                         </div>
                     </div>

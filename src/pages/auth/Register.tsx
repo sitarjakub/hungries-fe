@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button/button'
 import { doc, setDoc } from 'firebase/firestore'
 
 interface Credentials {
-    displayName: string,
+    displayName: string
     email: string
     password: string
     repeatPassword: string
@@ -86,13 +86,8 @@ export const Register = () => {
                         {...register('repeatPassword')}
                         type="password"
                         placeholder="Repeat password..."
-                        className="rounded-r-none"
                     />
-                    <Button
-                        type="submit"
-                        className="rounded-l-none px-10"
-                        disabled={loading}
-                    >
+                    <Button type="submit" className="px-10" disabled={loading}>
                         Register
                     </Button>
                 </div>
