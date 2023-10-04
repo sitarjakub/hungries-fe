@@ -1,9 +1,9 @@
 import { Query, getDocs } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
 import { IPost } from '@/services/posts/posts.interface'
-import { toast } from '../use-toast'
-import { Post } from './Post'
-import { SkeletonPost } from '../skeletons/SkeletonPost'
+import { toast } from '@/components/ui/use-toast'
+import { Post } from '@/components/ui/post/Post'
+import { SkeletonPost } from '@/components/ui/skeletons/SkeletonPost'
 
 export const PostList = ({ query }: { query: Query }) => {
     const [posts, setPosts] = useState<IPost[]>([])
@@ -33,7 +33,7 @@ export const PostList = ({ query }: { query: Query }) => {
 
     useEffect(() => {
         fetchPosts()
-    }, [])
+    }, [query])
 
     return (
         <div className="flex flex-col w-full gap-8 mt-10">

@@ -3,7 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { publicRoutes } from '@/router/routes/public-routes'
 import { AuthHOC } from '@/router/components/AuthHOC'
 import { Toaster } from '@/components/ui/toaster'
-import { authRoutes } from './routes/auth-routes'
+import { authRoutes } from '@/router/routes/auth-routes'
 
 export const Router = () => {
     return (

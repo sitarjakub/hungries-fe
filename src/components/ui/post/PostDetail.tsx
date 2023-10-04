@@ -3,11 +3,11 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useEffect, useRef, useState } from 'react'
 import { getDownloadURL, ref } from 'firebase/storage'
 import { storage } from '@/services/firebase'
-import { IPost } from '@/services/posts/posts.interface'
+import { IComment, IPost } from '@/services/posts/posts.interface'
 import { PostActions } from '@/components/ui/post/PostActions'
 import { useAppSelector } from '@/redux/store'
-import { NewComment } from '../comments/NewComment'
-import { CommentsList } from '../comments/CommentsList'
+import { NewComment } from '@/components/ui/comments/NewComment'
+import { CommentsList } from '@/components/ui/comments/CommentsList'
 
 export const PostDetail = ({
     post,
@@ -23,10 +23,15 @@ export const PostDetail = ({
     )
 
     const [image, setImage] = useState<string>()
+    const [comments, setComments] = useState<IComment[]>(post.comments)
 
     const scrollToComments = () => {
         commentsRef.current?.scrollIntoView({ behavior: 'smooth' })
         newCommentRef.current?.focus()
+    }
+
+    const handleAddComment = (comment: IComment) => {
+        setComments((prev) => [...prev, comment])
     }
 
     useEffect(() => {
@@ -74,9 +79,13 @@ export const PostDetail = ({
                             />
                         </div>
                         <div ref={commentsRef} className="pb-10">
-                            <NewComment ref={newCommentRef} postId={post.id} />
+                            <NewComment
+                                ref={newCommentRef}
+                                postId={post.id}
+                                onSubmit={handleAddComment}
+                            />
                             <p className="my-3">Comments</p>
-                            <CommentsList comments={post.comments} />
+                            <CommentsList comments={comments} />
                         </div>
                     </div>
                 </div>

@@ -7,7 +7,6 @@ export interface IComment {
     id: string
     author: Author
     content: string
-    createdAt: string
 }
 
 export interface IPost {

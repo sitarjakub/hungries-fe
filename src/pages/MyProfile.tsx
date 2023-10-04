@@ -17,7 +17,7 @@ import { SkeletonProfile } from '@/components/ui/skeletons/SkeletonProfile'
 import { Button } from '@/components/ui/button/button'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { setCurrentUser } from '@/redux/user/userSlice'
-import { PostList } from '../components/ui/post/PostList'
+import { PostList } from '@/components/ui/post/PostList'
 
 export const MyProfile = () => {
     const currentUser = useAppSelector((state) => state.user)

@@ -3,7 +3,7 @@ import { getDownloadURL, ref } from 'firebase/storage'
 import { useEffect, useState } from 'react'
 import { storage } from '@/services/firebase'
 import { toast } from '@/components/ui/use-toast'
-import { Avatar } from '../avatar'
+import { Avatar } from '@/components/ui/avatar'
 
 export const Comment = ({ comment }: { comment: IComment }) => {
     const [profilePic, setProfilePic] = useState<string>()
