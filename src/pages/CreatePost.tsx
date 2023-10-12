@@ -1,7 +1,7 @@
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { useToast } from '@/components/ui/use-toast'
-import { useRef, useState } from 'react'
+import { KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
@@ -11,11 +11,16 @@ import {
     arrayUnion,
     collection,
     doc,
+    getDocs,
+    limit,
+    query,
     updateDoc,
+    where,
 } from 'firebase/firestore'
 import { auth, db, storage } from '@/services/firebase'
 import { ref, uploadBytes } from 'firebase/storage'
 import { Camera } from 'lucide-react'
+import { MultiSelect, MultiSelectItem } from '@/components/ui/multiselect/multiselect'
 
 interface PostData {
     name: string
@@ -24,9 +29,9 @@ interface PostData {
 }
 
 export const CreatePost = () => {
-    const { register, watch, resetField, handleSubmit } = useForm<PostData>()
-    const ingredient = watch('ingredient')
-    const [ingredients, setIngredients] = useState<string[]>([])
+    const { register, handleSubmit } = useForm<PostData>()
+    const [newIngredient, setNewIngredient] = useState<string>('')
+    const [ingredients, setIngredients] = useState<MultiSelectItem[]>([])
     const [uploadedPic, setUploadedPic] = useState<string>()
     const picUploadRef = useRef<HTMLInputElement>(null)
 
@@ -46,7 +51,7 @@ export const CreatePost = () => {
                     email: user.email,
                 },
                 description: data.description,
-                ingredients: ingredients,
+                ingredients: ingredients.map(item => item.value),
                 likes: [],
                 comments: [],
             })
@@ -102,27 +107,60 @@ export const CreatePost = () => {
         }
     }
 
-    const addIngredient = () => {
-        const lowerIngredient = ingredient.toLocaleLowerCase()
-
-        if (ingredients.includes(lowerIngredient)) {
-            toast({ title: `${lowerIngredient} already included` })
-        } else {
-            setIngredients((prev) => [...prev, lowerIngredient])
-            resetField('ingredient')
-        }
-    }
-
     const handlePicChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files?.length === 1) {
             setUploadedPic(URL.createObjectURL(e.target.files[0]))
         }
     }
 
-    const removeIngredient = (ingr: string) => {
-        const newIngredients = ingredients.filter((item) => item !== ingr)
-        setIngredients(newIngredients)
+    const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+        if(e.key === "Enter"){
+            e.preventDefault()
+            addDoc(
+                collection(db, "ingredients"),
+                { name: newIngredient.toLowerCase() }
+            )
+                .then(() => {
+                    setIngredients([
+                        ...ingredients,
+                        {
+                            value: newIngredient.toLowerCase(),
+                            label: newIngredient.charAt(0).toUpperCase() + newIngredient.slice(1).toLowerCase(),
+                        }
+                    ])
+                })
+                .catch((err) => {
+                    toast({
+                        title: err.message ?? "Server error",
+                        variant: 'destructive'
+                    })
+                })
+        }
     }
+
+    useEffect(() => {
+        const q = newIngredient === '' ?
+            query(collection(db, 'ingredients'), limit(10)) :
+            query(
+                collection(db, 'ingredients'),
+                where("name", ">=", newIngredient.toLowerCase()),
+                where("name", "<=", newIngredient.toLowerCase() + "\uf8ff"),
+                limit(10)
+            )
+
+        getDocs(q)
+            .then((result) => {
+                const newIngredients: MultiSelectItem[] = [];
+                result.forEach((doc) => {
+                    const data = doc.data()
+                    newIngredients.push({
+                        label: data.name.charAt(0).toUpperCase() + data.name.slice(1),
+                        value: data.name,
+                    })
+                })
+                setIngredients(newIngredients)
+            })
+    }, [newIngredient])
 
     return (
         <div className="flex flex-col h-full justify-center w-2/3 mx-auto">
@@ -163,36 +201,12 @@ export const CreatePost = () => {
                     className="mb-4"
                 />
                 <Label>Ingredients</Label>
-                <div className="flex items-center gap-3">
-                    <Input
-                        {...register('ingredient')}
-                        placeholder="Ingredient..."
-                    />
-                    <Button
-                        variant={'secondary'}
-                        type="button"
-                        className="px-10"
-                        onClick={addIngredient}
-                    >
-                        Add
-                    </Button>
-                </div>
-
-                {ingredients.length > 0 && (
-                    <div className="flex items-center gap-3 mt-3">
-                        {ingredients.map((ingr) => {
-                            return (
-                                <p
-                                    className="text-xs cursor-pointer"
-                                    key={ingr}
-                                    onClick={() => removeIngredient(ingr)}
-                                >
-                                    {ingr}
-                                </p>
-                            )
-                        })}
-                    </div>
-                )}
+                <MultiSelect
+                    items={ingredients}
+                    value={newIngredient}
+                    onChange={(e) => setNewIngredient(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                />
 
                 <Button
                     type="submit"
