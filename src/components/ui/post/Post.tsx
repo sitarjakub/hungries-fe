@@ -4,36 +4,23 @@ import { useEffect, useState } from 'react'
 import { storage } from '@/services/firebase'
 import { Skeleton } from '@/components/ui/skeleton'
 import { PostActions } from '@/components/ui/post/PostActions'
-import { useAppDispatch } from '@/redux/store'
-import { openPost } from '@/redux/openedPost/openedPostSlice'
 
 export const Post = ({
     post,
-    updatePosts,
+    openPost,
 }: {
     post: IPost
-    updatePosts: () => void
+    openPost: () => void
 }) => {
-    const dispatch = useAppDispatch()
     const [image, setImage] = useState<string | undefined>()
 
-    const openPostDetail = () => {
-        dispatch(
-            openPost({
-                post: post,
-                openComments: false,
-                updatePosts: updatePosts,
-            })
-        )
-    }
-
     const openComments = () => {
-        dispatch(
-            openPost({
-                post: post,
-                openComments: true,
-            })
-        )
+        // dispatch(
+        //     openPost({
+        //         post: post,
+        //         openComments: true,
+        //     })
+        // )
     }
 
     useEffect(() => {
@@ -52,12 +39,12 @@ export const Post = ({
                     style={{
                         backgroundImage: `url(${image})`,
                     }}
-                    onClick={openPostDetail}
+                    onClick={openPost}
                 ></div>
             ) : (
                 <Skeleton
                     className="w-2/5 h-full rounded-md"
-                    onClick={openPostDetail}
+                    onClick={openPost}
                 />
             )}
 
@@ -66,14 +53,18 @@ export const Post = ({
                     post={post}
                     commentsAction={openComments}
                     containerClass="absolute top-3 right-3 flex-row-reverse"
-                    updatePosts={updatePosts}
                 />
 
                 <div className="h-full flex flex-col gap-3 justify-center">
                     <h4>{post.name}</h4>
-                    <p className="block max-h-14 overflow-y-hidden text-sm">
-                        {post.description}
-                    </p>
+                    {post.description && (
+                        <p
+                            className="block max-h-14 overflow-y-hidden text-sm"
+                            dangerouslySetInnerHTML={{
+                                __html: post.description,
+                            }}
+                        ></p>
+                    )}
                 </div>
                 <div className="flex absolute bottom-3 right-3 gap-2">
                     {post.ingredients.map((ingre) => {

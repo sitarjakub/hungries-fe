@@ -4,31 +4,34 @@ import { IPost } from '@/services/posts/posts.interface'
 import { toast } from '@/components/ui/use-toast'
 import { Post } from '@/components/ui/post/Post'
 import { SkeletonPost } from '@/components/ui/skeletons/SkeletonPost'
+import { Dialog } from '../dialog'
+import { PostDetail } from './PostDetail'
 
 export const PostList = ({ query }: { query: Query }) => {
     const [posts, setPosts] = useState<IPost[]>([])
+    const [openedPost, setOpenedPost] = useState<IPost>()
 
     const fetchPosts = () => {
         getDocs(query)
             .then((result) => {
                 setPosts([])
-                if (result.empty) {
-                    toast({ title: 'Nothing found' })
-                } else {
-                    result.forEach((doc) => {
-                        setPosts((prev) => [
-                            ...prev,
-                            {
-                                id: doc.id,
-                                ...doc.data(),
-                            } as IPost,
-                        ])
-                    })
-                }
+                result.forEach((doc) => {
+                    setPosts((prev) => [
+                        ...prev,
+                        {
+                            id: doc.id,
+                            ...doc.data(),
+                        } as IPost,
+                    ])
+                })
             })
             .catch((err) => {
                 toast({ title: err.message ?? 'Server error' })
             })
+    }
+
+    const handleOpenChange = (open: boolean) => {
+        if (!open) setOpenedPost(undefined)
     }
 
     useEffect(() => {
@@ -42,12 +45,21 @@ export const PostList = ({ query }: { query: Query }) => {
                       return (
                           <Post
                               post={post}
-                              updatePosts={fetchPosts}
+                              openPost={() => {
+                                  setOpenedPost(post)
+                              }}
                               key={post.id}
                           />
                       )
                   })
                 : [...Array(3)].map((_, i) => <SkeletonPost key={i} />)}
+
+            <Dialog
+                open={openedPost !== undefined}
+                onOpenChange={handleOpenChange}
+            >
+                {openedPost !== undefined && <PostDetail post={openedPost} />}
+            </Dialog>
         </div>
     )
 }

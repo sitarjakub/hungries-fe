@@ -1,7 +1,7 @@
-import { forwardRef, useState } from "react";
-import { Input, InputProps } from "@/components/ui/input";
-import { X } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { forwardRef, useState } from 'react'
+import { Input, InputProps } from '@/components/ui/input'
+import { X } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
 export interface MultiSelectItem {
     label: string
@@ -14,25 +14,29 @@ export interface MultiSelectProps extends InputProps {
 
 export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
     ({ items, className, ...props }, ref) => {
-        const [selectedItems, setSelectedItems] = useState<MultiSelectItem[]>([])
+        const [selectedItems, setSelectedItems] = useState<MultiSelectItem[]>(
+            []
+        )
         const [inputFocused, setInputFocused] = useState<boolean>(false)
         const [menuHovered, setMenuHovered] = useState<boolean>(false)
         const menuOpen = inputFocused || menuHovered
 
         const selectItem = (item: MultiSelectItem) => {
-            if(selectedItems.some(i => i.value === item.value)) {
-                const newSelectedItems = selectedItems.filter(i => i.value !== item.value)
+            if (selectedItems.some((i) => i.value === item.value)) {
+                const newSelectedItems = selectedItems.filter(
+                    (i) => i.value !== item.value
+                )
                 setSelectedItems(newSelectedItems)
-            }else{
+            } else {
                 setSelectedItems([...selectedItems, item])
             }
         }
 
-        return(
+        return (
             <div className="relative">
                 <Input
                     ref={ref}
-                    className={cn("", className)}
+                    className={cn('', className)}
                     onFocus={() => setInputFocused(true)}
                     onBlur={() => setInputFocused(false)}
                     {...props}
@@ -40,8 +44,8 @@ export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
 
                 {selectedItems.length > 0 && (
                     <div className="flex gap-3 overflow-x-scroll no-scrollbar">
-                        {selectedItems.map(item => {
-                            return(
+                        {selectedItems.map((item) => {
+                            return (
                                 <div
                                     key={item.value}
                                     className="flex gap-1 items-center bg-gray-200 rounded-sm px-2 py-1 text-sm font-semibold text-gray-700 mt-3"
@@ -63,20 +67,25 @@ export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
                         onMouseLeave={() => setMenuHovered(false)}
                     >
                         {items.length > 0 ? (
-                            items.map(item => {
-                                return(
+                            items.map((item) => {
+                                return (
                                     <div
                                         key={item.value}
                                         className="py-2 px-3 transition-all hover:bg-gray-200"
                                         onClick={() => selectItem(item)}
                                     >
-                                        <p className="cursor-pointer">{item.label}</p>
+                                        <p className="cursor-pointer">
+                                            {item.label}
+                                        </p>
                                     </div>
                                 )
                             })
-                        ) : <p>No items</p>}
+                        ) : (
+                            <p>No items</p>
+                        )}
                     </div>
                 )}
             </div>
         )
-})
+    }
+)

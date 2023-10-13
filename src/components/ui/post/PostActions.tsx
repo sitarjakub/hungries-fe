@@ -17,12 +17,10 @@ export const PostActions = ({
     post,
     commentsAction,
     containerClass,
-    updatePosts,
 }: {
     post: IPost
     commentsAction: () => void
     containerClass?: string
-    updatePosts: () => void
 }) => {
     const currentUser = auth.currentUser
     const [liked, setLiked] = useState<boolean>(
@@ -94,7 +92,6 @@ export const PostActions = ({
             deleteDoc(postRef)
                 .then(() => {
                     toast({ title: 'Post deleted' })
-                    updatePosts()
                 })
                 .catch((err) => {
                     toast({

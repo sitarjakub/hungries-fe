@@ -5,22 +5,12 @@ import { getDownloadURL, ref } from 'firebase/storage'
 import { storage } from '@/services/firebase'
 import { IComment, IPost } from '@/services/posts/posts.interface'
 import { PostActions } from '@/components/ui/post/PostActions'
-import { useAppSelector } from '@/redux/store'
 import { NewComment } from '@/components/ui/comments/NewComment'
 import { CommentsList } from '@/components/ui/comments/CommentsList'
 
-export const PostDetail = ({
-    post,
-    updatePosts,
-}: {
-    post: IPost
-    updatePosts: () => void
-}) => {
+export const PostDetail = ({ post }: { post: IPost }) => {
     const commentsRef = useRef<HTMLDivElement>(null)
     const newCommentRef = useRef<HTMLInputElement>(null)
-    const openComments = useAppSelector(
-        (state) => state.openedPost.openComments
-    )
 
     const [image, setImage] = useState<string>()
     const [comments, setComments] = useState<IComment[]>(post.comments)
@@ -35,13 +25,12 @@ export const PostDetail = ({
     }
 
     useEffect(() => {
-        openComments && scrollToComments()
         if (post.image) {
             getDownloadURL(ref(storage, post.image)).then((imageUrl) => {
                 setImage(imageUrl)
             })
         }
-    }, [openComments, post.image])
+    }, [post.image])
 
     return (
         <DialogContent className="w-2/3 h-[80vh] bg-white">
@@ -70,12 +59,17 @@ export const PostDetail = ({
                                     </ul>
                                 </>
                             )}
-                            <p>{post.description}</p>
+                            {post.description && (
+                                <p
+                                    dangerouslySetInnerHTML={{
+                                        __html: post.description,
+                                    }}
+                                ></p>
+                            )}
                             <PostActions
                                 post={post}
                                 commentsAction={scrollToComments}
                                 containerClass="absolute bottom-5 left-0"
-                                updatePosts={updatePosts}
                             />
                         </div>
                         <div ref={commentsRef} className="pb-10">

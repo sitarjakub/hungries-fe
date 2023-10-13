@@ -20,7 +20,10 @@ import {
 import { auth, db, storage } from '@/services/firebase'
 import { ref, uploadBytes } from 'firebase/storage'
 import { Camera } from 'lucide-react'
-import { MultiSelect, MultiSelectItem } from '@/components/ui/multiselect/multiselect'
+import {
+    MultiSelect,
+    MultiSelectItem,
+} from '@/components/ui/multiselect/multiselect'
 
 interface PostData {
     name: string
@@ -50,8 +53,11 @@ export const CreatePost = () => {
                     id: user.uid,
                     email: user.email,
                 },
-                description: data.description,
-                ingredients: ingredients.map(item => item.value),
+                description: data.description.replace(
+                    /(?:\r\n|\r|\n)/g,
+                    '<br>'
+                ),
+                ingredients: ingredients.map((item) => item.value),
                 likes: [],
                 comments: [],
             })
@@ -114,52 +120,58 @@ export const CreatePost = () => {
     }
 
     const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-        if(e.key === "Enter"){
+        if (e.key === 'Enter') {
             e.preventDefault()
-            addDoc(
-                collection(db, "ingredients"),
-                { name: newIngredient.toLowerCase() }
-            )
+            addDoc(collection(db, 'ingredients'), {
+                name: newIngredient.toLowerCase(),
+            })
                 .then(() => {
                     setIngredients([
                         ...ingredients,
                         {
                             value: newIngredient.toLowerCase(),
-                            label: newIngredient.charAt(0).toUpperCase() + newIngredient.slice(1).toLowerCase(),
-                        }
+                            label:
+                                newIngredient.charAt(0).toUpperCase() +
+                                newIngredient.slice(1).toLowerCase(),
+                        },
                     ])
                 })
                 .catch((err) => {
                     toast({
-                        title: err.message ?? "Server error",
-                        variant: 'destructive'
+                        title: err.message ?? 'Server error',
+                        variant: 'destructive',
                     })
                 })
         }
     }
 
     useEffect(() => {
-        const q = newIngredient === '' ?
-            query(collection(db, 'ingredients'), limit(10)) :
-            query(
-                collection(db, 'ingredients'),
-                where("name", ">=", newIngredient.toLowerCase()),
-                where("name", "<=", newIngredient.toLowerCase() + "\uf8ff"),
-                limit(10)
-            )
+        const q =
+            newIngredient === ''
+                ? query(collection(db, 'ingredients'), limit(10))
+                : query(
+                      collection(db, 'ingredients'),
+                      where('name', '>=', newIngredient.toLowerCase()),
+                      where(
+                          'name',
+                          '<=',
+                          newIngredient.toLowerCase() + '\uf8ff'
+                      ),
+                      limit(10)
+                  )
 
-        getDocs(q)
-            .then((result) => {
-                const newIngredients: MultiSelectItem[] = [];
-                result.forEach((doc) => {
-                    const data = doc.data()
-                    newIngredients.push({
-                        label: data.name.charAt(0).toUpperCase() + data.name.slice(1),
-                        value: data.name,
-                    })
+        getDocs(q).then((result) => {
+            const newIngredients: MultiSelectItem[] = []
+            result.forEach((doc) => {
+                const data = doc.data()
+                newIngredients.push({
+                    label:
+                        data.name.charAt(0).toUpperCase() + data.name.slice(1),
+                    value: data.name,
                 })
-                setIngredients(newIngredients)
             })
+            setIngredients(newIngredients)
+        })
     }, [newIngredient])
 
     return (
@@ -198,7 +210,7 @@ export const CreatePost = () => {
                 <Textarea
                     {...register('description')}
                     placeholder="Description..."
-                    className="mb-4"
+                    className="mb-4 resize-none"
                 />
                 <Label>Ingredients</Label>
                 <MultiSelect
