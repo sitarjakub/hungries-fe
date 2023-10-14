@@ -67,16 +67,20 @@ export const Post = ({
                     )}
                 </div>
                 <div className="flex absolute bottom-3 right-3 gap-2">
-                    {post.ingredients.map((ingre) => {
-                        return (
+                    {post.ingredients.map((ingre, i) => {
+                        return i < 5 ? (
                             <p
                                 key={`${post.id}-${ingre}`}
                                 className="text-xs text-text-secondary"
                             >
                                 {ingre}
                             </p>
-                        )
+                        ) : null
                     })}
+
+                    {post.ingredients.length >= 5 && (
+                        <p className="text-xs text-text-secondary">...</p>
+                    )}
                 </div>
             </div>
         </div>

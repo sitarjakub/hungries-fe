@@ -10,10 +10,11 @@ export interface MultiSelectItem {
 
 export interface MultiSelectProps extends InputProps {
     items: MultiSelectItem[]
+    onSelectChange?: (items: MultiSelectItem[]) => void
 }
 
 export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
-    ({ items, className, ...props }, ref) => {
+    ({ items, className, onSelectChange, ...props }, ref) => {
         const [selectedItems, setSelectedItems] = useState<MultiSelectItem[]>(
             []
         )
@@ -27,8 +28,10 @@ export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
                     (i) => i.value !== item.value
                 )
                 setSelectedItems(newSelectedItems)
+                onSelectChange && onSelectChange(newSelectedItems)
             } else {
                 setSelectedItems([...selectedItems, item])
+                onSelectChange && onSelectChange([...selectedItems, item])
             }
         }
 
@@ -81,7 +84,9 @@ export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
                                 )
                             })
                         ) : (
-                            <p>No items</p>
+                            <div className="py-2 px-3">
+                                <p>No items</p>
+                            </div>
                         )}
                     </div>
                 )}

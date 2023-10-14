@@ -33,8 +33,13 @@ interface PostData {
 
 export const CreatePost = () => {
     const { register, handleSubmit } = useForm<PostData>()
+
     const [newIngredient, setNewIngredient] = useState<string>('')
     const [ingredients, setIngredients] = useState<MultiSelectItem[]>([])
+    const [selectedIngredients, setSelectedIngredients] = useState<
+        MultiSelectItem[]
+    >([])
+
     const [uploadedPic, setUploadedPic] = useState<string>()
     const picUploadRef = useRef<HTMLInputElement>(null)
 
@@ -57,7 +62,7 @@ export const CreatePost = () => {
                     /(?:\r\n|\r|\n)/g,
                     '<br>'
                 ),
-                ingredients: ingredients.map((item) => item.value),
+                ingredients: selectedIngredients.map((item) => item.value),
                 likes: [],
                 comments: [],
             })
@@ -210,11 +215,12 @@ export const CreatePost = () => {
                 <Textarea
                     {...register('description')}
                     placeholder="Description..."
-                    className="mb-4 resize-none"
+                    className="mb-4 h-72 resize-none"
                 />
                 <Label>Ingredients</Label>
                 <MultiSelect
                     items={ingredients}
+                    onSelectChange={(items) => setSelectedIngredients(items)}
                     value={newIngredient}
                     onChange={(e) => setNewIngredient(e.target.value)}
                     onKeyDown={handleKeyDown}
