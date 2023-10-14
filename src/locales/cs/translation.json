@@ -1,0 +1,75 @@
+{
+    "common": {
+        "serverError": "Chyba serveru"
+    },
+    "components": {
+        "navbar": {
+            "login": "Přihlášení",
+            "register": "Registrace",
+            "home": "Domů",
+            "explore": "Objevovat",
+            "dropdown": {
+                "profile": "Profil",
+                "createPost": "Vytvořit příspěvek",
+                "switchLanguage": "Přepnout jazyk",
+                "logout": "Odhlásit se"
+            }
+        },
+        "postDetail": {
+            "ingredients": "Ingredience",
+            "comments": "Komentáře"
+        },
+        "commentsList": {
+            "noComments": "Žádné komentáře"
+        },
+        "multiSelect": {
+            "noItems": "Nic nenalezeno"
+        }
+    },
+    "pages": {
+        "login": {
+            "email": "Email",
+            "yourEmail": "Váš email",
+            "password": "Heslo",
+            "yourPassword": "Vaše heslo",
+            "login": "Přihlásit se"
+        },
+        "register": {
+            "messages": {
+                "success": "Registrace proběhla úspěšně",
+                "passwordsDontMatch": "Hesla se neshodují"
+            },
+            "name": "Jméno",
+            "namePlaceholder": "Jak Vám máme říkat?",
+            "email": "Email",
+            "yourEmail": "Váš email",
+            "password": "Heslo",
+            "yourPassword": "Vaše heslo",
+            "repeatPassword": "Zopakujte heslo",
+            "register": "Registrace"
+        },
+        "homepage": {
+            "messages": {
+                "alreadyIncluded": "Ingredience již byla přidána"
+            },
+            "searchLabel": "Zadejte dostupné ingredience (v angličtině)",
+            "searchPlaceholder": "Eggs",
+            "add": "Přidat"
+        },
+        "myProfile": {
+            "messages": {
+                "refreshRequired": "Obnovte stránku",
+                "imageUploaded": "Obrázek nahrán"
+            }
+        },
+        "createPost": {
+            "messages": {
+                "notLogged": "Nejste přihlášen"
+            },
+            "createPost": "Vytvořit příspěvek",
+            "name": "Název",
+            "description": "Popis",
+            "ingredients": "Ingredience"
+        }
+    }
+}

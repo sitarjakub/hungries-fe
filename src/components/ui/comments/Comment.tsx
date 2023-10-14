@@ -4,9 +4,11 @@ import { useEffect, useState } from 'react'
 import { storage } from '@/services/firebase'
 import { toast } from '@/components/ui/use-toast'
 import { Avatar } from '@/components/ui/avatar'
+import { useTranslation } from 'react-i18next'
 
 export const Comment = ({ comment }: { comment: IComment }) => {
     const [profilePic, setProfilePic] = useState<string>()
+    const { t } = useTranslation()
 
     useEffect(() => {
         getDownloadURL(ref(storage, `${comment.author.id}/profile`))
@@ -15,7 +17,7 @@ export const Comment = ({ comment }: { comment: IComment }) => {
             })
             .catch((err) => {
                 toast({
-                    title: err.message ?? 'Server error',
+                    title: err.message ?? t('common.serverError'),
                     variant: 'destructive',
                 })
             })

@@ -9,11 +9,13 @@ import { doc, getDoc } from 'firebase/firestore'
 import { IUser } from '@/services/users/users.interface'
 import { getDownloadURL, ref } from 'firebase/storage'
 import { useToast } from '@/components/ui/use-toast'
+import { useTranslation } from 'react-i18next'
 
 export const AuthHOC = (Component: ComponentType, authenticate?: boolean) => {
     const dispatch = useAppDispatch()
     const userId = useAppSelector((state) => state.user.id)
     const { toast } = useToast()
+    const { t } = useTranslation()
 
     onAuthStateChanged(auth, (user) => {
         if (user) {
@@ -46,7 +48,7 @@ export const AuthHOC = (Component: ComponentType, authenticate?: boolean) => {
                 })
                 .catch((err) => {
                     toast({
-                        title: err.message ?? 'Server error',
+                        title: err.message ?? t('common.serverError'),
                         variant: 'destructive',
                     })
                 })

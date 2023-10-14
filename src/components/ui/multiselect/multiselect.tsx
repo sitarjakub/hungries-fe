@@ -2,6 +2,7 @@ import { forwardRef, useState } from 'react'
 import { Input, InputProps } from '@/components/ui/input'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useTranslation } from 'react-i18next'
 
 export interface MultiSelectItem {
     label: string
@@ -21,6 +22,7 @@ export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
         const [inputFocused, setInputFocused] = useState<boolean>(false)
         const [menuHovered, setMenuHovered] = useState<boolean>(false)
         const menuOpen = inputFocused || menuHovered
+        const { t } = useTranslation()
 
         const selectItem = (item: MultiSelectItem) => {
             if (selectedItems.some((i) => i.value === item.value)) {
@@ -85,7 +87,7 @@ export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
                             })
                         ) : (
                             <div className="py-2 px-3">
-                                <p>No items</p>
+                                <p>{t('components.multiSelect.noItems')}</p>
                             </div>
                         )}
                     </div>

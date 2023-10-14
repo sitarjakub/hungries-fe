@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
 import { Label } from '@/components/ui/label'
 import { useToast } from '@/components/ui/use-toast'
+import { useTranslation } from 'react-i18next'
 
 interface Credentials {
     email: string
@@ -19,13 +20,14 @@ export const Login = () => {
     const userId = useAppSelector((state) => state.user.id)
     const navigate = useNavigate()
     const { toast } = useToast()
+    const { t } = useTranslation()
     const [loading, setLoading] = useState<boolean>(false)
 
     const onSubmit: SubmitHandler<Credentials> = async (data) => {
         setLoading(true)
         signInWithEmailAndPassword(auth, data.email, data.password)
             .catch((err) => {
-                toast({ title: err.message ?? 'Server error' })
+                toast({ title: err.message ?? t('common.serverError') })
             })
             .finally(() => {
                 setLoading(false)
@@ -40,21 +42,21 @@ export const Login = () => {
         <div className="flex flex-col h-full justify-center w-2/3 mx-auto">
             <h1 className="font-serif text-center text-4xl mb-10">Login</h1>
             <form onSubmit={handleSubmit(onSubmit)}>
-                <Label>Email</Label>
+                <Label>{t('pages.login.email')}</Label>
                 <Input
                     {...register('email')}
-                    placeholder="Your email..."
+                    placeholder={`${t('pages.login.yourEmail')}...`}
                     className="mb-4"
                 />
-                <Label>Password</Label>
+                <Label>{t('pages.login.password')}</Label>
                 <div className="flex items-center gap-3">
                     <Input
                         {...register('password')}
                         type="password"
-                        placeholder="Your password..."
+                        placeholder={`${t('pages.login.yourPassword')}...`}
                     />
                     <Button type="submit" className="px-10" disabled={loading}>
-                        Login
+                        {t('pages.login.login')}
                     </Button>
                 </div>
             </form>

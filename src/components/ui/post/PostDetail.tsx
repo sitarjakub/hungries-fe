@@ -7,11 +7,13 @@ import { IComment, IPost } from '@/services/posts/posts.interface'
 import { PostActions } from '@/components/ui/post/PostActions'
 import { NewComment } from '@/components/ui/comments/NewComment'
 import { CommentsList } from '@/components/ui/comments/CommentsList'
+import { useTranslation } from 'react-i18next'
 
 export const PostDetail = ({ post }: { post: IPost }) => {
     const commentsRef = useRef<HTMLDivElement>(null)
     const newCommentRef = useRef<HTMLInputElement>(null)
 
+    const { t } = useTranslation()
     const [image, setImage] = useState<string>()
     const [comments, setComments] = useState<IComment[]>(post.comments)
 
@@ -51,7 +53,7 @@ export const PostDetail = ({ post }: { post: IPost }) => {
                             <h4>{post.name}</h4>
                             {post.ingredients.length > 0 && (
                                 <>
-                                    <p className="mt-3">Ingredients:</p>
+                                    <p className="mt-3">{t('components.postDetail.ingredients')}:</p>
                                     <ul className="mb-3">
                                         {post.ingredients.map((ingre) => {
                                             return <li key={ingre}>{ingre}</li>
@@ -78,7 +80,7 @@ export const PostDetail = ({ post }: { post: IPost }) => {
                                 postId={post.id}
                                 onSubmit={handleAddComment}
                             />
-                            <p className="my-3">Comments</p>
+                            <p className="my-3">{t('components.postDetail.comments')}</p>
                             <CommentsList comments={comments} />
                         </div>
                     </div>

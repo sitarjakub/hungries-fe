@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/button/button'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { setCurrentUser } from '@/redux/user/userSlice'
 import { PostList } from '@/components/ui/post/PostList'
+import { useTranslation } from 'react-i18next'
 
 export const MyProfile = () => {
     const currentUser = useAppSelector((state) => state.user)
@@ -28,6 +29,7 @@ export const MyProfile = () => {
         collection(db, 'posts'),
         where('author.id', '==', currentUser.id)
     )
+    const { t } = useTranslation()
 
     const uploadProfilePic = (e: ChangeEvent<HTMLInputElement>) => {
         if (e.target.files?.length === 1) {
@@ -54,7 +56,7 @@ export const MyProfile = () => {
                                         setUser((prev) => {
                                             if (prev === undefined) {
                                                 toast({
-                                                    title: 'Server error',
+                                                    title: t('common.serverError'),
                                                     variant: 'destructive',
                                                 })
 
@@ -71,22 +73,22 @@ export const MyProfile = () => {
                                     })
                                     .catch((err) => {
                                         toast({
-                                            title: 'Reload required',
+                                            title: t('pages.myProfile.messages.refreshRequired'),
                                             description:
-                                                err.message ?? 'Image uploaded',
+                                                err.message ?? t('pages.myProfile.messages.imageUploaded'),
                                         })
                                     })
                             })
                             .catch((err) => {
                                 toast({
-                                    title: err.message ?? 'Server error',
+                                    title: err.message ?? t('common.serverError'),
                                     variant: 'destructive',
                                 })
                             })
                     })
                     .catch((err) => {
                         toast({
-                            title: err.message ?? 'Server error',
+                            title: err.message ?? t('common.serverError'),
                             variant: 'destructive',
                         })
                     })
@@ -111,7 +113,7 @@ export const MyProfile = () => {
                 })
                 .catch((err) => {
                     toast({
-                        title: err.message ?? 'Server error',
+                        title: err.message ?? t('common.serverError'),
                         variant: 'destructive',
                     })
                 })

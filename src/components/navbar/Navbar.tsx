@@ -12,12 +12,14 @@ import { useToast } from '@/components/ui/use-toast'
 import { NavbarLink } from '@/components/navbar/NavbarLink'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { removeCurrentUser } from '@/redux/user/userSlice'
+import { useTranslation } from 'react-i18next'
 
 export const Navbar = () => {
     const currentUser = useAppSelector((state) => state.user)
     const dispatch = useAppDispatch()
     const navigate = useNavigate()
     const { toast } = useToast()
+    const { t, i18n } = useTranslation()
 
     const handleLogout = () => {
         auth.signOut()
@@ -31,10 +33,18 @@ export const Navbar = () => {
             })
     }
 
+    const switchLanguage = () => {
+        if(i18n.resolvedLanguage === 'en') {
+            i18n.changeLanguage('cs')
+        }else{
+            i18n.changeLanguage('en')
+        }
+    }
+
     return (
         <div className="fixed top-0 right-5 flex gap-10 justify-end p-2 bg-white">
-            <NavbarLink path="/" title="Home" />
-            <NavbarLink path="/explore" title="Explore" />
+            <NavbarLink path="/" title={t('components.navbar.home')} />
+            <NavbarLink path="/explore" title={t('components.navbar.explore')} />
             {currentUser.id !== undefined ? (
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -51,24 +61,30 @@ export const Navbar = () => {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-[160px]">
                         <DropdownMenuItem onClick={() => navigate('/profile')}>
-                            Profile
+                            {t('components.navbar.dropdown.profile')}
                         </DropdownMenuItem>
                         <DropdownMenuItem
                             onClick={() => navigate('/create-post')}
                         >
-                            Create post
+                            {t('components.navbar.dropdown.createPost')}
                         </DropdownMenuItem>
-                        <DropdownMenuItem>Settings</DropdownMenuItem>
+
+                        <DropdownMenuItem
+                            onClick={switchLanguage}
+                        >
+                            {t('components.navbar.dropdown.switchLanguage')}
+                        </DropdownMenuItem>
+
                         <DropdownMenuSeparator />
                         <DropdownMenuItem onClick={handleLogout}>
-                            Logout
+                            {t('components.navbar.dropdown.logout')}
                         </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
             ) : (
                 <>
-                    <NavbarLink path="/login" title="Login" />
-                    <NavbarLink path="/register" title="Register" />
+                    <NavbarLink path="/login" title={t('components.navbar.login')} />
+                    <NavbarLink path="/register" title={t('components.navbar.register')} />
                 </>
             )}
         </div>

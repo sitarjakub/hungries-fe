@@ -24,6 +24,7 @@ import {
     MultiSelect,
     MultiSelectItem,
 } from '@/components/ui/multiselect/multiselect'
+import { useTranslation } from 'react-i18next'
 
 interface PostData {
     name: string
@@ -45,6 +46,7 @@ export const CreatePost = () => {
 
     const navigate = useNavigate()
     const { toast } = useToast()
+    const { t } = useTranslation()
     const [loading, setLoading] = useState<boolean>(false)
 
     const onSubmit: SubmitHandler<PostData> = async (data) => {
@@ -81,14 +83,14 @@ export const CreatePost = () => {
                                     image: uploadResult.ref.fullPath,
                                 }).catch((err) => {
                                     toast({
-                                        title: err.message ?? 'Server error',
+                                        title: err.message ?? t('common.serverError'),
                                         variant: 'destructive',
                                     })
                                 })
                             })
                             .catch((err) => {
                                 toast({
-                                    title: err.message ?? 'Server error',
+                                    title: err.message ?? t('common.serverError'),
                                     variant: 'destructive',
                                 })
                             })
@@ -103,18 +105,18 @@ export const CreatePost = () => {
                             toast({ title: 'Post saved' })
                         })
                         .catch((err) => {
-                            toast({ title: err.message ?? 'Server error' })
+                            toast({ title: err.message ?? t('common.serverError') })
                         })
                         .finally(() => {
                             setLoading(false)
                         })
                 })
                 .catch((err) => {
-                    toast({ title: err.message ?? 'Server error' })
+                    toast({ title: err.message ?? t('common.serverError') })
                     setLoading(false)
                 })
         } else {
-            toast({ title: "You're not logged in" })
+            toast({ title: t('pages.createPost.messages.notLogged') })
         }
     }
 
@@ -143,7 +145,7 @@ export const CreatePost = () => {
                 })
                 .catch((err) => {
                     toast({
-                        title: err.message ?? 'Server error',
+                        title: err.message ?? t('common.serverError'),
                         variant: 'destructive',
                     })
                 })
@@ -182,7 +184,7 @@ export const CreatePost = () => {
     return (
         <div className="flex flex-col h-full justify-center w-2/3 mx-auto">
             <h1 className="font-serif text-center text-4xl mb-10">
-                Create post
+                {t('pages.createPost.createPost')}
             </h1>
             <form onSubmit={handleSubmit(onSubmit)}>
                 <span
@@ -205,19 +207,19 @@ export const CreatePost = () => {
                     className="hidden"
                 />
 
-                <Label>Name</Label>
+                <Label>{t('pages.createPost.name')}</Label>
                 <Input
                     {...register('name')}
-                    placeholder="Name..."
+                    placeholder={`${t('pages.createPost.name')}...`}
                     className="mb-4"
                 />
-                <Label>Description</Label>
+                <Label>{t('pages.createPost.description')}</Label>
                 <Textarea
                     {...register('description')}
-                    placeholder="Description..."
+                    placeholder={`${t('pages.createPost.description')}...`}
                     className="mb-4 h-72 resize-none"
                 />
-                <Label>Ingredients</Label>
+                <Label>{t('pages.createPost.ingredients')}</Label>
                 <MultiSelect
                     items={ingredients}
                     onSelectChange={(items) => setSelectedIngredients(items)}
@@ -231,7 +233,7 @@ export const CreatePost = () => {
                     className="w-full mt-6"
                     disabled={loading}
                 >
-                    Create post
+                    {t('pages.createPost.createPost')}
                 </Button>
             </form>
         </div>

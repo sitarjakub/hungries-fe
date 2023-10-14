@@ -8,6 +8,7 @@ import { arrayUnion, doc, updateDoc } from 'firebase/firestore'
 import { db } from '@/services/firebase'
 import { toast } from '@/components/ui/use-toast'
 import { IComment } from '@/services/posts/posts.interface'
+import { useTranslation } from 'react-i18next'
 
 export const NewComment = forwardRef<
     HTMLInputElement,
@@ -15,6 +16,7 @@ export const NewComment = forwardRef<
 >(({ postId, onSubmit }, ref) => {
     const currentUser = useAppSelector((state) => state.user)
     const [newComment, setNewComment] = useState<string>('')
+    const { t } = useTranslation()
 
     const submitComment = () => {
         if (
@@ -42,7 +44,7 @@ export const NewComment = forwardRef<
                 })
                 .catch((err) => {
                     toast({
-                        title: err.message ?? 'Server error',
+                        title: err.message ?? t('common.serverError'),
                         variant: 'destructive',
                     })
                 })

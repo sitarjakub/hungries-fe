@@ -4,12 +4,14 @@ import { IPost } from '@/services/posts/posts.interface'
 import { toast } from '@/components/ui/use-toast'
 import { Post } from '@/components/ui/post/Post'
 import { SkeletonPost } from '@/components/ui/skeletons/SkeletonPost'
-import { Dialog } from '../dialog'
-import { PostDetail } from './PostDetail'
+import { Dialog } from '@/components/ui/dialog'
+import { PostDetail } from '@/components/ui/post/PostDetail'
+import { useTranslation } from 'react-i18next'
 
 export const PostList = ({ query }: { query: Query }) => {
     const [posts, setPosts] = useState<IPost[]>([])
     const [openedPost, setOpenedPost] = useState<IPost>()
+    const { t } = useTranslation()
 
     const fetchPosts = () => {
         getDocs(query)
@@ -26,7 +28,7 @@ export const PostList = ({ query }: { query: Query }) => {
                 })
             })
             .catch((err) => {
-                toast({ title: err.message ?? 'Server error' })
+                toast({ title: err.message ?? t('common.serverError') })
             })
     }
 

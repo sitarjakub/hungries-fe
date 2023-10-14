@@ -12,6 +12,7 @@ import {
     updateDoc,
 } from 'firebase/firestore'
 import { cn } from '@/lib/utils'
+import { useTranslation } from 'react-i18next'
 
 export const PostActions = ({
     post,
@@ -22,6 +23,7 @@ export const PostActions = ({
     commentsAction: () => void
     containerClass?: string
 }) => {
+    const { t } = useTranslation()
     const currentUser = auth.currentUser
     const [liked, setLiked] = useState<boolean>(
         currentUser ? post.likes.includes(currentUser.uid) : false
@@ -44,14 +46,14 @@ export const PostActions = ({
                             })
                             .catch((err) => {
                                 toast({
-                                    title: err.message ?? 'Server error',
+                                    title: err.message ?? t('common.serverError'),
                                     variant: 'destructive',
                                 })
                             })
                     })
                     .catch((err) => {
                         toast({
-                            title: err.message ?? 'Server error',
+                            title: err.message ?? t('common.serverError'),
                             variant: 'destructive',
                         })
                     })
@@ -69,14 +71,14 @@ export const PostActions = ({
                             })
                             .catch((err) => {
                                 toast({
-                                    title: err.message ?? 'Server error',
+                                    title: err.message ?? t('common.serverError'),
                                     variant: 'destructive',
                                 })
                             })
                     })
                     .catch((err) => {
                         toast({
-                            title: err.message ?? 'Server error',
+                            title: err.message ?? t('common.serverError'),
                             variant: 'destructive',
                         })
                     })
@@ -95,7 +97,7 @@ export const PostActions = ({
                 })
                 .catch((err) => {
                     toast({
-                        title: err.message ?? 'Server error',
+                        title: err.message ?? t('common.serverError'),
                         variant: 'destructive',
                     })
                 })

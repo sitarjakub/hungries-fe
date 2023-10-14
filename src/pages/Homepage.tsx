@@ -7,11 +7,13 @@ import { useToast } from '@/components/ui/use-toast'
 import { Query, collection, limit, query, where } from 'firebase/firestore'
 import { db } from '@/services/firebase'
 import { PostList } from '@/components/ui/post/PostList'
+import { useTranslation } from 'react-i18next'
 
 export const Homepage = () => {
     const [ingredients, setIngredients] = useState<string[]>([])
 
     const { toast } = useToast()
+    const { t } = useTranslation()
     const { register, handleSubmit, reset } = useForm<{ ingredient: string }>()
     const [searchQuery, setSearchQuery] = useState<Query>(
         query(collection(db, 'posts'), limit(10))
@@ -21,7 +23,7 @@ export const Homepage = () => {
         const loweredIngredient = data.ingredient.toLowerCase()
 
         if (ingredients.includes(loweredIngredient)) {
-            toast({ title: 'Ingredient already included' })
+            toast({ title: t('pages.homepage.messages.alreadyIncluded') })
         } else {
             setIngredients((prev) => [...prev, loweredIngredient])
             reset()
@@ -49,11 +51,11 @@ export const Homepage = () => {
             <h1 className="text-center text-4xl mb-10">Hungries</h1>
 
             <form onSubmit={handleSubmit(onSubmit)}>
-                <Label>Type available ingredients:</Label>
+                <Label>{t('pages.homepage.searchLabel')}</Label>
                 <div className="flex items-center gap-3 mt-1">
-                    <Input {...register('ingredient')} placeholder="Eggs.." />
+                    <Input {...register('ingredient')} placeholder={`${t('pages.homepage.searchPlaceholder')}...`} />
                     <Button type="submit" className="px-10">
-                        Add
+                        {t('pages.homepage.add')}
                     </Button>
                 </div>
             </form>

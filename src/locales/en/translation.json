@@ -1,0 +1,75 @@
+{
+    "common": {
+        "serverError": "Server error"
+    },
+    "components": {
+        "navbar": {
+            "login": "Login",
+            "register": "Register",
+            "home": "Home",
+            "explore": "Explore",
+            "dropdown": {
+                "profile": "Profile",
+                "createPost": "Create post",
+                "switchLanguage": "Switch language",
+                "logout": "Logout"
+            }
+        },
+        "postDetail": {
+            "ingredients": "Ingredients",
+            "comments": "Comments"
+        },
+        "commentsList": {
+            "noComments": "No comments"
+        },
+        "multiSelect": {
+            "noItems": "No items"
+        }
+    },
+    "pages": {
+        "login": {
+            "email": "Email",
+            "yourEmail": "Your email",
+            "password": "Password",
+            "yourPassword": "Your password",
+            "login": "Login"
+        },
+        "register": {
+            "messages": {
+                "success": "You have successfully registered",
+                "passwordsDontMatch": "Passwords don't match"
+            },
+            "register": "Register",
+            "name": "Name",
+            "namePlaceholder": "How should we call you?",
+            "email": "Email",
+            "yourEmail": "Your email",
+            "password": "Password",
+            "yourPassword": "Your password",
+            "repeatPassword": "Repeat password"
+        },
+        "homepage": {
+            "messages": {
+                "alreadyIncluded": "Ingredient is already included"
+            },
+            "searchLabel": "Type available ingredients",
+            "searchPlaceholder": "Eggs",
+            "add": "Add"
+        },
+        "myProfile": {
+            "messages": {
+                "refreshRequired": "Refresh required",
+                "imageUploaded": "Image uploaded"
+            }
+        },
+        "createPost": {
+            "messages": {
+                "notLogged": "You are not logged in"
+            },
+            "createPost": "Create post",
+            "name": "Name",
+            "description": "Description",
+            "ingredients": "Ingredients"
+        }
+    }
+}

@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
 import { doc, setDoc } from 'firebase/firestore'
+import { useTranslation } from 'react-i18next'
 
 interface Credentials {
     displayName: string
@@ -22,6 +23,7 @@ export const Register = () => {
     const userId = useAppSelector((state) => state.user.id)
     const navigate = useNavigate()
     const { toast } = useToast()
+    const { t } = useTranslation()
     const [loading, setLoading] = useState<boolean>(false)
 
     const onSubmit: SubmitHandler<Credentials> = (data) => {
@@ -35,21 +37,21 @@ export const Register = () => {
                         posts: [],
                     })
                         .then(() => {
-                            toast({ title: 'Successfully registered' })
+                            toast({ title: t('pages.register.messages.success') })
                         })
                         .catch((err) => {
-                            toast({ title: err.message ?? 'Server error' })
+                            toast({ title: err.message ?? t('common.serverError') })
                         })
                         .finally(() => {
                             setLoading(false)
                         })
                 })
                 .catch((err) => {
-                    toast({ title: err.message ?? 'Server error' })
+                    toast({ title: err.message ?? t('common.serverError') })
                     setLoading(false)
                 })
         } else {
-            toast({ title: "Passwords don't match" })
+            toast({ title: t('pages.register.messages.passwordsDontMatch') })
         }
     }
 
@@ -59,36 +61,36 @@ export const Register = () => {
 
     return (
         <div className="flex flex-col h-full justify-center w-2/3 mx-auto">
-            <h1 className="font-serif text-center text-4xl mb-10">Register</h1>
+            <h1 className="font-serif text-center text-4xl mb-10">{t('pages.register.register')}</h1>
             <form onSubmit={handleSubmit(onSubmit)}>
-                <Label>Name</Label>
+                <Label>{t('pages.register.name')}</Label>
                 <Input
                     {...register('displayName')}
-                    placeholder="How shoud we call you?"
+                    placeholder={`${t('pages.register.namePlaceholder')}...`}
                     className="mb-4"
                 />
-                <Label>Email</Label>
+                <Label>{t('pages.register.email')}</Label>
                 <Input
                     {...register('email')}
-                    placeholder="Your email..."
+                    placeholder={`${t('pages.register.yourEmail')}...`}
                     className="mb-4"
                 />
-                <Label>Password</Label>
+                <Label>{t('pages.register.password')}</Label>
                 <Input
                     {...register('password')}
                     type="password"
-                    placeholder="Your password..."
+                    placeholder={`${t('pages.register.yourPassword')}...`}
                     className="mb-4"
                 />
-                <Label>Repeat password</Label>
+                <Label>{t('pages.register.repeatPassword')}</Label>
                 <div className="flex items-center">
                     <Input
                         {...register('repeatPassword')}
                         type="password"
-                        placeholder="Repeat password..."
+                        placeholder={`${t('pages.register.repeatPassword')}...`}
                     />
                     <Button type="submit" className="px-10" disabled={loading}>
-                        Register
+                        {t('pages.register.register')}
                     </Button>
                 </div>
             </form>
