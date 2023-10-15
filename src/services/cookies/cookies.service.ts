@@ -36,4 +36,10 @@ export const CookieService = {
         }
         return undefined
     },
+    removeAllCookies: () => {
+        Cookies.remove('access_token')
+        Cookies.remove('access_token_exp')
+        Cookies.remove('refresh_token')
+        Cookies.remove('refresh_token_exp')
+    },
 }

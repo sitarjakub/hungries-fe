@@ -29,3 +29,8 @@ export interface ILoginResponse {
     accessToken: IToken
     refreshToken: IToken
 }
+
+export interface IRefreshTokensResponse {
+    accessToken: IToken
+    refreshToken: IToken
+}
