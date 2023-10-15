@@ -15,10 +15,6 @@ export interface IRegisterData {
     profilePic?: string
 }
 
-export interface IRegisterResponse {
-    user: IUser
-}
-
 export interface ILoginData {
     email: string
     password: string

@@ -13,11 +13,12 @@ export const AuthHOC = (Component: ComponentType, authenticate?: boolean) => {
         const refreshToken = CookieService.getRefreshToken()
         const currentTime = new Date().getTime()
 
-        const handleLogout = async (): Promise<void> => {
-            await CookieService.removeAllCookies()
+        const handleLogout = () => {
+            CookieService.removeAllCookies()
             navigate('/login', {
                 state: { from: window.location.pathname },
             })
+            setLoading(false)
         }
 
         const handleTokenUpdate = async (): Promise<void> => {
@@ -26,43 +27,29 @@ export const AuthHOC = (Component: ComponentType, authenticate?: boolean) => {
                     await UserService.refreshTokens(refreshToken.token)
                     setLoading(false)
                 } catch {
-                    await handleLogout()
+                    handleLogout()
                 }
             } else handleLogout()
         }
 
-        if (!authenticate) {
-            return
-        }
+        if (!authenticate) setLoading(false)
 
         if (accessToken && refreshToken) {
             if (
                 currentTime >= accessToken.expiration &&
                 currentTime >= refreshToken.expiration
-            ) {
-                handleLogout()
-                return
-            }
-
-            if (currentTime > accessToken.expiration) {
+            ) handleLogout()
+            else if (currentTime > accessToken.expiration) {
                 if (
                     refreshToken !== undefined &&
                     currentTime < refreshToken.expiration
-                ) {
-                    handleTokenUpdate()
-                } else {
-                    if (accessToken !== undefined) {
-                        handleLogout()
-                    } else {
-                        navigate('/login')
-                    }
-                }
-                return
-            }
+                ) handleTokenUpdate()
+                else handleLogout()
+            } else handleLogout()
         } else handleLogout()
     }, [])
 
-    return loading ? (
+    return loading === false ? (
         <div className="w-100 flex min-h-screen">
             <div className="fixed top-0 left-0 overflow-hidden w-2/5 h-screen picnic-img bg-cover"></div>
             <div className="ml-auto w-3/5 min-h-screen">

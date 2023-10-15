@@ -3,12 +3,11 @@ import {
     ILoginResponse,
     IRefreshTokensResponse,
     IRegisterData,
-    IRegisterResponse,
 } from '@/services/users/users.interface'
 import { requests } from '@/services//http.no-auth'
 
 export const UserService = {
-    register: (data: IRegisterData): Promise<IRegisterResponse> => {
+    register: (data: IRegisterData): Promise<ILoginResponse> => {
         return requests.post(`users/register`, data)
     },
     login: (data: ILoginData): Promise<ILoginResponse> => {

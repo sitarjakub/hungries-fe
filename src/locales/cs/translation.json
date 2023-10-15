@@ -4,6 +4,9 @@
     },
     "components": {
         "navbar": {
+            "messages": {
+                "logout": "Odhlášení proběhlo úspěšně"
+            },
             "login": "Přihlášení",
             "register": "Registrace",
             "home": "Domů",

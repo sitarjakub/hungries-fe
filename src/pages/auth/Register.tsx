@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { useToast } from '@/components/ui/use-toast'
 import { useNavigate } from 'react-router-dom'
-import { useAppSelector } from '@/redux/store'
+import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
 import { useTranslation } from 'react-i18next'
 import { UserService } from '@/services/users/users.service'
+import { CookieService } from '@/services/cookies/cookies.service'
+import { setCurrentUser } from '@/redux/user/userSlice'
 
 interface Credentials {
     displayName: string
@@ -20,6 +22,7 @@ export const Register = () => {
     const { register, handleSubmit } = useForm<Credentials>()
     const userId = useAppSelector((state) => state.user.id)
     const navigate = useNavigate()
+    const dispatch = useAppDispatch()
     const { toast } = useToast()
     const { t } = useTranslation()
     const [loading, setLoading] = useState<boolean>(false)
@@ -27,9 +30,19 @@ export const Register = () => {
     const onSubmit: SubmitHandler<Credentials> = (data) => {
         if (data.password === data.repeatPassword) {
             setLoading(true)
-            UserService.register(data).finally(() => {
-                setLoading(false)
-            })
+            UserService.register(data)
+                .then((res) => {
+                    dispatch(setCurrentUser(res.user))
+                    CookieService.setAccessToken(res.accessToken)
+                    CookieService.setRefreshToken(res.refreshToken)
+                    toast({
+                        title: t('pages.register.messages.success'),
+                    })
+                    navigate('/')
+                })
+                .finally(() => {
+                    setLoading(false)
+                })
         } else {
             toast({ title: t('pages.register.messages.passwordsDontMatch') })
         }

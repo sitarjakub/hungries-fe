@@ -12,6 +12,7 @@ import { NavbarLink } from '@/components/navbar/NavbarLink'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { removeCurrentUser } from '@/redux/user/userSlice'
 import { useTranslation } from 'react-i18next'
+import { CookieService } from '@/services/cookies/cookies.service'
 
 export const Navbar = () => {
     const currentUser = useAppSelector((state) => state.user)
@@ -20,7 +21,14 @@ export const Navbar = () => {
     const { toast } = useToast()
     const { t, i18n } = useTranslation()
 
-    const handleLogout = () => {}
+    const handleLogout = () => {
+        CookieService.removeAllCookies()
+        dispatch(removeCurrentUser())
+        toast({
+            title: t('components.navbar.messages.logout')
+        })
+        navigate('/login')
+    }
 
     const switchLanguage = () => {
         if (i18n.resolvedLanguage === 'en') {

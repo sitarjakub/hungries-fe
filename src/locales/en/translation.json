@@ -4,6 +4,9 @@
     },
     "components": {
         "navbar": {
+            "messages": {
+                "logout": "You've been logged out"
+            },
             "login": "Login",
             "register": "Register",
             "home": "Home",
