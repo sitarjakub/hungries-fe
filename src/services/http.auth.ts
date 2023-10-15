@@ -1,46 +1,48 @@
 import ky from 'ky'
+import { CookieService } from './cookies/cookies.service'
+import { UserService } from './users/users.service'
 
 const APIURL = import.meta.env.VITE_API_URL
 
 export const instanceAuth = ky.extend({
     prefixUrl: APIURL,
-    timeout: 1000 * 10,
+    timeout: 1000 * 60,
     hooks: {
         beforeRequest: [
-            // async (request) => {
-            //     request.headers.set('accept', 'application/json')
-            //     if (!(request.body instanceof FormData)) {
-            //         if (request.headers.get('Content-type') === null) {
-            //             request.headers.set('Content-type', 'application/json')
-            //         }
-            //     }
-            //     try {
-            //         let token = CookiesService.getAccessToken()
-            //         const accessExpiration =
-            //             CookiesService.getAccessExpiration()
-            //         const currentTime = new Date().getTime()
-            //         if (currentTime > accessExpiration) {
-            //             await RefreshTokenService.updateToken()
-            //             token = CookiesService.getAccessToken()
-            //         }
-            //         if (token !== undefined && token !== null) {
-            //             request.headers.set('Authorization', `Bearer ${token}`)
-            //         }
-            //     } catch (err) {
-            //         if (err instanceof Error) throw Error(err.message)
-            //     }
-            // },
+            async (request) => {
+                request.headers.set('accept', 'application/json')
+                if (!(request.body instanceof FormData)) {
+                    if (request.headers.get('Content-type') === null) {
+                        request.headers.set('Content-type', 'application/json')
+                    }
+                }
+                try {
+                    let token = CookieService.getAccessToken()
+                    const currentTime = new Date().getTime()
+                    if (token === undefined || currentTime > token.expiration) {
+                        await UserService.refreshTokens()
+                        token = CookieService.getAccessToken()
+                    }
+
+                    if (token !== undefined && token !== null) {
+                        request.headers.set('Authorization', token.token)
+                    }
+                } catch (err) {
+                    if (err instanceof Error) throw Error(err.message)
+                }
+            },
         ],
         afterResponse: [
             async (request, _options, response) => {
                 if (response.status === 401) {
-                    // await RefreshTokenService.updateToken().catch(() => {
-                    //     CookiesService.removeAllCookies()
-                    // })
-                    // return instanceAuth(request)
+                    await UserService.refreshTokens().catch(() => {
+                        CookieService.removeAllCookies()
+                    })
+                    return instanceAuth(request)
                 } else if (!response.ok) {
                     const errorResponse = await response.json()
-                    const message = errorResponse.msg
+                    const message =
+                        errorResponse.message || 'Something went wrong'
                     throw new Error(message)
                 }
                 return response

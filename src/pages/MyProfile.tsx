@@ -9,6 +9,7 @@ import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { setCurrentUser } from '@/redux/user/userSlice'
 import { PostList } from '@/components/ui/post/PostList'
 import { useTranslation } from 'react-i18next'
+import { UserService } from '@/services/users/users.service'
 
 export const MyProfile = () => {
     const currentUser = useAppSelector((state) => state.user)
@@ -24,7 +25,7 @@ export const MyProfile = () => {
     }
 
     useEffect(() => {
-        // get data
+        UserService.whoAmI()
     }, [currentUser.id, navigate])
 
     return (

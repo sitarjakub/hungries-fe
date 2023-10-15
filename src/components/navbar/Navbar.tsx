@@ -25,7 +25,7 @@ export const Navbar = () => {
         CookieService.removeAllCookies()
         dispatch(removeCurrentUser())
         toast({
-            title: t('components.navbar.messages.logout')
+            title: t('components.navbar.messages.logout'),
         })
         navigate('/login')
     }

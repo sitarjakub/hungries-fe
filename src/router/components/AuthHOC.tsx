@@ -24,7 +24,7 @@ export const AuthHOC = (Component: ComponentType, authenticate?: boolean) => {
         const handleTokenUpdate = async (): Promise<void> => {
             if (refreshToken) {
                 try {
-                    await UserService.refreshTokens(refreshToken.token)
+                    await UserService.refreshTokens()
                     setLoading(false)
                 } catch {
                     handleLogout()
@@ -38,12 +38,14 @@ export const AuthHOC = (Component: ComponentType, authenticate?: boolean) => {
             if (
                 currentTime >= accessToken.expiration &&
                 currentTime >= refreshToken.expiration
-            ) handleLogout()
+            )
+                handleLogout()
             else if (currentTime > accessToken.expiration) {
                 if (
                     refreshToken !== undefined &&
                     currentTime < refreshToken.expiration
-                ) handleTokenUpdate()
+                )
+                    handleTokenUpdate()
                 else handleLogout()
             } else handleLogout()
         } else handleLogout()

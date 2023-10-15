@@ -4,7 +4,6 @@ import { publicRoutes } from '@/router/routes/public-routes'
 import { AuthHOC } from '@/router/components/AuthHOC'
 import { Toaster } from '@/components/ui/toaster'
 import { authRoutes } from '@/router/routes/auth-routes'
-import { CookieService } from '@/services/cookies/cookies.service'
 import { UserService } from '@/services/users/users.service'
 import { Provider } from 'react-redux'
 import { store } from '@/redux/store'
@@ -12,10 +11,7 @@ import { store } from '@/redux/store'
 export const Router = () => {
     setInterval(
         () => {
-            const refreshToken = CookieService.getRefreshToken()
-            if (refreshToken) {
-                UserService.refreshTokens(refreshToken.token)
-            }
+            UserService.refreshTokens()
         },
         1000 * 60 * 8 // 8 minutes
     )
