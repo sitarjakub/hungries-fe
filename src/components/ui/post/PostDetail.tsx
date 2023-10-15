@@ -1,8 +1,6 @@
 import { DialogContent } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useEffect, useRef, useState } from 'react'
-import { getDownloadURL, ref } from 'firebase/storage'
-import { storage } from '@/services/firebase'
 import { IComment, IPost } from '@/services/posts/posts.interface'
 import { PostActions } from '@/components/ui/post/PostActions'
 import { NewComment } from '@/components/ui/comments/NewComment'
@@ -27,11 +25,7 @@ export const PostDetail = ({ post }: { post: IPost }) => {
     }
 
     useEffect(() => {
-        if (post.image) {
-            getDownloadURL(ref(storage, post.image)).then((imageUrl) => {
-                setImage(imageUrl)
-            })
-        }
+        // get post image
     }, [post.image])
 
     return (
@@ -53,7 +47,10 @@ export const PostDetail = ({ post }: { post: IPost }) => {
                             <h4>{post.name}</h4>
                             {post.ingredients.length > 0 && (
                                 <>
-                                    <p className="mt-3">{t('components.postDetail.ingredients')}:</p>
+                                    <p className="mt-3">
+                                        {t('components.postDetail.ingredients')}
+                                        :
+                                    </p>
                                     <ul className="mb-3">
                                         {post.ingredients.map((ingre) => {
                                             return <li key={ingre}>{ingre}</li>
@@ -80,7 +77,9 @@ export const PostDetail = ({ post }: { post: IPost }) => {
                                 postId={post.id}
                                 onSubmit={handleAddComment}
                             />
-                            <p className="my-3">{t('components.postDetail.comments')}</p>
+                            <p className="my-3">
+                                {t('components.postDetail.comments')}
+                            </p>
                             <CommentsList comments={comments} />
                         </div>
                     </div>

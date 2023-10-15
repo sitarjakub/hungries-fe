@@ -1,17 +1,7 @@
 import { ChangeEvent, useEffect, useState } from 'react'
-import { db, storage } from '@/services/firebase'
 import { useNavigate } from 'react-router-dom'
 import { IUser } from '@/services/users/users.interface'
-import {
-    collection,
-    doc,
-    getDoc,
-    query,
-    updateDoc,
-    where,
-} from 'firebase/firestore'
 import { toast } from '@/components/ui/use-toast'
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage'
 import { Avatar } from '@/components/ui/avatar'
 import { SkeletonProfile } from '@/components/ui/skeletons/SkeletonProfile'
 import { Button } from '@/components/ui/button/button'
@@ -25,99 +15,16 @@ export const MyProfile = () => {
     const dispatch = useAppDispatch()
     const [user, setUser] = useState<IUser | undefined>()
     const navigate = useNavigate()
-    const searchQuery = query(
-        collection(db, 'posts'),
-        where('author.id', '==', currentUser.id)
-    )
     const { t } = useTranslation()
 
     const uploadProfilePic = (e: ChangeEvent<HTMLInputElement>) => {
         if (e.target.files?.length === 1) {
-            if (user !== undefined) {
-                const storageRef = ref(storage, `${user.id}/profile`)
-                uploadBytes(storageRef, e.target.files[0])
-                    .then((uploadResult) => {
-                        const userRef = doc(db, 'users', user.id)
-                        updateDoc(userRef, {
-                            profilePic: uploadResult.ref.fullPath,
-                        })
-                            .then(() => {
-                                getDownloadURL(
-                                    ref(storage, uploadResult.ref.fullPath)
-                                )
-                                    .then((imageUrl) => {
-                                        dispatch(
-                                            setCurrentUser({
-                                                ...currentUser,
-                                                profilePic: imageUrl,
-                                            })
-                                        )
-
-                                        setUser((prev) => {
-                                            if (prev === undefined) {
-                                                toast({
-                                                    title: t('common.serverError'),
-                                                    variant: 'destructive',
-                                                })
-
-                                                return undefined
-                                            } else {
-                                                return {
-                                                    ...prev,
-                                                    profilePic:
-                                                        uploadResult.ref
-                                                            .fullPath,
-                                                }
-                                            }
-                                        })
-                                    })
-                                    .catch((err) => {
-                                        toast({
-                                            title: t('pages.myProfile.messages.refreshRequired'),
-                                            description:
-                                                err.message ?? t('pages.myProfile.messages.imageUploaded'),
-                                        })
-                                    })
-                            })
-                            .catch((err) => {
-                                toast({
-                                    title: err.message ?? t('common.serverError'),
-                                    variant: 'destructive',
-                                })
-                            })
-                    })
-                    .catch((err) => {
-                        toast({
-                            title: err.message ?? t('common.serverError'),
-                            variant: 'destructive',
-                        })
-                    })
-            } else {
-                return null
-                // TODO: Register popup
-            }
+            // upload profile pic
         }
     }
 
     useEffect(() => {
-        if (currentUser.id === undefined) navigate('/')
-        else {
-            const userRef = doc(db, 'users', currentUser.id)
-            getDoc(userRef)
-                .then((newUser) => {
-                    const newUserData = {
-                        id: newUser.id,
-                        ...newUser.data(),
-                    } as IUser
-                    setUser(newUserData)
-                })
-                .catch((err) => {
-                    toast({
-                        title: err.message ?? t('common.serverError'),
-                        variant: 'destructive',
-                    })
-                })
-        }
+        // get data
     }, [currentUser.id, navigate])
 
     return (
@@ -161,7 +68,7 @@ export const MyProfile = () => {
                 <SkeletonProfile />
             )}
 
-            <PostList query={searchQuery} />
+            {/* <PostList query={searchQuery} /> */}
         </div>
     )
 }

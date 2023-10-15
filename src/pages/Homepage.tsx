@@ -4,8 +4,6 @@ import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
 import { useToast } from '@/components/ui/use-toast'
-import { Query, collection, limit, query, where } from 'firebase/firestore'
-import { db } from '@/services/firebase'
 import { PostList } from '@/components/ui/post/PostList'
 import { useTranslation } from 'react-i18next'
 
@@ -15,9 +13,6 @@ export const Homepage = () => {
     const { toast } = useToast()
     const { t } = useTranslation()
     const { register, handleSubmit, reset } = useForm<{ ingredient: string }>()
-    const [searchQuery, setSearchQuery] = useState<Query>(
-        query(collection(db, 'posts'), limit(10))
-    )
 
     const onSubmit: SubmitHandler<{ ingredient: string }> = async (data) => {
         const loweredIngredient = data.ingredient.toLowerCase()
@@ -36,14 +31,7 @@ export const Homepage = () => {
     }
 
     useEffect(() => {
-        setSearchQuery(
-            ingredients.length > 0
-                ? query(
-                      collection(db, 'posts'),
-                      where('ingredients', 'array-contains-any', ingredients)
-                  )
-                : query(collection(db, 'posts'), limit(10))
-        )
+        // get posts
     }, [ingredients, toast])
 
     return (
@@ -53,7 +41,12 @@ export const Homepage = () => {
             <form onSubmit={handleSubmit(onSubmit)}>
                 <Label>{t('pages.homepage.searchLabel')}</Label>
                 <div className="flex items-center gap-3 mt-1">
-                    <Input {...register('ingredient')} placeholder={`${t('pages.homepage.searchPlaceholder')}...`} />
+                    <Input
+                        {...register('ingredient')}
+                        placeholder={`${t(
+                            'pages.homepage.searchPlaceholder'
+                        )}...`}
+                    />
                     <Button type="submit" className="px-10">
                         {t('pages.homepage.add')}
                     </Button>
@@ -76,7 +69,7 @@ export const Homepage = () => {
                 </div>
             )}
 
-            <PostList query={searchQuery} />
+            {/* <PostList query={searchQuery} /> */}
         </div>
     )
 }

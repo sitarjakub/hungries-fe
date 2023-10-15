@@ -1,7 +1,5 @@
 import { IPost } from '@/services/posts/posts.interface'
-import { getDownloadURL, ref } from 'firebase/storage'
 import { useEffect, useState } from 'react'
-import { storage } from '@/services/firebase'
 import { Skeleton } from '@/components/ui/skeleton'
 import { PostActions } from '@/components/ui/post/PostActions'
 
@@ -24,11 +22,7 @@ export const Post = ({
     }
 
     useEffect(() => {
-        if (post.image) {
-            getDownloadURL(ref(storage, post.image)).then((imageUrl) => {
-                setImage(imageUrl)
-            })
-        }
+        // get image
     }, [post.image])
 
     return (

@@ -6,7 +6,6 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { Avatar } from '@/components/ui/avatar'
-import { auth } from '@/services/firebase'
 import { useNavigate } from 'react-router-dom'
 import { useToast } from '@/components/ui/use-toast'
 import { NavbarLink } from '@/components/navbar/NavbarLink'
@@ -21,22 +20,12 @@ export const Navbar = () => {
     const { toast } = useToast()
     const { t, i18n } = useTranslation()
 
-    const handleLogout = () => {
-        auth.signOut()
-            .then(() => {
-                dispatch(removeCurrentUser())
-                navigate('/login')
-                toast({ title: 'Signed out' })
-            })
-            .catch((err) => {
-                toast({ title: err.message ?? 'Server error' })
-            })
-    }
+    const handleLogout = () => {}
 
     const switchLanguage = () => {
-        if(i18n.resolvedLanguage === 'en') {
+        if (i18n.resolvedLanguage === 'en') {
             i18n.changeLanguage('cs')
-        }else{
+        } else {
             i18n.changeLanguage('en')
         }
     }
@@ -44,7 +33,10 @@ export const Navbar = () => {
     return (
         <div className="fixed top-0 right-5 flex gap-10 justify-end p-2 bg-white">
             <NavbarLink path="/" title={t('components.navbar.home')} />
-            <NavbarLink path="/explore" title={t('components.navbar.explore')} />
+            <NavbarLink
+                path="/explore"
+                title={t('components.navbar.explore')}
+            />
             {currentUser.id !== undefined ? (
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -69,9 +61,7 @@ export const Navbar = () => {
                             {t('components.navbar.dropdown.createPost')}
                         </DropdownMenuItem>
 
-                        <DropdownMenuItem
-                            onClick={switchLanguage}
-                        >
+                        <DropdownMenuItem onClick={switchLanguage}>
                             {t('components.navbar.dropdown.switchLanguage')}
                         </DropdownMenuItem>
 
@@ -83,8 +73,14 @@ export const Navbar = () => {
                 </DropdownMenu>
             ) : (
                 <>
-                    <NavbarLink path="/login" title={t('components.navbar.login')} />
-                    <NavbarLink path="/register" title={t('components.navbar.register')} />
+                    <NavbarLink
+                        path="/login"
+                        title={t('components.navbar.login')}
+                    />
+                    <NavbarLink
+                        path="/register"
+                        title={t('components.navbar.register')}
+                    />
                 </>
             )}
         </div>

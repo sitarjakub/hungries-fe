@@ -1,7 +1,5 @@
 import { IComment } from '@/services/posts/posts.interface'
-import { getDownloadURL, ref } from 'firebase/storage'
 import { useEffect, useState } from 'react'
-import { storage } from '@/services/firebase'
 import { toast } from '@/components/ui/use-toast'
 import { Avatar } from '@/components/ui/avatar'
 import { useTranslation } from 'react-i18next'
@@ -11,16 +9,7 @@ export const Comment = ({ comment }: { comment: IComment }) => {
     const { t } = useTranslation()
 
     useEffect(() => {
-        getDownloadURL(ref(storage, `${comment.author.id}/profile`))
-            .then((imageUrl) => {
-                setProfilePic(imageUrl)
-            })
-            .catch((err) => {
-                toast({
-                    title: err.message ?? t('common.serverError'),
-                    variant: 'destructive',
-                })
-            })
+        // get data
     }, [comment.author.id])
 
     return (

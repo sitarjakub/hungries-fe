@@ -4,8 +4,6 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
 import { Send } from 'lucide-react'
 import { forwardRef, useState } from 'react'
-import { arrayUnion, doc, updateDoc } from 'firebase/firestore'
-import { db } from '@/services/firebase'
 import { toast } from '@/components/ui/use-toast'
 import { IComment } from '@/services/posts/posts.interface'
 import { useTranslation } from 'react-i18next'
@@ -18,38 +16,7 @@ export const NewComment = forwardRef<
     const [newComment, setNewComment] = useState<string>('')
     const { t } = useTranslation()
 
-    const submitComment = () => {
-        if (
-            currentUser !== undefined &&
-            currentUser.id !== undefined &&
-            currentUser.displayName !== undefined
-        ) {
-            const postRef = doc(db, 'posts', postId)
-            const commentData = {
-                id: `${currentUser.id}${new Date().getTime().toString()}`,
-                author: {
-                    id: currentUser.id,
-                    displayName: currentUser.displayName,
-                },
-                content: newComment,
-            }
-
-            updateDoc(postRef, {
-                comments: arrayUnion(commentData),
-            })
-                .then(() => {
-                    onSubmit(commentData)
-                    toast({ title: 'Comment submitted' })
-                    setNewComment('')
-                })
-                .catch((err) => {
-                    toast({
-                        title: err.message ?? t('common.serverError'),
-                        variant: 'destructive',
-                    })
-                })
-        }
-    }
+    const submitComment = () => {}
 
     return (
         <div className="flex items-center gap-3 w-full">

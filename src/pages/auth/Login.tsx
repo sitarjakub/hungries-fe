@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react'
-import { signInWithEmailAndPassword } from 'firebase/auth'
-import { auth } from '@/services/firebase'
 import { useAppSelector } from '@/redux/store'
 import { useNavigate } from 'react-router-dom'
 import { SubmitHandler, useForm } from 'react-hook-form'
@@ -9,6 +7,8 @@ import { Button } from '@/components/ui/button/button'
 import { Label } from '@/components/ui/label'
 import { useToast } from '@/components/ui/use-toast'
 import { useTranslation } from 'react-i18next'
+import { UserService } from '@/services/users/users.service'
+import { CookieService } from '@/services/cookies/cookies.service'
 
 interface Credentials {
     email: string
@@ -25,9 +25,16 @@ export const Login = () => {
 
     const onSubmit: SubmitHandler<Credentials> = async (data) => {
         setLoading(true)
-        signInWithEmailAndPassword(auth, data.email, data.password)
+        UserService.login(data)
+            .then((res) => {
+                CookieService.setAccessToken(res.accessToken)
+                CookieService.setRefreshToken(res.refreshToken)
+            })
             .catch((err) => {
-                toast({ title: err.message ?? t('common.serverError') })
+                toast({
+                    title: 'Error',
+                    description: err.message ?? t('common.serverError'),
+                })
             })
             .finally(() => {
                 setLoading(false)

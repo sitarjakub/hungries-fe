@@ -6,19 +6,6 @@ import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
 import { Textarea } from '@/components/ui/textarea'
-import {
-    addDoc,
-    arrayUnion,
-    collection,
-    doc,
-    getDocs,
-    limit,
-    query,
-    updateDoc,
-    where,
-} from 'firebase/firestore'
-import { auth, db, storage } from '@/services/firebase'
-import { ref, uploadBytes } from 'firebase/storage'
 import { Camera } from 'lucide-react'
 import {
     MultiSelect,
@@ -49,76 +36,7 @@ export const CreatePost = () => {
     const { t } = useTranslation()
     const [loading, setLoading] = useState<boolean>(false)
 
-    const onSubmit: SubmitHandler<PostData> = async (data) => {
-        const user = auth.currentUser ?? false
-        if (user) {
-            setLoading(true)
-
-            addDoc(collection(db, 'posts'), {
-                name: data.name,
-                author: {
-                    id: user.uid,
-                    email: user.email,
-                },
-                description: data.description.replace(
-                    /(?:\r\n|\r|\n)/g,
-                    '<br>'
-                ),
-                ingredients: selectedIngredients.map((item) => item.value),
-                likes: [],
-                comments: [],
-            })
-                .then(async (docRef) => {
-                    if (picUploadRef.current?.files?.length === 1) {
-                        const storageRef = ref(
-                            storage,
-                            `${user.uid}/${docRef.id}`
-                        )
-                        await uploadBytes(
-                            storageRef,
-                            picUploadRef.current.files[0]
-                        )
-                            .then((uploadResult) => {
-                                updateDoc(docRef, {
-                                    image: uploadResult.ref.fullPath,
-                                }).catch((err) => {
-                                    toast({
-                                        title: err.message ?? t('common.serverError'),
-                                        variant: 'destructive',
-                                    })
-                                })
-                            })
-                            .catch((err) => {
-                                toast({
-                                    title: err.message ?? t('common.serverError'),
-                                    variant: 'destructive',
-                                })
-                            })
-                    }
-
-                    const userRef = doc(db, 'users', user.uid)
-                    updateDoc(userRef, {
-                        posts: arrayUnion(docRef.id),
-                    })
-                        .then(() => {
-                            navigate('/profile')
-                            toast({ title: 'Post saved' })
-                        })
-                        .catch((err) => {
-                            toast({ title: err.message ?? t('common.serverError') })
-                        })
-                        .finally(() => {
-                            setLoading(false)
-                        })
-                })
-                .catch((err) => {
-                    toast({ title: err.message ?? t('common.serverError') })
-                    setLoading(false)
-                })
-        } else {
-            toast({ title: t('pages.createPost.messages.notLogged') })
-        }
-    }
+    const onSubmit: SubmitHandler<PostData> = async (data) => {}
 
     const handlePicChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files?.length === 1) {
@@ -129,56 +47,12 @@ export const CreatePost = () => {
     const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
         if (e.key === 'Enter') {
             e.preventDefault()
-            addDoc(collection(db, 'ingredients'), {
-                name: newIngredient.toLowerCase(),
-            })
-                .then(() => {
-                    setIngredients([
-                        ...ingredients,
-                        {
-                            value: newIngredient.toLowerCase(),
-                            label:
-                                newIngredient.charAt(0).toUpperCase() +
-                                newIngredient.slice(1).toLowerCase(),
-                        },
-                    ])
-                })
-                .catch((err) => {
-                    toast({
-                        title: err.message ?? t('common.serverError'),
-                        variant: 'destructive',
-                    })
-                })
+            // Create ingredient
         }
     }
 
     useEffect(() => {
-        const q =
-            newIngredient === ''
-                ? query(collection(db, 'ingredients'), limit(10))
-                : query(
-                      collection(db, 'ingredients'),
-                      where('name', '>=', newIngredient.toLowerCase()),
-                      where(
-                          'name',
-                          '<=',
-                          newIngredient.toLowerCase() + '\uf8ff'
-                      ),
-                      limit(10)
-                  )
-
-        getDocs(q).then((result) => {
-            const newIngredients: MultiSelectItem[] = []
-            result.forEach((doc) => {
-                const data = doc.data()
-                newIngredients.push({
-                    label:
-                        data.name.charAt(0).toUpperCase() + data.name.slice(1),
-                    value: data.name,
-                })
-            })
-            setIngredients(newIngredients)
-        })
+        // get ingredients
     }, [newIngredient])
 
     return (

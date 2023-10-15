@@ -12,7 +12,9 @@ export const CommentsList = ({ comments }: { comments: IComment[] }) => {
                     <Comment key={comment.id} comment={comment} />
                 ))
             ) : (
-                <p className="text-gray-300 text-center">{t('components.commentsList.noComments')}</p>
+                <p className="text-gray-300 text-center">
+                    {t('components.commentsList.noComments')}
+                </p>
             )}
         </div>
     )
