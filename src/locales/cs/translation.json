@@ -67,6 +67,7 @@
         },
         "createPost": {
             "messages": {
+                "postCreated": "Příspěvek vytvořen",
                 "notLogged": "Nejste přihlášen"
             },
             "createPost": "Vytvořit příspěvek",

@@ -12,6 +12,7 @@ import {
     MultiSelectItem,
 } from '@/components/ui/multiselect/multiselect'
 import { useTranslation } from 'react-i18next'
+import { PostService } from '@/services/posts/post.service'
 
 interface PostData {
     name: string
@@ -36,7 +37,35 @@ export const CreatePost = () => {
     const { t } = useTranslation()
     const [loading, setLoading] = useState<boolean>(false)
 
-    const onSubmit: SubmitHandler<PostData> = async (data) => {}
+    const onSubmit: SubmitHandler<PostData> = async (data) => {
+        setLoading(true)
+        PostService.createPost({
+            ...data,
+            ingredients: selectedIngredients.map((i) => i.value),
+        })
+            .then((res) => {
+                if (res.post) {
+                    toast({
+                        title: t('pages.createPost.messages.postCreated'),
+                    })
+                    navigate('/')
+                } else {
+                    toast({
+                        variant: 'destructive',
+                        title: t('common.serverError'),
+                    })
+                }
+            })
+            .catch((err) => {
+                toast({
+                    variant: 'destructive',
+                    title: err.message ?? t('common.serverError'),
+                })
+            })
+            .finally(() => {
+                setLoading(false)
+            })
+    }
 
     const handlePicChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files?.length === 1) {
@@ -52,7 +81,7 @@ export const CreatePost = () => {
     }
 
     useEffect(() => {
-        // get ingredients
+        setIngredients([])
     }, [newIngredient])
 
     return (

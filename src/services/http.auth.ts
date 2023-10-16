@@ -25,7 +25,10 @@ export const instanceAuth = ky.extend({
                     }
 
                     if (token !== undefined && token !== null) {
-                        request.headers.set('Authorization', token.token)
+                        request.headers.set(
+                            'Authorization',
+                            `Bearer ${token.token}`
+                        )
                     }
                 } catch (err) {
                     if (err instanceof Error) throw Error(err.message)
@@ -33,13 +36,13 @@ export const instanceAuth = ky.extend({
             },
         ],
         afterResponse: [
-            async (request, _options, response) => {
-                if (response.status === 401) {
-                    await UserService.refreshTokens().catch(() => {
-                        CookieService.removeAllCookies()
-                    })
-                    return instanceAuth(request)
-                } else if (!response.ok) {
+            async (_, _options, response) => {
+                // if (response.status === 401) {
+                //     await UserService.refreshTokens().catch(() => {
+                //         CookieService.removeAllCookies()
+                //     })
+                //     return instanceAuth(request)
+                if (!response.ok) {
                     const errorResponse = await response.json()
                     const message =
                         errorResponse.message || 'Something went wrong'

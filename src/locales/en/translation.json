@@ -67,6 +67,7 @@
         },
         "createPost": {
             "messages": {
+                "postCreated": "Post saved",
                 "notLogged": "You are not logged in"
             },
             "createPost": "Create post",

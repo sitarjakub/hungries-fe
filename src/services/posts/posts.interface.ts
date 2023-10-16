@@ -11,7 +11,6 @@ export interface IComment {
 
 export interface IPostData {
     name: string
-    author: Author
     image?: string
     description?: string
     ingredients: string[]
