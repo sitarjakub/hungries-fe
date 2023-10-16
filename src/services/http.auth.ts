@@ -37,11 +37,6 @@ export const instanceAuth = ky.extend({
         ],
         afterResponse: [
             async (_, _options, response) => {
-                // if (response.status === 401) {
-                //     await UserService.refreshTokens().catch(() => {
-                //         CookieService.removeAllCookies()
-                //     })
-                //     return instanceAuth(request)
                 if (!response.ok) {
                     const errorResponse = await response.json()
                     const message =

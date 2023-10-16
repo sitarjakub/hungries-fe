@@ -1,18 +1,25 @@
 import { IToken } from '@/services/cookies/cookies.interface'
 import Cookies from 'js-cookie'
+import { CookiesType } from '@/services/cookies/cookies.enum'
+
+const domain = "localhost"
 
 export const CookieService = {
-    setAccessToken: (token: IToken) => {
-        Cookies.set('access_token', token.token, {
-            expires: token.expiration,
+    setAccessToken: (token: IToken) => {        
+        Cookies.set(CookiesType.access, token.token, {
+            expires: new Date(token.expiration),
+            path: '/',
+            domain
         })
-        Cookies.set('access_token_exp', token.expiration.toString(), {
-            expires: token.expiration + 1000 * 60,
+        Cookies.set(CookiesType.accessExp, token.expiration.toString(), {
+            expires: new Date(token.expiration + 1000 * 60),
+            path: '/',
+            domain
         })
     },
     getAccessToken: (): IToken | undefined => {
-        const token = Cookies.get('access_token')
-        const exp = Cookies.get('access_token_exp')
+        const token = Cookies.get(CookiesType.access)
+        const exp = Cookies.get(CookiesType.accessExp)
 
         if (token && exp) {
             return { token, expiration: parseInt(exp) }
@@ -20,16 +27,20 @@ export const CookieService = {
         return undefined
     },
     setRefreshToken: (token: IToken) => {
-        Cookies.set('refresh_token', token.token, {
-            expires: token.expiration,
+        Cookies.set(CookiesType.refresh, token.token, {
+            expires: new Date(token.expiration),
+            path: '/',
+            domain
         })
-        Cookies.set('refresh_token_exp', token.expiration.toString(), {
-            expires: token.expiration + 1000 * 60,
+        Cookies.set(CookiesType.refreshExp, token.expiration.toString(), {
+            expires: new Date(token.expiration + 1000 * 60),
+            path: '/',
+            domain
         })
     },
     getRefreshToken: (): IToken | undefined => {
-        const token = Cookies.get('refresh_token')
-        const exp = Cookies.get('refresh_token_exp')
+        const token = Cookies.get(CookiesType.refresh)
+        const exp = Cookies.get(CookiesType.refreshExp)
 
         if (token && exp) {
             return { token, expiration: parseInt(exp) }
@@ -37,9 +48,9 @@ export const CookieService = {
         return undefined
     },
     removeAllCookies: () => {
-        Cookies.remove('access_token')
-        Cookies.remove('access_token_exp')
-        Cookies.remove('refresh_token')
-        Cookies.remove('refresh_token_exp')
+        Cookies.remove(CookiesType.access)
+        Cookies.remove(CookiesType.accessExp)
+        Cookies.remove(CookiesType.refresh)
+        Cookies.remove(CookiesType.refreshExp)
     },
 }
