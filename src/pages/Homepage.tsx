@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
@@ -29,10 +29,6 @@ export const Homepage = () => {
         const newIngredients = ingredients.filter((item) => item !== ingr)
         setIngredients(newIngredients)
     }
-
-    useEffect(() => {
-        // get posts
-    }, [ingredients, toast])
 
     return (
         <div className="flex flex-col h-full justify-center w-2/3 mx-auto py-[100px]">
@@ -69,7 +65,7 @@ export const Homepage = () => {
                 </div>
             )}
 
-            {/* <PostList query={searchQuery} /> */}
+            <PostList ingredients={ingredients} />
         </div>
     )
 }

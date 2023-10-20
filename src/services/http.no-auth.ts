@@ -15,4 +15,7 @@ export const requests = {
     post: async <T, R>(url: string, body?: T): Promise<R> => {
         return instance.post(url, { json: body }).json()
     },
+    get: async <R>(url: string): Promise<R> => {
+        return instance.get(url).json()
+    },
 }

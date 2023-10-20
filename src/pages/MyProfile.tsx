@@ -69,7 +69,7 @@ export const MyProfile = () => {
                 <SkeletonProfile />
             )}
 
-            {/* <PostList query={searchQuery} /> */}
+            <PostList author={currentUser.id} />
         </div>
     )
 }

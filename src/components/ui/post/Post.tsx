@@ -64,7 +64,7 @@ export const Post = ({
                     {post.ingredients.map((ingre, i) => {
                         return i < 5 ? (
                             <p
-                                key={`${post.id}-${ingre}`}
+                                key={`${post._id}-${ingre}`}
                                 className="text-xs text-text-secondary"
                             >
                                 {ingre}

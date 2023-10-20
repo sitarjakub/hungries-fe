@@ -2,19 +2,19 @@ import { IToken } from '@/services/cookies/cookies.interface'
 import Cookies from 'js-cookie'
 import { CookiesType } from '@/services/cookies/cookies.enum'
 
-const domain = "localhost"
+const domain = 'localhost'
 
 export const CookieService = {
-    setAccessToken: (token: IToken) => {        
+    setAccessToken: (token: IToken) => {
         Cookies.set(CookiesType.access, token.token, {
             expires: new Date(token.expiration),
             path: '/',
-            domain
+            domain,
         })
         Cookies.set(CookiesType.accessExp, token.expiration.toString(), {
             expires: new Date(token.expiration + 1000 * 60),
             path: '/',
-            domain
+            domain,
         })
     },
     getAccessToken: (): IToken | undefined => {
@@ -30,12 +30,12 @@ export const CookieService = {
         Cookies.set(CookiesType.refresh, token.token, {
             expires: new Date(token.expiration),
             path: '/',
-            domain
+            domain,
         })
         Cookies.set(CookiesType.refreshExp, token.expiration.toString(), {
             expires: new Date(token.expiration + 1000 * 60),
             path: '/',
-            domain
+            domain,
         })
     },
     getRefreshToken: (): IToken | undefined => {

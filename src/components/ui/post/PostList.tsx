@@ -6,13 +6,31 @@ import { SkeletonPost } from '@/components/ui/skeletons/SkeletonPost'
 import { Dialog } from '@/components/ui/dialog'
 import { PostDetail } from '@/components/ui/post/PostDetail'
 import { useTranslation } from 'react-i18next'
+import { PostService } from '@/services/posts/post.service'
 
-export const PostList = () => {
+export const PostList = ({
+    ingredients,
+    author,
+}: {
+    ingredients?: string[]
+    author?: string
+}) => {
     const [posts, setPosts] = useState<IPost[]>([])
     const [openedPost, setOpenedPost] = useState<IPost>()
     const { t } = useTranslation()
 
-    const fetchPosts = () => {}
+    const fetchPosts = () => {
+        PostService.getPosts({ ingredients, author })
+            .then((res) => {
+                setPosts(res.posts)
+            })
+            .catch((err) => {
+                toast({
+                    variant: 'destructive',
+                    title: err.message ?? t('common.serverError'),
+                })
+            })
+    }
 
     const handleOpenChange = (open: boolean) => {
         if (!open) setOpenedPost(undefined)
@@ -20,7 +38,7 @@ export const PostList = () => {
 
     useEffect(() => {
         fetchPosts()
-    }, [])
+    }, [ingredients, author])
 
     return (
         <div className="flex flex-col w-full gap-8 mt-10">
@@ -32,7 +50,7 @@ export const PostList = () => {
                               openPost={() => {
                                   setOpenedPost(post)
                               }}
-                              key={post.id}
+                              key={post._id}
                           />
                       )
                   })

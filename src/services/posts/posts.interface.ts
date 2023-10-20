@@ -17,11 +17,20 @@ export interface IPostData {
 }
 
 export interface IPost extends IPostData {
-    id: string
+    _id: string
     likes: string[]
     comments: IComment[]
 }
 
 export interface ICreatePostResponse {
     post: IPost
+}
+
+export interface IPostsFilter {
+    ingredients?: string[]
+    author?: string
+}
+
+export interface IPostsResponse {
+    posts: IPost[]
 }
