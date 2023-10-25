@@ -7,9 +7,9 @@ import { UserService } from '@/services/users/users.service'
 import { Provider } from 'react-redux'
 import { store } from '@/redux/store'
 import { CookieService } from '@/services/cookies/cookies.service.ts'
-import { Suspense } from 'react'
 import { ProtectedRoute } from '@/router/components/ProtectedRoute.tsx'
-import { AuthLayout } from '@/router/components/AuthLayout.tsx'
+import { PageLayout } from '@/router/components/PageLayout.tsx'
+import { AuthProvider } from '@/router/components/AuthProvider.tsx'
 
 export const Router = () => {
     setInterval(
@@ -23,14 +23,14 @@ export const Router = () => {
 
     return (
         <Provider store={store}>
-            <Suspense>
+            <AuthProvider>
                 <Routes>
                     {publicRoutes.map((route) => {
                         return (
                             <Route
                                 key={route.path}
                                 path={route.path}
-                                element={AuthLayout(route.element)}
+                                element={PageLayout(route.element)}
                             />
                         )
                     })}
@@ -47,8 +47,8 @@ export const Router = () => {
                         )
                     })}
                 </Routes>
-            </Suspense>
-            <Toaster />
+                <Toaster />
+            </AuthProvider>
         </Provider>
     )
 }
