@@ -13,6 +13,8 @@ import {
 } from '@/components/ui/multiselect/multiselect'
 import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service'
+import { IngredientsService } from '@/services/ingredients/ingredients.service'
+import { useAppSelector } from '@/redux/store'
 
 interface PostData {
     name: string
@@ -35,6 +37,7 @@ export const CreatePost = () => {
     const navigate = useNavigate()
     const { toast } = useToast()
     const { t } = useTranslation()
+    const currentUser = useAppSelector((state) => state.user)
     const [loading, setLoading] = useState<boolean>(false)
 
     const onSubmit: SubmitHandler<PostData> = async (data) => {
@@ -76,11 +79,66 @@ export const CreatePost = () => {
     const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
         if (e.key === 'Enter') {
             e.preventDefault()
-            // Create ingredient
+
+            if (currentUser.id !== undefined) {
+                IngredientsService.postIngredient({
+                    name: newIngredient,
+                    authorId: currentUser.id,
+                })
+                    .then((res) => {
+                        if (res) {
+                            setIngredients([
+                                ...ingredients,
+                                {
+                                    value: res._id,
+                                    label: res.name,
+                                },
+                            ])
+                            setSelectedIngredients([
+                                ...selectedIngredients,
+                                {
+                                    value: res._id,
+                                    label: res.name,
+                                },
+                            ])
+                            setNewIngredient('')
+                        } else {
+                            toast({
+                                variant: 'destructive',
+                                title: t('common.serverError'),
+                            })
+                        }
+                    })
+                    .catch((err) => {
+                        toast({
+                            variant: 'destructive',
+                            title: err.message ?? t('common.serverError'),
+                        })
+                    })
+            } else {
+                toast({
+                    variant: 'destructive',
+                    title: t('pages.createPost.messages.notLoggedIn'),
+                })
+            }
         }
     }
 
     useEffect(() => {
+        IngredientsService.getIngredients(
+            newIngredient !== '' ? newIngredient : undefined
+        )
+            .then((res) => {
+                setIngredients(
+                    res.map((i) => ({ value: i.name, label: i.name }))
+                )
+            })
+            .catch((err) => {
+                toast({
+                    variant: 'destructive',
+                    title: err.message ?? t('common.serverError'),
+                })
+            })
         setIngredients([])
     }, [newIngredient])
 
