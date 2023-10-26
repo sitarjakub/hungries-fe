@@ -14,7 +14,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         const currentTime = Date.now()
 
         if (accessToken !== undefined && accessToken.expiration > currentTime) {
-            if (!currentUser.id) {
+            if (currentUser.id === undefined) {
                 UserService.whoAmI()
                     .then((user) => {
                         dispatch(setCurrentUser(user))

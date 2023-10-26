@@ -9,3 +9,7 @@ export interface IIngredientData extends IIngredient {
 export interface IIngredientDetail extends IIngredientData {
     _id: string
 }
+
+export interface IIngredientsResponse {
+    ingredients: string[]
+}

@@ -90,14 +90,14 @@ export const CreatePost = () => {
                             setIngredients([
                                 ...ingredients,
                                 {
-                                    value: res._id,
+                                    value: res.name,
                                     label: res.name,
                                 },
                             ])
                             setSelectedIngredients([
                                 ...selectedIngredients,
                                 {
-                                    value: res._id,
+                                    value: res.name,
                                     label: res.name,
                                 },
                             ])
@@ -129,9 +129,13 @@ export const CreatePost = () => {
             newIngredient !== '' ? newIngredient : undefined
         )
             .then((res) => {
-                setIngredients(
-                    res.map((i) => ({ value: i.name, label: i.name }))
-                )
+                if (res.ingredients.length > 0)
+                    setIngredients(
+                        res.ingredients.map((i) => ({
+                            value: i,
+                            label: i.charAt(0).toUpperCase() + i.slice(1),
+                        }))
+                    )
             })
             .catch((err) => {
                 toast({
@@ -140,7 +144,7 @@ export const CreatePost = () => {
                 })
             })
         setIngredients([])
-    }, [newIngredient])
+    }, [newIngredient, t, toast])
 
     return (
         <div className="flex flex-col h-full justify-center w-2/3 mx-auto">
