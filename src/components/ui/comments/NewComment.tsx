@@ -5,8 +5,9 @@ import { Button } from '@/components/ui/button/button'
 import { Send } from 'lucide-react'
 import { forwardRef, useState } from 'react'
 import { toast } from '@/components/ui/use-toast'
-import { IComment } from '@/services/posts/posts.interface'
 import { useTranslation } from 'react-i18next'
+import { PostService } from '@/services/posts/post.service.ts'
+import { IComment } from '@/services/posts/posts.interface.ts'
 
 export const NewComment = forwardRef<
     HTMLInputElement,
@@ -16,7 +17,19 @@ export const NewComment = forwardRef<
     const [newComment, setNewComment] = useState<string>('')
     const { t } = useTranslation()
 
-    const submitComment = () => {}
+    const submitComment = () => {
+        PostService.postComment(postId, newComment)
+            .then((comment) => {
+                onSubmit(comment)
+                setNewComment('')
+            })
+            .catch((err) => {
+                toast({
+                    title: err.message ?? t('common.serverError'),
+                    variant: 'destructive',
+                })
+            })
+    }
 
     return (
         <div className="flex items-center gap-3 w-full">

@@ -1,4 +1,5 @@
 import {
+    IComment,
     ICreatePostResponse,
     IPostData,
     IPostsFilter,
@@ -29,5 +30,8 @@ export const PostService = {
         const formData = new FormData()
         formData.append('upload', picture)
         return requestsAuth.postFile(`posts/${postId}`, formData as FormData)
+    },
+    postComment: (postId: string, content: string): Promise<IComment> => {
+        return requestsAuth.post(`posts/${postId}/comments`, { content })
     },
 }

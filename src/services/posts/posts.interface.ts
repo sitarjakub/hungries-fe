@@ -1,10 +1,10 @@
 interface Author {
-    id: string
+    _id: string
     displayName: string
 }
 
 export interface IComment {
-    id: string
+    _id: string
     author: Author
     content: string
 }

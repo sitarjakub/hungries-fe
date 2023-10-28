@@ -22,6 +22,7 @@ export const PostDetail = ({ post }: { post: IPost }) => {
     }
 
     const handleAddComment = (comment: IComment) => {
+        console.log(comment)
         setComments((prev) => [...prev, comment])
     }
 
