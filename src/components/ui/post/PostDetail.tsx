@@ -6,6 +6,7 @@ import { PostActions } from '@/components/ui/post/PostActions'
 import { NewComment } from '@/components/ui/comments/NewComment'
 import { CommentsList } from '@/components/ui/comments/CommentsList'
 import { useTranslation } from 'react-i18next'
+import { PostService } from '@/services/posts/post.service.ts'
 
 export const PostDetail = ({ post }: { post: IPost }) => {
     const commentsRef = useRef<HTMLDivElement>(null)
@@ -25,16 +26,18 @@ export const PostDetail = ({ post }: { post: IPost }) => {
     }
 
     useEffect(() => {
-        // get post image
-    }, [post.imagePath])
+        if (post.imagePath) {
+            setImage(PostService.getPostPicture(post._id))
+        }
+    }, [post.imagePath, post._id])
 
     return (
-        <DialogContent className="w-2/3 h-[80vh] bg-white">
+        <DialogContent className="w-2/3 h-[80vh] bg-transparent rounded-lg">
             {post !== undefined ? (
                 <div className="flex max-h-[80vh]">
                     {image !== undefined ? (
                         <div
-                            className="w-2/5 h-full bg-cover bg-center rounded-l-md"
+                            className="w-2/5 h-full bg-cover bg-center rounded-l-lg"
                             style={{
                                 backgroundImage: `url(${image})`,
                             }}
@@ -42,7 +45,7 @@ export const PostDetail = ({ post }: { post: IPost }) => {
                     ) : (
                         <Skeleton className="w-2/5 h-full rounded-md" />
                     )}
-                    <div className="w-3/5 px-5 min-h-full overflow-y-auto no-scrollbar">
+                    <div className="w-3/5 px-5 min-h-full bg-white overflow-y-auto no-scrollbar">
                         <div className="relative flex flex-col justify-center min-h-[80vh] py-16">
                             <h4>{post.name}</h4>
                             {post.ingredients.length > 0 && (
@@ -74,7 +77,7 @@ export const PostDetail = ({ post }: { post: IPost }) => {
                         <div ref={commentsRef} className="pb-10">
                             <NewComment
                                 ref={newCommentRef}
-                                postId={post.id}
+                                postId={post._id}
                                 onSubmit={handleAddComment}
                             />
                             <p className="my-3">

@@ -169,7 +169,12 @@ export const CreatePost = () => {
                 <span
                     onClick={() => picUploadRef.current?.click()}
                     className="mb-8 mx-auto flex items-center justify-center h-32 w-32 rounded-md bg-gray-100 cursor-pointer bg-center bg-cover"
-                    style={{ backgroundImage: `url(${uploadedPic})` }}
+                    style={{
+                        backgroundImage:
+                            uploadedPic !== undefined
+                                ? `url(${URL.createObjectURL(uploadedPic)})`
+                                : 'none',
+                    }}
                 >
                     {uploadedPic === undefined && (
                         <Camera className="stroke-gray-300" size={'4rem'} />
