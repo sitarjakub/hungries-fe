@@ -11,13 +11,13 @@ export interface IComment {
 
 export interface IPostData {
     name: string
-    image?: string
     description?: string
     ingredients: string[]
 }
 
 export interface IPost extends IPostData {
     _id: string
+    imagePath: string
     likes: string[]
     comments: IComment[]
 }

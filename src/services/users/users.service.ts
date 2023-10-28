@@ -19,13 +19,19 @@ export const UserService = {
     login: (data: ILoginData): Promise<ILoginResponse> => {
         return requests.post(`users/login`, data)
     },
-    refreshTokens: (): Promise<IRefreshTokensResponse> => {
+    refreshTokens: () => {
         const refreshToken = CookieService.getRefreshToken()
 
         if (refreshToken) {
-            return requests.post(`users/refresh-tokens`, {
-                refreshToken: refreshToken.token,
-            })
+            requests
+                .post(`users/refresh-tokens`, {
+                    refreshToken: refreshToken.token,
+                })
+                .then((res) => {
+                    const tokens = res as IRefreshTokensResponse
+                    CookieService.setAccessToken(tokens.accessToken)
+                    CookieService.setRefreshToken(tokens.refreshToken)
+                })
         } else throw Error('No refresh token found')
     },
 }

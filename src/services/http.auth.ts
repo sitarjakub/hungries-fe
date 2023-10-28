@@ -56,7 +56,10 @@ export const cdnInstance = ky.extend({
 })
 export const requestsAuth = {
     post: async <T, R>(url: string, body?: T): Promise<R> => {
-        return await instanceAuth.post(url, { json: body }).json()
+        return await instanceAuth.post(url, { json: body, headers: {} }).json()
+    },
+    postFile: async <R>(url: string, body?: FormData): Promise<R> => {
+        return await instanceAuth.post(url, { body: body }).json()
     },
     get: async <R>(url: string): Promise<R> => {
         const res = await instanceAuth.get(url)

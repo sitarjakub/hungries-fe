@@ -2,6 +2,7 @@ import { IPost } from '@/services/posts/posts.interface'
 import { useEffect, useState } from 'react'
 import { Skeleton } from '@/components/ui/skeleton'
 import { PostActions } from '@/components/ui/post/PostActions'
+import { PostService } from '@/services/posts/post.service.ts'
 
 export const Post = ({
     post,
@@ -10,7 +11,7 @@ export const Post = ({
     post: IPost
     openPost: () => void
 }) => {
-    const [image, setImage] = useState<string | undefined>()
+    const [image, setImage] = useState<string>()
 
     const openComments = () => {
         // dispatch(
@@ -22,8 +23,10 @@ export const Post = ({
     }
 
     useEffect(() => {
-        // get image
-    }, [post.image])
+        if (post.imagePath) {
+            setImage(PostService.getPostPicture(post._id))
+        }
+    }, [post.imagePath])
 
     return (
         <div className="flex w-full gap-3 min-h-[200px] shadow-xl rounded-md">

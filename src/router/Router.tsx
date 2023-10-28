@@ -6,20 +6,12 @@ import { authRoutes } from '@/router/routes/auth-routes'
 import { UserService } from '@/services/users/users.service'
 import { Provider } from 'react-redux'
 import { store } from '@/redux/store'
-import { CookieService } from '@/services/cookies/cookies.service.ts'
 import { ProtectedRoute } from '@/router/components/ProtectedRoute.tsx'
 import { PageLayout } from '@/router/components/PageLayout.tsx'
 import { AuthProvider } from '@/router/components/AuthProvider.tsx'
 
 export const Router = () => {
-    setInterval(
-        () => {
-            UserService.refreshTokens().catch(
-                () => CookieService.removeAllCookies
-            )
-        },
-        1000 * 60 * 8 // 8 minutes
-    )
+    setInterval(UserService.refreshTokens, 1000 * 60 * 8) // 8 minutes
 
     return (
         <Provider store={store}>

@@ -26,7 +26,7 @@ export const PostDetail = ({ post }: { post: IPost }) => {
 
     useEffect(() => {
         // get post image
-    }, [post.image])
+    }, [post.imagePath])
 
     return (
         <DialogContent className="w-2/3 h-[80vh] bg-white">

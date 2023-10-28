@@ -7,6 +7,8 @@ import {
 import { requestsAuth } from '@/services/http.auth'
 import { requests } from '@/services/http.no-auth'
 
+const APIURL = import.meta.env.VITE_API_URL
+
 export const PostService = {
     createPost: (data: IPostData): Promise<ICreatePostResponse> => {
         return requestsAuth.post('posts', data)
@@ -19,5 +21,13 @@ export const PostService = {
                     : ''
             }${data.author ? `author=${data.author}&` : ''}`
         )
+    },
+    getPostPicture: (postId: string): string => {
+        return `${APIURL}/posts/${postId}/photo`
+    },
+    uploadPostPicture: (postId: string, picture: File) => {
+        const formData = new FormData()
+        formData.append('upload', picture)
+        return requestsAuth.postFile(`posts/${postId}`, formData as FormData)
     },
 }

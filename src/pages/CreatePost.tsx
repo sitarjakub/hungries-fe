@@ -1,7 +1,7 @@
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { useToast } from '@/components/ui/use-toast'
-import { KeyboardEvent, useEffect, useRef, useState } from 'react'
+import { ChangeEvent, KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
@@ -31,7 +31,7 @@ export const CreatePost = () => {
         MultiSelectItem[]
     >([])
 
-    const [uploadedPic, setUploadedPic] = useState<string>()
+    const [uploadedPic, setUploadedPic] = useState<File>()
     const picUploadRef = useRef<HTMLInputElement>(null)
 
     const navigate = useNavigate()
@@ -48,10 +48,24 @@ export const CreatePost = () => {
         })
             .then((res) => {
                 if (res.post) {
-                    toast({
-                        title: t('pages.createPost.messages.postCreated'),
-                    })
-                    navigate('/')
+                    if (uploadedPic) {
+                        PostService.uploadPostPicture(
+                            res.post._id,
+                            uploadedPic
+                        ).then(() => {
+                            toast({
+                                title: t(
+                                    'pages.createPost.messages.postCreated'
+                                ),
+                            })
+                            navigate('/')
+                        })
+                    } else {
+                        toast({
+                            title: t('pages.createPost.messages.postCreated'),
+                        })
+                        navigate('/')
+                    }
                 } else {
                     toast({
                         variant: 'destructive',
@@ -70,9 +84,9 @@ export const CreatePost = () => {
             })
     }
 
-    const handlePicChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handlePicChange = (e: ChangeEvent<HTMLInputElement>) => {
         if (e.target.files?.length === 1) {
-            setUploadedPic(URL.createObjectURL(e.target.files[0]))
+            setUploadedPic(e.target.files[0])
         }
     }
 

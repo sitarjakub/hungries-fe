@@ -31,7 +31,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             refreshToken !== undefined &&
             refreshToken.expiration > currentTime
         ) {
-            UserService.refreshTokens().catch(CookieService.removeAllCookies)
+            UserService.refreshTokens()
         } else CookieService.removeAllCookies()
     }, [currentUser.id, dispatch])
 
