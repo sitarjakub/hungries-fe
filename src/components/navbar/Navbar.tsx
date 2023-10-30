@@ -13,6 +13,7 @@ import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { removeCurrentUser } from '@/redux/user/userSlice'
 import { useTranslation } from 'react-i18next'
 import { CookieService } from '@/services/cookies/cookies.service'
+import { UserService } from '@/services/users/users.service.ts'
 
 export const Navbar = () => {
     const currentUser = useAppSelector((state) => state.user)
@@ -53,7 +54,9 @@ export const Navbar = () => {
                             style={{
                                 backgroundImage: `url(${
                                     currentUser.profilePic !== undefined
-                                        ? currentUser.profilePic
+                                        ? UserService.getProfilePic(
+                                              currentUser.id
+                                          )
                                         : '/src/assets/avatar.svg'
                                 })`,
                             }}

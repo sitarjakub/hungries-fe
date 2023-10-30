@@ -29,10 +29,9 @@ export const Login = () => {
         setLoading(true)
         UserService.login(data)
             .then((res) => {
-                dispatch(setCurrentUser(res.user))
                 CookieService.setAccessToken(res.accessToken)
                 CookieService.setRefreshToken(res.refreshToken)
-
+                dispatch(setCurrentUser(res.user))
                 navigate('/')
             })
             .catch((err) => {

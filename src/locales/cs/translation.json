@@ -1,6 +1,7 @@
 {
     "common": {
-        "serverError": "Chyba serveru"
+        "serverError": "Chyba serveru",
+        "notLogged": "Nejste přihlášeni"
     },
     "components": {
         "navbar": {

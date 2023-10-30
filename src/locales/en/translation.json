@@ -1,6 +1,7 @@
 {
     "common": {
-        "serverError": "Server error"
+        "serverError": "Server error",
+        "notLogged": "You're not logged in"
     },
     "components": {
         "navbar": {

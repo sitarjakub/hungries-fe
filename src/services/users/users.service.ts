@@ -9,6 +9,8 @@ import { requests } from '@/services//http.no-auth'
 import { CookieService } from '@/services/cookies/cookies.service'
 import { requestsAuth } from '@/services/http.auth'
 
+const APIURL = import.meta.env.VITE_API_URL
+
 export const UserService = {
     whoAmI: (): Promise<IUser> => {
         return requestsAuth.get(`users/whoami`)
@@ -33,5 +35,19 @@ export const UserService = {
                     CookieService.setRefreshToken(tokens.refreshToken)
                 })
         } else throw Error('No refresh token found')
+    },
+    postProfilePic: (
+        userId: string,
+        picture: File
+    ): Promise<{ message: string }> => {
+        const formData = new FormData()
+        formData.append('upload', picture)
+        return requestsAuth.postFile(
+            `users/${userId}/profile-picture`,
+            formData
+        )
+    },
+    getProfilePic: (userId: string): string => {
+        return `${APIURL}/users/${userId}/profile-picture`
     },
 }
