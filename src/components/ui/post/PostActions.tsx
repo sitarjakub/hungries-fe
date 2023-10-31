@@ -5,6 +5,8 @@ import { useState } from 'react'
 import { toast } from '@/components/ui/use-toast'
 import { cn } from '@/lib/utils'
 import { useTranslation } from 'react-i18next'
+import { useAppSelector } from '@/redux/store.ts'
+import { PostService } from '@/services/posts/post.service.ts'
 
 export const PostActions = ({
     post,
@@ -15,10 +17,27 @@ export const PostActions = ({
     commentsAction: () => void
     containerClass?: string
 }) => {
+    const currentUser = useAppSelector((state) => state.user)
     const { t } = useTranslation()
-    const [liked, setLiked] = useState<boolean>(false)
+    const [liked, setLiked] = useState<boolean>(
+        currentUser.id !== undefined && post.likes.includes(currentUser.id)
+    )
 
-    const likePost = () => {}
+    const likePost = () => {
+        PostService.likePost(post._id)
+            .then((newPost) => {
+                setLiked(
+                    currentUser.id !== undefined &&
+                        newPost.likes.includes(currentUser.id)
+                )
+            })
+            .catch((err) => {
+                toast({
+                    title: err.message ?? t('common.serverError'),
+                    variant: 'destructive',
+                })
+            })
+    }
 
     const deletePost = () => {}
 

@@ -1,6 +1,7 @@
 import {
     IComment,
     ICreatePostResponse,
+    IPost,
     IPostData,
     IPostsFilter,
     IPostsResponse,
@@ -33,5 +34,8 @@ export const PostService = {
     },
     postComment: (postId: string, content: string): Promise<IComment> => {
         return requestsAuth.post(`posts/${postId}/comments`, { content })
+    },
+    likePost: (postId: string): Promise<IPost> => {
+        return requestsAuth.post(`posts/${postId}/like`)
     },
 }
