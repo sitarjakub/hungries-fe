@@ -8,7 +8,13 @@ import { CommentsList } from '@/components/ui/comments/CommentsList'
 import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service.ts'
 
-export const PostDetail = ({ post }: { post: IPost }) => {
+export const PostDetail = ({
+    post,
+    fetchPosts,
+}: {
+    post: IPost
+    fetchPosts: () => void
+}) => {
     const commentsRef = useRef<HTMLDivElement>(null)
     const newCommentRef = useRef<HTMLInputElement>(null)
 
@@ -72,6 +78,7 @@ export const PostDetail = ({ post }: { post: IPost }) => {
                                 post={post}
                                 commentsAction={scrollToComments}
                                 containerClass="absolute bottom-5 left-0"
+                                fetchPosts={fetchPosts}
                             />
                         </div>
                         <div ref={commentsRef} className="pb-10">

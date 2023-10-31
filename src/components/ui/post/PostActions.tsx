@@ -12,10 +12,12 @@ export const PostActions = ({
     post,
     commentsAction,
     containerClass,
+    fetchPosts,
 }: {
     post: IPost
     commentsAction: () => void
     containerClass?: string
+    fetchPosts: () => void
 }) => {
     const currentUser = useAppSelector((state) => state.user)
     const { t } = useTranslation()
@@ -39,7 +41,20 @@ export const PostActions = ({
             })
     }
 
-    const deletePost = () => {}
+    const deletePost = () => {
+        PostService.deletePost(post._id)
+            .then((res) => {
+                toast({ title: res.message })
+                fetchPosts()
+            })
+            .catch((err) => {
+                toast({
+                    title:
+                        err.message ?? 'Error occurred when deleting the post',
+                    variant: 'destructive',
+                })
+            })
+    }
 
     return (
         <div className={cn('flex gap-3', containerClass)}>
@@ -58,11 +73,16 @@ export const PostActions = ({
                 <MessageCircle size={'1rem'} className="stroke-gray-400" />
             </Button>
 
-            {false && (
-                <Button variant={'ghost'} size={'icon'} onClick={deletePost}>
-                    <Trash2 size={'1rem'} className="stroke-gray-400" />
-                </Button>
-            )}
+            {currentUser.id !== undefined &&
+                post.author._id === currentUser.id && (
+                    <Button
+                        variant={'ghost'}
+                        size={'icon'}
+                        onClick={deletePost}
+                    >
+                        <Trash2 size={'1rem'} className="stroke-gray-400" />
+                    </Button>
+                )}
         </div>
     )
 }

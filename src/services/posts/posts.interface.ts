@@ -17,6 +17,7 @@ export interface IPostData {
 
 export interface IPost extends IPostData {
     _id: string
+    author: Author
     imagePath: string
     likes: string[]
     comments: IComment[]

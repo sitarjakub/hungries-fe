@@ -7,9 +7,11 @@ import { PostService } from '@/services/posts/post.service.ts'
 export const Post = ({
     post,
     openPost,
+    fetchPosts,
 }: {
     post: IPost
     openPost: () => void
+    fetchPosts: () => void
 }) => {
     const [image, setImage] = useState<string>()
 
@@ -26,7 +28,7 @@ export const Post = ({
         if (post.imagePath) {
             setImage(PostService.getPostPicture(post._id))
         }
-    }, [post.imagePath])
+    }, [post._id, post.imagePath])
 
     return (
         <div className="flex w-full gap-3 min-h-[200px] shadow-xl rounded-md">
@@ -50,6 +52,7 @@ export const Post = ({
                     post={post}
                     commentsAction={openComments}
                     containerClass="absolute top-3 right-3 flex-row-reverse"
+                    fetchPosts={fetchPosts}
                 />
 
                 <div className="h-full flex flex-col gap-3 justify-center">

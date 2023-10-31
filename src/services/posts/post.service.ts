@@ -38,4 +38,7 @@ export const PostService = {
     likePost: (postId: string): Promise<IPost> => {
         return requestsAuth.post(`posts/${postId}/like`)
     },
+    deletePost: (postId: string): Promise<{ message: string }> => {
+        return requestsAuth.delete(`posts/${postId}`)
+    },
 }

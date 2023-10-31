@@ -50,6 +50,7 @@ export const PostList = ({
                               openPost={() => {
                                   setOpenedPost(post)
                               }}
+                              fetchPosts={fetchPosts}
                               key={post._id}
                           />
                       )
@@ -60,7 +61,9 @@ export const PostList = ({
                 open={openedPost !== undefined}
                 onOpenChange={handleOpenChange}
             >
-                {openedPost !== undefined && <PostDetail post={openedPost} />}
+                {openedPost !== undefined && (
+                    <PostDetail post={openedPost} fetchPosts={fetchPosts} />
+                )}
             </Dialog>
         </div>
     )
