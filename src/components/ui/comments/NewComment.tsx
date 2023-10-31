@@ -8,6 +8,7 @@ import { toast } from '@/components/ui/use-toast'
 import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service.ts'
 import { IComment } from '@/services/posts/posts.interface.ts'
+import { UserService } from '@/services/users/users.service.ts'
 
 export const NewComment = forwardRef<
     HTMLInputElement,
@@ -37,8 +38,8 @@ export const NewComment = forwardRef<
                 className="h-9 w-9 cursor-pointer"
                 style={{
                     backgroundImage: `url(${
-                        currentUser.profilePic !== undefined
-                            ? currentUser.profilePic
+                        currentUser.id && currentUser.profilePic !== undefined
+                            ? UserService.getProfilePic(currentUser.id)
                             : '/src/assets/avatar.svg'
                     })`,
                 }}

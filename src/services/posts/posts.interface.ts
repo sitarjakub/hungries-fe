@@ -1,6 +1,7 @@
 interface Author {
     _id: string
     displayName: string
+    profilePic: boolean
 }
 
 export interface IComment {

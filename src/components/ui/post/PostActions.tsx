@@ -26,6 +26,7 @@ export const PostActions = ({
     )
 
     const likePost = () => {
+        setLiked((prev) => !prev)
         PostService.likePost(post._id)
             .then((newPost) => {
                 setLiked(
