@@ -47,30 +47,22 @@ export const CreatePost = () => {
             ingredients: selectedIngredients.map((i) => i.value),
         })
             .then((res) => {
-                if (res.post) {
-                    if (uploadedPic) {
-                        PostService.uploadPostPicture(
-                            res.post._id,
-                            uploadedPic
-                        ).then(() => {
+                if (uploadedPic) {
+                    PostService.uploadPostPicture(res._id, uploadedPic).then(
+                        () => {
                             toast({
                                 title: t(
                                     'pages.createPost.messages.postCreated'
                                 ),
                             })
                             navigate('/')
-                        })
-                    } else {
-                        toast({
-                            title: t('pages.createPost.messages.postCreated'),
-                        })
-                        navigate('/')
-                    }
+                        }
+                    )
                 } else {
                     toast({
-                        variant: 'destructive',
-                        title: t('common.serverError'),
+                        title: t('pages.createPost.messages.postCreated'),
                     })
+                    navigate('/')
                 }
             })
             .catch((err) => {
@@ -96,23 +88,26 @@ export const CreatePost = () => {
 
             if (currentUser._id !== undefined) {
                 IngredientsService.postIngredient({
-                    name: newIngredient,
-                    authorId: currentUser._id,
+                    value: newIngredient,
                 })
                     .then((res) => {
                         if (res) {
                             setIngredients([
                                 ...ingredients,
                                 {
-                                    value: res.name,
-                                    label: res.name,
+                                    value: res.value,
+                                    label:
+                                        res.value.charAt(0).toUpperCase() +
+                                        res.value.slice(1),
                                 },
                             ])
                             setSelectedIngredients([
                                 ...selectedIngredients,
                                 {
-                                    value: res.name,
-                                    label: res.name,
+                                    value: res.value,
+                                    label:
+                                        res.value.charAt(0).toUpperCase() +
+                                        res.value.slice(1),
                                 },
                             ])
                             setNewIngredient('')
@@ -143,11 +138,13 @@ export const CreatePost = () => {
             newIngredient !== '' ? newIngredient : undefined
         )
             .then((res) => {
-                if (res.ingredients.length > 0)
+                if (res.length > 0)
                     setIngredients(
-                        res.ingredients.map((i) => ({
-                            value: i,
-                            label: i.charAt(0).toUpperCase() + i.slice(1),
+                        res.map((i) => ({
+                            value: i.value,
+                            label:
+                                i.value.charAt(0).toUpperCase() +
+                                i.value.slice(1),
                         }))
                     )
             })

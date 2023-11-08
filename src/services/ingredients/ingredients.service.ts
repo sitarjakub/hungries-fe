@@ -1,18 +1,17 @@
 import { requests } from '@/services/http.no-auth'
 import {
-    IIngredientData,
-    IIngredientDetail,
-    IIngredientsResponse,
+    IIngredient,
+    IIngredientDto,
 } from '@/services/ingredients/ingredients.interface'
 import { requestsAuth } from '../http.auth'
 
 export const IngredientsService = {
-    getIngredients: (filter?: string): Promise<IIngredientsResponse> => {
+    getIngredients: (filter?: string): Promise<IIngredient[]> => {
         return requests.get(
             `ingredients${filter === undefined ? '' : `?filter=${filter}`}`
         )
     },
-    postIngredient: (data: IIngredientData): Promise<IIngredientDetail> => {
+    postIngredient: (data: IIngredientDto): Promise<IIngredient> => {
         return requestsAuth.post('ingredients', data)
     },
 }

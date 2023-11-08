@@ -44,8 +44,8 @@ export const PostActions = ({
 
     const deletePost = () => {
         PostService.deletePost(post._id)
-            .then((res) => {
-                toast({ title: res.message })
+            .then(() => {
+                toast({ title: t('components.postActions.postDeleted') })
                 fetchPosts()
             })
             .catch((err) => {
@@ -75,7 +75,7 @@ export const PostActions = ({
             </Button>
 
             {currentUser._id !== undefined &&
-                post.author._id === currentUser._id && (
+                post.author === currentUser._id && (
                     <Button
                         variant={'ghost'}
                         size={'icon'}

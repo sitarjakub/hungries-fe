@@ -19,6 +19,9 @@
                 "logout": "Logout"
             }
         },
+        "postActions": {
+            "postDeleted": "Post deleted"
+        },
         "postDetail": {
             "ingredients": "Ingredients",
             "comments": "Comments"

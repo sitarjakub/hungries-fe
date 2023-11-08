@@ -19,6 +19,9 @@
                 "logout": "Odhlásit se"
             }
         },
+        "postActions": {
+            "postDeleted": "Příspěvek smazán"
+        },
         "postDetail": {
             "ingredients": "Ingredience",
             "comments": "Komentáře"

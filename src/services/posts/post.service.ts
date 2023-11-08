@@ -1,6 +1,5 @@
 import {
     IComment,
-    ICreatePostResponse,
     IPost,
     IPostData,
     IPostsFilter,
@@ -12,13 +11,13 @@ import { requests } from '@/services/http.no-auth'
 const APIURL = import.meta.env.VITE_API_URL
 
 export const PostService = {
-    createPost: (data: IPostData): Promise<ICreatePostResponse> => {
+    createPost: (data: IPostData): Promise<IPost> => {
         return requestsAuth.post('posts', data)
     },
     getPosts: (data: IPostsFilter): Promise<IPostsResponse> => {
         return requests.get(
             `posts?${
-                data.ingredients
+                data.ingredients && data.ingredients.length > 0
                     ? `ingredients=${data.ingredients.join(',')}&`
                     : ''
             }${data.author ? `author=${data.author}&` : ''}`
@@ -41,7 +40,7 @@ export const PostService = {
     likePost: (postId: string): Promise<IPost> => {
         return requestsAuth.post(`posts/${postId}/like`)
     },
-    deletePost: (postId: string): Promise<{ message: string }> => {
+    deletePost: (postId: string): Promise<IPost> => {
         return requestsAuth.delete(`posts/${postId}`)
     },
 }

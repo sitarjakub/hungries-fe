@@ -1,12 +1,6 @@
-interface Author {
-    _id: string
-    displayName: string
-    profilePic: boolean
-}
-
 export interface IComment {
     _id: string
-    author: Author
+    author: string
     content: string
 }
 
@@ -18,14 +12,10 @@ export interface IPostData {
 
 export interface IPost extends IPostData {
     _id: string
-    author: Author
+    author: string
     imagePath: string
     likes: string[]
     comments: IComment[]
-}
-
-export interface ICreatePostResponse {
-    post: IPost
 }
 
 export interface IPostsFilter {

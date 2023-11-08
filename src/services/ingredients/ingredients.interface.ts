@@ -1,15 +1,9 @@
+export interface IIngredientDto {
+    value: string
+}
+
 export interface IIngredient {
-    name: string
-}
-
-export interface IIngredientData extends IIngredient {
-    authorId: string
-}
-
-export interface IIngredientDetail extends IIngredientData {
     _id: string
-}
-
-export interface IIngredientsResponse {
-    ingredients: string[]
+    value: string
+    author: string
 }
