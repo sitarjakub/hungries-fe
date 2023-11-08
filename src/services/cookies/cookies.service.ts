@@ -49,9 +49,9 @@ export const CookieService = {
         return undefined
     },
     removeAllCookies: () => {
-        cookies.remove(CookiesType.access)
-        cookies.remove(CookiesType.accessExp)
-        cookies.remove(CookiesType.refresh)
-        cookies.remove(CookiesType.refreshExp)
+        // cookies.remove(CookiesType.access)
+        // cookies.remove(CookiesType.accessExp)
+        // cookies.remove(CookiesType.refresh)
+        // cookies.remove(CookiesType.refreshExp)
     },
 }

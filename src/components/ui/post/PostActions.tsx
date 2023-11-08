@@ -22,7 +22,7 @@ export const PostActions = ({
     const currentUser = useAppSelector((state) => state.user)
     const { t } = useTranslation()
     const [liked, setLiked] = useState<boolean>(
-        currentUser.id !== undefined && post.likes.includes(currentUser.id)
+        currentUser._id !== undefined && post.likes.includes(currentUser._id)
     )
 
     const likePost = () => {
@@ -30,8 +30,8 @@ export const PostActions = ({
         PostService.likePost(post._id)
             .then((newPost) => {
                 setLiked(
-                    currentUser.id !== undefined &&
-                        newPost.likes.includes(currentUser.id)
+                    currentUser._id !== undefined &&
+                        newPost.likes.includes(currentUser._id)
                 )
             })
             .catch((err) => {
@@ -74,8 +74,8 @@ export const PostActions = ({
                 <MessageCircle size={'1rem'} className="stroke-gray-400" />
             </Button>
 
-            {currentUser.id !== undefined &&
-                post.author._id === currentUser.id && (
+            {currentUser._id !== undefined &&
+                post.author._id === currentUser._id && (
                     <Button
                         variant={'ghost'}
                         size={'icon'}

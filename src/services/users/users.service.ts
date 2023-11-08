@@ -25,15 +25,11 @@ export const UserService = {
         const refreshToken = CookieService.getRefreshToken()
 
         if (refreshToken) {
-            requests
-                .post(`users/refresh-tokens`, {
-                    refreshToken: refreshToken.token,
-                })
-                .then((res) => {
-                    const tokens = res as IRefreshTokensResponse
-                    CookieService.setAccessToken(tokens.accessToken)
-                    CookieService.setRefreshToken(tokens.refreshToken)
-                })
+            requests.get(`users/refresh-tokens`).then((res) => {
+                const tokens = res as IRefreshTokensResponse
+                CookieService.setAccessToken(tokens.accessToken)
+                CookieService.setRefreshToken(tokens.refreshToken)
+            })
         } else throw Error('No refresh token found')
     },
     postProfilePic: (

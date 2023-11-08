@@ -38,8 +38,8 @@ export const NewComment = forwardRef<
                 className="h-9 w-9 cursor-pointer"
                 style={{
                     backgroundImage: `url(${
-                        currentUser.id && currentUser.profilePic !== undefined
-                            ? UserService.getProfilePic(currentUser.id)
+                        currentUser._id && currentUser.profilePic !== undefined
+                            ? UserService.getProfilePic(currentUser._id)
                             : '/src/assets/avatar.svg'
                     })`,
                 }}

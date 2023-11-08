@@ -11,12 +11,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     useEffect(() => {
         const accessToken = CookieService.getAccessToken()
         const refreshToken = CookieService.getRefreshToken()
-        const currentTime = Date.now()
+        const currentTime = new Date().getTime()
 
         if (accessToken !== undefined && accessToken.expiration > currentTime) {
-            if (currentUser.id === undefined) {
+            if (currentUser._id === undefined) {
                 UserService.whoAmI()
                     .then((user) => {
+                        console.log(user)
                         dispatch(setCurrentUser(user))
                     })
                     .catch(CookieService.removeAllCookies)
@@ -33,7 +34,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         ) {
             UserService.refreshTokens()
         } else CookieService.removeAllCookies()
-    }, [currentUser.id, dispatch])
+    }, [currentUser._id, dispatch])
 
     return children
 }

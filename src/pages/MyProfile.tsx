@@ -15,13 +15,13 @@ export const MyProfile = () => {
     const { t } = useTranslation()
 
     const uploadProfilePic = (e: ChangeEvent<HTMLInputElement>) => {
-        if (!currentUser.id)
+        if (!currentUser._id)
             return toast({
                 title: t('common.notLogged'),
                 variant: 'destructive',
             })
         if (e.target.files?.length === 1) {
-            UserService.postProfilePic(currentUser.id, e.target.files[0])
+            UserService.postProfilePic(currentUser._id, e.target.files[0])
                 .then(() => {
                     toast({ title: 'Profile picture saved' })
                 })
@@ -33,11 +33,11 @@ export const MyProfile = () => {
 
     useEffect(() => {
         UserService.whoAmI()
-    }, [currentUser.id, navigate])
+    }, [currentUser._id, navigate])
 
     return (
         <div className="flex flex-col h-full justify-center w-2/3 mx-auto py-[100px]">
-            {currentUser.id !== undefined ? (
+            {currentUser._id !== undefined ? (
                 <div className="flex items-center gap-3 mb-10">
                     <div>
                         <input
@@ -61,7 +61,7 @@ export const MyProfile = () => {
                                     backgroundImage: `url(${
                                         currentUser.profilePic !== undefined
                                             ? UserService.getProfilePic(
-                                                  currentUser.id
+                                                  currentUser._id
                                               )
                                             : '/src/assets/avatar.svg'
                                     })`,
@@ -78,7 +78,7 @@ export const MyProfile = () => {
                 <SkeletonProfile />
             )}
 
-            <PostList author={currentUser.id} />
+            <PostList author={currentUser._id} />
         </div>
     )
 }

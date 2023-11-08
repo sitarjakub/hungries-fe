@@ -46,7 +46,7 @@ export const Navbar = () => {
                 path="/explore"
                 title={t('components.navbar.explore')}
             />
-            {currentUser.id !== undefined ? (
+            {currentUser._id !== undefined ? (
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                         <Avatar
@@ -55,7 +55,7 @@ export const Navbar = () => {
                                 backgroundImage: `url(${
                                     currentUser.profilePic !== undefined
                                         ? UserService.getProfilePic(
-                                              currentUser.id
+                                              currentUser._id
                                           )
                                         : '/src/assets/avatar.svg'
                                 })`,

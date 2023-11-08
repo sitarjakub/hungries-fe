@@ -18,7 +18,7 @@ interface Credentials {
 
 export const Login = () => {
     const { register, handleSubmit } = useForm<Credentials>()
-    const userId = useAppSelector((state) => state.user.id)
+    const userId = useAppSelector((state) => state.user._id)
     const navigate = useNavigate()
     const { toast } = useToast()
     const { t } = useTranslation()

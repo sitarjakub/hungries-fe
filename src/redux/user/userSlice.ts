@@ -1,7 +1,7 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit'
 
 interface User {
-    id?: string
+    _id?: string
     displayName?: string
     email?: string
     profilePic?: string
@@ -9,7 +9,7 @@ interface User {
 }
 
 const initialState: User = {
-    id: undefined,
+    _id: undefined,
     displayName: undefined,
     email: undefined,
     profilePic: undefined,
@@ -21,14 +21,14 @@ const userSlice = createSlice({
     initialState,
     reducers: {
         setCurrentUser: (state, action: PayloadAction<User>) => {
-            state.id = action.payload.id
+            state._id = action.payload._id
             state.displayName = action.payload.displayName
             state.email = action.payload.email
             state.profilePic = action.payload.profilePic
             state.posts = action.payload.posts
         },
         removeCurrentUser: (state) => {
-            state.id = undefined
+            state._id = undefined
             state.displayName = undefined
             state.email = undefined
             state.profilePic = undefined

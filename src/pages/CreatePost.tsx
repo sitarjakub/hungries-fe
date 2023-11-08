@@ -94,10 +94,10 @@ export const CreatePost = () => {
         if (e.key === 'Enter') {
             e.preventDefault()
 
-            if (currentUser.id !== undefined) {
+            if (currentUser._id !== undefined) {
                 IngredientsService.postIngredient({
                     name: newIngredient,
-                    authorId: currentUser.id,
+                    authorId: currentUser._id,
                 })
                     .then((res) => {
                         if (res) {
