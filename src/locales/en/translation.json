@@ -1,13 +1,9 @@
 {
     "common": {
-        "serverError": "Server error",
-        "notLogged": "You're not logged in"
+        "serverError": "Server error"
     },
     "components": {
         "navbar": {
-            "messages": {
-                "logout": "You've been logged out"
-            },
             "login": "Login",
             "register": "Register",
             "home": "Home",
@@ -18,9 +14,6 @@
                 "switchLanguage": "Switch language",
                 "logout": "Logout"
             }
-        },
-        "postActions": {
-            "postDeleted": "Post deleted"
         },
         "postDetail": {
             "ingredients": "Ingredients",
@@ -71,7 +64,6 @@
         },
         "createPost": {
             "messages": {
-                "postCreated": "Post saved",
                 "notLogged": "You are not logged in"
             },
             "createPost": "Create post",

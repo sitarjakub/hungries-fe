@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
+import { createUserWithEmailAndPassword } from 'firebase/auth'
+import { auth, db } from '@/services/firebase'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { useToast } from '@/components/ui/use-toast'
 import { useNavigate } from 'react-router-dom'
-import { useAppDispatch, useAppSelector } from '@/redux/store'
+import { useAppSelector } from '@/redux/store'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
+import { doc, setDoc } from 'firebase/firestore'
 import { useTranslation } from 'react-i18next'
-import { UserService } from '@/services/users/users.service'
-import { CookieService } from '@/services/cookies/cookies.service'
-import { setCurrentUser } from '@/redux/user/userSlice'
 
 interface Credentials {
     displayName: string
@@ -20,9 +20,8 @@ interface Credentials {
 
 export const Register = () => {
     const { register, handleSubmit } = useForm<Credentials>()
-    const userId = useAppSelector((state) => state.user._id)
+    const userId = useAppSelector((state) => state.user.id)
     const navigate = useNavigate()
-    const dispatch = useAppDispatch()
     const { toast } = useToast()
     const { t } = useTranslation()
     const [loading, setLoading] = useState<boolean>(false)
@@ -30,17 +29,25 @@ export const Register = () => {
     const onSubmit: SubmitHandler<Credentials> = (data) => {
         if (data.password === data.repeatPassword) {
             setLoading(true)
-            UserService.register(data)
-                .then((res) => {
-                    dispatch(setCurrentUser(res.user))
-                    CookieService.setAccessToken(res.accessToken)
-                    CookieService.setRefreshToken(res.refreshToken)
-                    toast({
-                        title: t('pages.register.messages.success'),
+            createUserWithEmailAndPassword(auth, data.email, data.password)
+                .then((user) => {
+                    setDoc(doc(db, 'users', user.user.uid), {
+                        displayName: data.displayName,
+                        email: data.email,
+                        posts: [],
                     })
-                    navigate('/')
+                        .then(() => {
+                            toast({ title: t('pages.register.messages.success') })
+                        })
+                        .catch((err) => {
+                            toast({ title: err.message ?? t('common.serverError') })
+                        })
+                        .finally(() => {
+                            setLoading(false)
+                        })
                 })
-                .finally(() => {
+                .catch((err) => {
+                    toast({ title: err.message ?? t('common.serverError') })
                     setLoading(false)
                 })
         } else {
@@ -54,9 +61,7 @@ export const Register = () => {
 
     return (
         <div className="flex flex-col h-full justify-center w-2/3 mx-auto">
-            <h1 className="font-serif text-center text-4xl mb-10">
-                {t('pages.register.register')}
-            </h1>
+            <h1 className="font-serif text-center text-4xl mb-10">{t('pages.register.register')}</h1>
             <form onSubmit={handleSubmit(onSubmit)}>
                 <Label>{t('pages.register.name')}</Label>
                 <Input

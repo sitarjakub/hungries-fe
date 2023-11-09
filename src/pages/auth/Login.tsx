@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import { useAppDispatch, useAppSelector } from '@/redux/store'
+import { signInWithEmailAndPassword } from 'firebase/auth'
+import { auth } from '@/services/firebase'
+import { useAppSelector } from '@/redux/store'
 import { useNavigate } from 'react-router-dom'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { Input } from '@/components/ui/input'
@@ -7,9 +9,6 @@ import { Button } from '@/components/ui/button/button'
 import { Label } from '@/components/ui/label'
 import { useToast } from '@/components/ui/use-toast'
 import { useTranslation } from 'react-i18next'
-import { UserService } from '@/services/users/users.service'
-import { CookieService } from '@/services/cookies/cookies.service'
-import { setCurrentUser } from '@/redux/user/userSlice'
 
 interface Credentials {
     email: string
@@ -18,27 +17,17 @@ interface Credentials {
 
 export const Login = () => {
     const { register, handleSubmit } = useForm<Credentials>()
-    const userId = useAppSelector((state) => state.user._id)
+    const userId = useAppSelector((state) => state.user.id)
     const navigate = useNavigate()
     const { toast } = useToast()
     const { t } = useTranslation()
-    const dispatch = useAppDispatch()
     const [loading, setLoading] = useState<boolean>(false)
 
     const onSubmit: SubmitHandler<Credentials> = async (data) => {
         setLoading(true)
-        UserService.login(data)
-            .then((res) => {
-                CookieService.setAccessToken(res.accessToken)
-                CookieService.setRefreshToken(res.refreshToken)
-                dispatch(setCurrentUser(res.user))
-                navigate('/')
-            })
+        signInWithEmailAndPassword(auth, data.email, data.password)
             .catch((err) => {
-                toast({
-                    title: 'Error',
-                    description: err.message ?? t('common.serverError'),
-                })
+                toast({ title: err.message ?? t('common.serverError') })
             })
             .finally(() => {
                 setLoading(false)

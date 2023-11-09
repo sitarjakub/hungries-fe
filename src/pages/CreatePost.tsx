@@ -1,20 +1,30 @@
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { useToast } from '@/components/ui/use-toast'
-import { ChangeEvent, KeyboardEvent, useEffect, useRef, useState } from 'react'
+import { KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
 import { Textarea } from '@/components/ui/textarea'
+import {
+    addDoc,
+    arrayUnion,
+    collection,
+    doc,
+    getDocs,
+    limit,
+    query,
+    updateDoc,
+    where,
+} from 'firebase/firestore'
+import { auth, db, storage } from '@/services/firebase'
+import { ref, uploadBytes } from 'firebase/storage'
 import { Camera } from 'lucide-react'
 import {
     MultiSelect,
     MultiSelectItem,
 } from '@/components/ui/multiselect/multiselect'
 import { useTranslation } from 'react-i18next'
-import { PostService } from '@/services/posts/post.service'
-import { IngredientsService } from '@/services/ingredients/ingredients.service'
-import { useAppSelector } from '@/redux/store'
 
 interface PostData {
     name: string
@@ -31,131 +41,145 @@ export const CreatePost = () => {
         MultiSelectItem[]
     >([])
 
-    const [uploadedPic, setUploadedPic] = useState<File>()
+    const [uploadedPic, setUploadedPic] = useState<string>()
     const picUploadRef = useRef<HTMLInputElement>(null)
 
     const navigate = useNavigate()
     const { toast } = useToast()
     const { t } = useTranslation()
-    const currentUser = useAppSelector((state) => state.user)
     const [loading, setLoading] = useState<boolean>(false)
 
     const onSubmit: SubmitHandler<PostData> = async (data) => {
-        setLoading(true)
-        PostService.createPost({
-            ...data,
-            ingredients: selectedIngredients.map((i) => i.value),
-        })
-            .then((res) => {
-                if (uploadedPic) {
-                    PostService.uploadPostPicture(res._id, uploadedPic).then(
-                        () => {
-                            toast({
-                                title: t(
-                                    'pages.createPost.messages.postCreated'
-                                ),
+        const user = auth.currentUser ?? false
+        if (user) {
+            setLoading(true)
+
+            addDoc(collection(db, 'posts'), {
+                name: data.name,
+                author: {
+                    id: user.uid,
+                    email: user.email,
+                },
+                description: data.description.replace(
+                    /(?:\r\n|\r|\n)/g,
+                    '<br>'
+                ),
+                ingredients: selectedIngredients.map((item) => item.value),
+                likes: [],
+                comments: [],
+            })
+                .then(async (docRef) => {
+                    if (picUploadRef.current?.files?.length === 1) {
+                        const storageRef = ref(
+                            storage,
+                            `${user.uid}/${docRef.id}`
+                        )
+                        await uploadBytes(
+                            storageRef,
+                            picUploadRef.current.files[0]
+                        )
+                            .then((uploadResult) => {
+                                updateDoc(docRef, {
+                                    image: uploadResult.ref.fullPath,
+                                }).catch((err) => {
+                                    toast({
+                                        title: err.message ?? t('common.serverError'),
+                                        variant: 'destructive',
+                                    })
+                                })
                             })
-                            navigate('/')
-                        }
-                    )
-                } else {
-                    toast({
-                        title: t('pages.createPost.messages.postCreated'),
+                            .catch((err) => {
+                                toast({
+                                    title: err.message ?? t('common.serverError'),
+                                    variant: 'destructive',
+                                })
+                            })
+                    }
+
+                    const userRef = doc(db, 'users', user.uid)
+                    updateDoc(userRef, {
+                        posts: arrayUnion(docRef.id),
                     })
-                    navigate('/')
-                }
-            })
-            .catch((err) => {
-                toast({
-                    variant: 'destructive',
-                    title: err.message ?? t('common.serverError'),
+                        .then(() => {
+                            navigate('/profile')
+                            toast({ title: 'Post saved' })
+                        })
+                        .catch((err) => {
+                            toast({ title: err.message ?? t('common.serverError') })
+                        })
+                        .finally(() => {
+                            setLoading(false)
+                        })
                 })
-            })
-            .finally(() => {
-                setLoading(false)
-            })
+                .catch((err) => {
+                    toast({ title: err.message ?? t('common.serverError') })
+                    setLoading(false)
+                })
+        } else {
+            toast({ title: t('pages.createPost.messages.notLogged') })
+        }
     }
 
-    const handlePicChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const handlePicChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files?.length === 1) {
-            setUploadedPic(e.target.files[0])
+            setUploadedPic(URL.createObjectURL(e.target.files[0]))
         }
     }
 
     const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
         if (e.key === 'Enter') {
             e.preventDefault()
-
-            if (currentUser._id !== undefined) {
-                IngredientsService.postIngredient({
-                    value: newIngredient,
+            addDoc(collection(db, 'ingredients'), {
+                name: newIngredient.toLowerCase(),
+            })
+                .then(() => {
+                    setIngredients([
+                        ...ingredients,
+                        {
+                            value: newIngredient.toLowerCase(),
+                            label:
+                                newIngredient.charAt(0).toUpperCase() +
+                                newIngredient.slice(1).toLowerCase(),
+                        },
+                    ])
                 })
-                    .then((res) => {
-                        if (res) {
-                            setIngredients([
-                                ...ingredients,
-                                {
-                                    value: res.value,
-                                    label:
-                                        res.value.charAt(0).toUpperCase() +
-                                        res.value.slice(1),
-                                },
-                            ])
-                            setSelectedIngredients([
-                                ...selectedIngredients,
-                                {
-                                    value: res.value,
-                                    label:
-                                        res.value.charAt(0).toUpperCase() +
-                                        res.value.slice(1),
-                                },
-                            ])
-                            setNewIngredient('')
-                        } else {
-                            toast({
-                                variant: 'destructive',
-                                title: t('common.serverError'),
-                            })
-                        }
+                .catch((err) => {
+                    toast({
+                        title: err.message ?? t('common.serverError'),
+                        variant: 'destructive',
                     })
-                    .catch((err) => {
-                        toast({
-                            variant: 'destructive',
-                            title: err.message ?? t('common.serverError'),
-                        })
-                    })
-            } else {
-                toast({
-                    variant: 'destructive',
-                    title: t('pages.createPost.messages.notLoggedIn'),
                 })
-            }
         }
     }
 
     useEffect(() => {
-        IngredientsService.getIngredients(
-            newIngredient !== '' ? newIngredient : undefined
-        )
-            .then((res) => {
-                if (res.length > 0)
-                    setIngredients(
-                        res.map((i) => ({
-                            value: i.value,
-                            label:
-                                i.value.charAt(0).toUpperCase() +
-                                i.value.slice(1),
-                        }))
-                    )
-            })
-            .catch((err) => {
-                toast({
-                    variant: 'destructive',
-                    title: err.message ?? t('common.serverError'),
+        const q =
+            newIngredient === ''
+                ? query(collection(db, 'ingredients'), limit(10))
+                : query(
+                      collection(db, 'ingredients'),
+                      where('name', '>=', newIngredient.toLowerCase()),
+                      where(
+                          'name',
+                          '<=',
+                          newIngredient.toLowerCase() + '\uf8ff'
+                      ),
+                      limit(10)
+                  )
+
+        getDocs(q).then((result) => {
+            const newIngredients: MultiSelectItem[] = []
+            result.forEach((doc) => {
+                const data = doc.data()
+                newIngredients.push({
+                    label:
+                        data.name.charAt(0).toUpperCase() + data.name.slice(1),
+                    value: data.name,
                 })
             })
-        setIngredients([])
-    }, [newIngredient, t, toast])
+            setIngredients(newIngredients)
+        })
+    }, [newIngredient])
 
     return (
         <div className="flex flex-col h-full justify-center w-2/3 mx-auto">
@@ -166,12 +190,7 @@ export const CreatePost = () => {
                 <span
                     onClick={() => picUploadRef.current?.click()}
                     className="mb-8 mx-auto flex items-center justify-center h-32 w-32 rounded-md bg-gray-100 cursor-pointer bg-center bg-cover"
-                    style={{
-                        backgroundImage:
-                            uploadedPic !== undefined
-                                ? `url(${URL.createObjectURL(uploadedPic)})`
-                                : 'none',
-                    }}
+                    style={{ backgroundImage: `url(${uploadedPic})` }}
                 >
                     {uploadedPic === undefined && (
                         <Camera className="stroke-gray-300" size={'4rem'} />

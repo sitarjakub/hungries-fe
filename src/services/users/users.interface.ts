@@ -1,32 +1,7 @@
-import { IToken } from '@/services/cookies/cookies.interface'
-
 export interface IUser {
     id: string
     displayName: string
     email: string
     posts: string[]
     profilePic?: string
-}
-
-export interface IRegisterData {
-    displayName: string
-    email: string
-    password: string
-    profilePic?: string
-}
-
-export interface ILoginData {
-    email: string
-    password: string
-}
-
-export interface ILoginResponse {
-    user: IUser
-    accessToken: IToken
-    refreshToken: IToken
-}
-
-export interface IRefreshTokensResponse {
-    accessToken: IToken
-    refreshToken: IToken
 }

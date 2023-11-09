@@ -1,19 +1,18 @@
 import { IPost } from '@/services/posts/posts.interface'
+import { getDownloadURL, ref } from 'firebase/storage'
 import { useEffect, useState } from 'react'
+import { storage } from '@/services/firebase'
 import { Skeleton } from '@/components/ui/skeleton'
 import { PostActions } from '@/components/ui/post/PostActions'
-import { PostService } from '@/services/posts/post.service.ts'
 
 export const Post = ({
     post,
     openPost,
-    fetchPosts,
 }: {
     post: IPost
     openPost: () => void
-    fetchPosts: () => void
 }) => {
-    const [image, setImage] = useState<string>()
+    const [image, setImage] = useState<string | undefined>()
 
     const openComments = () => {
         // dispatch(
@@ -25,10 +24,12 @@ export const Post = ({
     }
 
     useEffect(() => {
-        if (post.imagePath) {
-            setImage(PostService.getPostPicture(post._id))
+        if (post.image) {
+            getDownloadURL(ref(storage, post.image)).then((imageUrl) => {
+                setImage(imageUrl)
+            })
         }
-    }, [post._id, post.imagePath])
+    }, [post.image])
 
     return (
         <div className="flex w-full gap-3 min-h-[200px] shadow-xl rounded-md">
@@ -52,7 +53,6 @@ export const Post = ({
                     post={post}
                     commentsAction={openComments}
                     containerClass="absolute top-3 right-3 flex-row-reverse"
-                    fetchPosts={fetchPosts}
                 />
 
                 <div className="h-full flex flex-col gap-3 justify-center">
@@ -70,7 +70,7 @@ export const Post = ({
                     {post.ingredients.map((ingre, i) => {
                         return i < 5 ? (
                             <p
-                                key={`${post._id}-${ingre}`}
+                                key={`${post.id}-${ingre}`}
                                 className="text-xs text-text-secondary"
                             >
                                 {ingre}

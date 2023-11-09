@@ -4,11 +4,11 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
 import { Send } from 'lucide-react'
 import { forwardRef, useState } from 'react'
+import { arrayUnion, doc, updateDoc } from 'firebase/firestore'
+import { db } from '@/services/firebase'
 import { toast } from '@/components/ui/use-toast'
+import { IComment } from '@/services/posts/posts.interface'
 import { useTranslation } from 'react-i18next'
-import { PostService } from '@/services/posts/post.service.ts'
-import { IComment } from '@/services/posts/posts.interface.ts'
-import { UserService } from '@/services/users/users.service.ts'
 
 export const NewComment = forwardRef<
     HTMLInputElement,
@@ -19,17 +19,36 @@ export const NewComment = forwardRef<
     const { t } = useTranslation()
 
     const submitComment = () => {
-        PostService.postComment(postId, newComment)
-            .then((comment) => {
-                onSubmit(comment)
-                setNewComment('')
+        if (
+            currentUser !== undefined &&
+            currentUser.id !== undefined &&
+            currentUser.displayName !== undefined
+        ) {
+            const postRef = doc(db, 'posts', postId)
+            const commentData = {
+                id: `${currentUser.id}${new Date().getTime().toString()}`,
+                author: {
+                    id: currentUser.id,
+                    displayName: currentUser.displayName,
+                },
+                content: newComment,
+            }
+
+            updateDoc(postRef, {
+                comments: arrayUnion(commentData),
             })
-            .catch((err) => {
-                toast({
-                    title: err.message ?? t('common.serverError'),
-                    variant: 'destructive',
+                .then(() => {
+                    onSubmit(commentData)
+                    toast({ title: 'Comment submitted' })
+                    setNewComment('')
                 })
-            })
+                .catch((err) => {
+                    toast({
+                        title: err.message ?? t('common.serverError'),
+                        variant: 'destructive',
+                    })
+                })
+        }
     }
 
     return (
@@ -38,8 +57,8 @@ export const NewComment = forwardRef<
                 className="h-9 w-9 cursor-pointer"
                 style={{
                     backgroundImage: `url(${
-                        currentUser._id && currentUser.profilePic !== undefined
-                            ? UserService.getProfilePic(currentUser._id)
+                        currentUser.profilePic !== undefined
+                            ? currentUser.profilePic
                             : '/src/assets/avatar.svg'
                     })`,
                 }}
