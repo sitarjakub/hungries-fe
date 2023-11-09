@@ -6,14 +6,13 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { Avatar } from '@/components/ui/avatar'
+import { auth } from '@/services/firebase'
 import { useNavigate } from 'react-router-dom'
 import { useToast } from '@/components/ui/use-toast'
 import { NavbarLink } from '@/components/navbar/NavbarLink'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { removeCurrentUser } from '@/redux/user/userSlice'
 import { useTranslation } from 'react-i18next'
-import { CookieService } from '@/services/cookies/cookies.service'
-import { UserService } from '@/services/users/users.service.ts'
 
 export const Navbar = () => {
     const currentUser = useAppSelector((state) => state.user)
@@ -23,18 +22,21 @@ export const Navbar = () => {
     const { t, i18n } = useTranslation()
 
     const handleLogout = () => {
-        CookieService.removeAllCookies()
-        dispatch(removeCurrentUser())
-        toast({
-            title: t('components.navbar.messages.logout'),
-        })
-        navigate('/login')
+        auth.signOut()
+            .then(() => {
+                dispatch(removeCurrentUser())
+                navigate('/login')
+                toast({ title: 'Signed out' })
+            })
+            .catch((err) => {
+                toast({ title: err.message ?? 'Server error' })
+            })
     }
 
     const switchLanguage = () => {
-        if (i18n.resolvedLanguage === 'en') {
+        if(i18n.resolvedLanguage === 'en') {
             i18n.changeLanguage('cs')
-        } else {
+        }else{
             i18n.changeLanguage('en')
         }
     }
@@ -42,11 +44,8 @@ export const Navbar = () => {
     return (
         <div className="fixed top-0 right-5 flex gap-10 justify-end p-2 bg-white">
             <NavbarLink path="/" title={t('components.navbar.home')} />
-            <NavbarLink
-                path="/explore"
-                title={t('components.navbar.explore')}
-            />
-            {currentUser._id !== undefined ? (
+            <NavbarLink path="/explore" title={t('components.navbar.explore')} />
+            {currentUser.id !== undefined ? (
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                         <Avatar
@@ -54,9 +53,7 @@ export const Navbar = () => {
                             style={{
                                 backgroundImage: `url(${
                                     currentUser.profilePic !== undefined
-                                        ? UserService.getProfilePic(
-                                              currentUser._id
-                                          )
+                                        ? currentUser.profilePic
                                         : '/src/assets/avatar.svg'
                                 })`,
                             }}
@@ -72,7 +69,9 @@ export const Navbar = () => {
                             {t('components.navbar.dropdown.createPost')}
                         </DropdownMenuItem>
 
-                        <DropdownMenuItem onClick={switchLanguage}>
+                        <DropdownMenuItem
+                            onClick={switchLanguage}
+                        >
                             {t('components.navbar.dropdown.switchLanguage')}
                         </DropdownMenuItem>
 
@@ -84,14 +83,8 @@ export const Navbar = () => {
                 </DropdownMenu>
             ) : (
                 <>
-                    <NavbarLink
-                        path="/login"
-                        title={t('components.navbar.login')}
-                    />
-                    <NavbarLink
-                        path="/register"
-                        title={t('components.navbar.register')}
-                    />
+                    <NavbarLink path="/login" title={t('components.navbar.login')} />
+                    <NavbarLink path="/register" title={t('components.navbar.register')} />
                 </>
             )}
         </div>

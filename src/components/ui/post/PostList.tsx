@@ -1,3 +1,4 @@
+import { Query, getDocs } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
 import { IPost } from '@/services/posts/posts.interface'
 import { toast } from '@/components/ui/use-toast'
@@ -6,29 +7,28 @@ import { SkeletonPost } from '@/components/ui/skeletons/SkeletonPost'
 import { Dialog } from '@/components/ui/dialog'
 import { PostDetail } from '@/components/ui/post/PostDetail'
 import { useTranslation } from 'react-i18next'
-import { PostService } from '@/services/posts/post.service'
 
-export const PostList = ({
-    ingredients,
-    author,
-}: {
-    ingredients?: string[]
-    author?: string
-}) => {
+export const PostList = ({ query }: { query: Query }) => {
     const [posts, setPosts] = useState<IPost[]>([])
     const [openedPost, setOpenedPost] = useState<IPost>()
     const { t } = useTranslation()
 
     const fetchPosts = () => {
-        PostService.getPosts({ ingredients, author })
-            .then((res) => {
-                setPosts(res.posts)
+        getDocs(query)
+            .then((result) => {
+                setPosts([])
+                result.forEach((doc) => {
+                    setPosts((prev) => [
+                        ...prev,
+                        {
+                            id: doc.id,
+                            ...doc.data(),
+                        } as IPost,
+                    ])
+                })
             })
             .catch((err) => {
-                toast({
-                    variant: 'destructive',
-                    title: err.message ?? t('common.serverError'),
-                })
+                toast({ title: err.message ?? t('common.serverError') })
             })
     }
 
@@ -38,8 +38,7 @@ export const PostList = ({
 
     useEffect(() => {
         fetchPosts()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [ingredients, author])
+    }, [query])
 
     return (
         <div className="flex flex-col w-full gap-8 mt-10">
@@ -51,8 +50,7 @@ export const PostList = ({
                               openPost={() => {
                                   setOpenedPost(post)
                               }}
-                              fetchPosts={fetchPosts}
-                              key={post._id}
+                              key={post.id}
                           />
                       )
                   })
@@ -62,9 +60,7 @@ export const PostList = ({
                 open={openedPost !== undefined}
                 onOpenChange={handleOpenChange}
             >
-                {openedPost !== undefined && (
-                    <PostDetail post={openedPost} fetchPosts={fetchPosts} />
-                )}
+                {openedPost !== undefined && <PostDetail post={openedPost} />}
             </Dialog>
         </div>
     )

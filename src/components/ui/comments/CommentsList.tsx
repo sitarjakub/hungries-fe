@@ -9,12 +9,10 @@ export const CommentsList = ({ comments }: { comments: IComment[] }) => {
         <div className="flex flex-col gap-y-3">
             {comments.length > 0 ? (
                 comments.map((comment) => (
-                    <Comment key={comment._id} comment={comment} />
+                    <Comment key={comment.id} comment={comment} />
                 ))
             ) : (
-                <p className="text-gray-300 text-center">
-                    {t('components.commentsList.noComments')}
-                </p>
+                <p className="text-gray-300 text-center">{t('components.commentsList.noComments')}</p>
             )}
         </div>
     )

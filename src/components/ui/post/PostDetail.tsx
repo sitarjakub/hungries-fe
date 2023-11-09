@@ -1,20 +1,15 @@
 import { DialogContent } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useEffect, useRef, useState } from 'react'
+import { getDownloadURL, ref } from 'firebase/storage'
+import { storage } from '@/services/firebase'
 import { IComment, IPost } from '@/services/posts/posts.interface'
 import { PostActions } from '@/components/ui/post/PostActions'
 import { NewComment } from '@/components/ui/comments/NewComment'
 import { CommentsList } from '@/components/ui/comments/CommentsList'
 import { useTranslation } from 'react-i18next'
-import { PostService } from '@/services/posts/post.service.ts'
 
-export const PostDetail = ({
-    post,
-    fetchPosts,
-}: {
-    post: IPost
-    fetchPosts: () => void
-}) => {
+export const PostDetail = ({ post }: { post: IPost }) => {
     const commentsRef = useRef<HTMLDivElement>(null)
     const newCommentRef = useRef<HTMLInputElement>(null)
 
@@ -32,18 +27,20 @@ export const PostDetail = ({
     }
 
     useEffect(() => {
-        if (post.imagePath) {
-            setImage(PostService.getPostPicture(post._id))
+        if (post.image) {
+            getDownloadURL(ref(storage, post.image)).then((imageUrl) => {
+                setImage(imageUrl)
+            })
         }
-    }, [post.imagePath, post._id])
+    }, [post.image])
 
     return (
-        <DialogContent className="w-2/3 h-[80vh] bg-transparent rounded-lg">
+        <DialogContent className="w-2/3 h-[80vh] bg-white">
             {post !== undefined ? (
                 <div className="flex max-h-[80vh]">
                     {image !== undefined ? (
                         <div
-                            className="w-2/5 h-full bg-cover bg-center rounded-l-lg"
+                            className="w-2/5 h-full bg-cover bg-center rounded-l-md"
                             style={{
                                 backgroundImage: `url(${image})`,
                             }}
@@ -51,15 +48,12 @@ export const PostDetail = ({
                     ) : (
                         <Skeleton className="w-2/5 h-full rounded-md" />
                     )}
-                    <div className="w-3/5 px-5 min-h-full bg-white overflow-y-auto no-scrollbar">
+                    <div className="w-3/5 px-5 min-h-full overflow-y-auto no-scrollbar">
                         <div className="relative flex flex-col justify-center min-h-[80vh] py-16">
                             <h4>{post.name}</h4>
                             {post.ingredients.length > 0 && (
                                 <>
-                                    <p className="mt-3">
-                                        {t('components.postDetail.ingredients')}
-                                        :
-                                    </p>
+                                    <p className="mt-3">{t('components.postDetail.ingredients')}:</p>
                                     <ul className="mb-3">
                                         {post.ingredients.map((ingre) => {
                                             return <li key={ingre}>{ingre}</li>
@@ -78,18 +72,15 @@ export const PostDetail = ({
                                 post={post}
                                 commentsAction={scrollToComments}
                                 containerClass="absolute bottom-5 left-0"
-                                fetchPosts={fetchPosts}
                             />
                         </div>
                         <div ref={commentsRef} className="pb-10">
                             <NewComment
                                 ref={newCommentRef}
-                                postId={post._id}
+                                postId={post.id}
                                 onSubmit={handleAddComment}
                             />
-                            <p className="my-3">
-                                {t('components.postDetail.comments')}
-                            </p>
+                            <p className="my-3">{t('components.postDetail.comments')}</p>
                             <CommentsList comments={comments} />
                         </div>
                     </div>

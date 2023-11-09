@@ -1,13 +1,9 @@
 {
     "common": {
-        "serverError": "Chyba serveru",
-        "notLogged": "Nejste přihlášeni"
+        "serverError": "Chyba serveru"
     },
     "components": {
         "navbar": {
-            "messages": {
-                "logout": "Odhlášení proběhlo úspěšně"
-            },
             "login": "Přihlášení",
             "register": "Registrace",
             "home": "Domů",
@@ -18,9 +14,6 @@
                 "switchLanguage": "Přepnout jazyk",
                 "logout": "Odhlásit se"
             }
-        },
-        "postActions": {
-            "postDeleted": "Příspěvek smazán"
         },
         "postDetail": {
             "ingredients": "Ingredience",
@@ -71,7 +64,6 @@
         },
         "createPost": {
             "messages": {
-                "postCreated": "Příspěvek vytvořen",
                 "notLogged": "Nejste přihlášen"
             },
             "createPost": "Vytvořit příspěvek",
