@@ -32,16 +32,10 @@ export const UserService = {
             })
         } else throw Error('No refresh token found')
     },
-    postProfilePic: (
-        userId: string,
-        picture: File
-    ): Promise<{ message: string }> => {
+    postProfilePic: (picture: File): Promise<IUser> => {
         const formData = new FormData()
         formData.append('upload', picture)
-        return requestsAuth.postFile(
-            `users/${userId}/profile-picture`,
-            formData
-        )
+        return requestsAuth.postFile(`users/profile-picture`, formData)
     },
     getProfilePic: (userId: string): string => {
         return `${APIURL}/users/${userId}/profile-picture`

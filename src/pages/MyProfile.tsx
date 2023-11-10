@@ -4,13 +4,15 @@ import { toast } from '@/components/ui/use-toast'
 import { Avatar } from '@/components/ui/avatar'
 import { SkeletonProfile } from '@/components/ui/skeletons/SkeletonProfile'
 import { Button } from '@/components/ui/button/button'
-import { useAppSelector } from '@/redux/store'
+import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { PostList } from '@/components/ui/post/PostList'
 import { useTranslation } from 'react-i18next'
 import { UserService } from '@/services/users/users.service'
+import { setCurrentUser } from '@/redux/user/userSlice.ts'
 
 export const MyProfile = () => {
     const currentUser = useAppSelector((state) => state.user)
+    const dispatch = useAppDispatch()
     const navigate = useNavigate()
     const { t } = useTranslation()
 
@@ -21,8 +23,9 @@ export const MyProfile = () => {
                 variant: 'destructive',
             })
         if (e.target.files?.length === 1) {
-            UserService.postProfilePic(currentUser._id, e.target.files[0])
-                .then(() => {
+            UserService.postProfilePic(e.target.files[0])
+                .then((res) => {
+                    dispatch(setCurrentUser(res))
                     toast({ title: 'Profile picture saved' })
                 })
                 .catch((err) => {
