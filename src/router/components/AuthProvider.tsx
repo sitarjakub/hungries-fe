@@ -17,7 +17,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             if (currentUser._id === undefined) {
                 UserService.whoAmI()
                     .then((user) => {
-                        console.log(user)
                         dispatch(setCurrentUser(user))
                     })
                     .catch(CookieService.removeAllCookies)

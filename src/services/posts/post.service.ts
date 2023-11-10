@@ -24,13 +24,13 @@ export const PostService = {
         )
     },
     getPostPicture: (postId: string): string => {
-        return `${APIURL}/posts/${postId}/photo`
+        return `${APIURL}/posts/${postId}/picture`
     },
     uploadPostPicture: (postId: string, picture: File) => {
         const formData = new FormData()
         formData.append('upload', picture)
         return requestsAuth.postFile(
-            `posts/${postId}/photo`,
+            `posts/${postId}/picture`,
             formData as FormData
         )
     },

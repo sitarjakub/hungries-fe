@@ -1,6 +1,6 @@
 import { DialogContent } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { IComment, IPost } from '@/services/posts/posts.interface'
 import { PostActions } from '@/components/ui/post/PostActions'
 import { NewComment } from '@/components/ui/comments/NewComment'
@@ -19,7 +19,6 @@ export const PostDetail = ({
     const newCommentRef = useRef<HTMLInputElement>(null)
 
     const { t } = useTranslation()
-    const [image, setImage] = useState<string>()
     const [comments, setComments] = useState<IComment[]>(post.comments)
 
     const scrollToComments = () => {
@@ -31,21 +30,17 @@ export const PostDetail = ({
         setComments((prev) => [...prev, comment])
     }
 
-    useEffect(() => {
-        if (post.imagePath) {
-            setImage(PostService.getPostPicture(post._id))
-        }
-    }, [post.imagePath, post._id])
-
     return (
         <DialogContent className="w-2/3 h-[80vh] bg-transparent rounded-lg">
             {post !== undefined ? (
                 <div className="flex max-h-[80vh]">
-                    {image !== undefined ? (
+                    {post.picture !== undefined ? (
                         <div
                             className="w-2/5 h-full bg-cover bg-center rounded-l-lg"
                             style={{
-                                backgroundImage: `url(${image})`,
+                                backgroundImage: `url(${PostService.getPostPicture(
+                                    post._id
+                                )})`,
                             }}
                         ></div>
                     ) : (
