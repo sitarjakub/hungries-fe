@@ -1,9 +1,9 @@
 export interface IIngredientDto {
-    value: string
+  value: string
 }
 
 export interface IIngredient {
-    _id: string
-    value: string
-    author: string
+  _id: string
+  value: string
+  author: string
 }

@@ -11,36 +11,34 @@ import { PageLayout } from '@/router/components/PageLayout.tsx'
 import { AuthProvider } from '@/router/components/AuthProvider.tsx'
 
 export const Router = () => {
-    setInterval(UserService.refreshTokens, 1000 * 60 * 8) // 8 minutes
+  setInterval(UserService.refreshTokens, 1000 * 60 * 8) // 8 minutes
 
-    return (
-        <Provider store={store}>
-            <AuthProvider>
-                <Routes>
-                    {publicRoutes.map((route) => {
-                        return (
-                            <Route
-                                key={route.path}
-                                path={route.path}
-                                element={PageLayout(route.element)}
-                            />
-                        )
-                    })}
+  return (
+    <Provider store={store}>
+      <AuthProvider>
+        <Routes>
+          {publicRoutes.map((route) => {
+            return (
+              <Route
+                key={route.path}
+                path={route.path}
+                element={PageLayout(route.element)}
+              />
+            )
+          })}
 
-                    {authRoutes.map((route) => {
-                        return (
-                            <Route
-                                key={route.path}
-                                path={route.path}
-                                element={
-                                    <ProtectedRoute element={route.element} />
-                                }
-                            />
-                        )
-                    })}
-                </Routes>
-                <Toaster />
-            </AuthProvider>
-        </Provider>
-    )
+          {authRoutes.map((route) => {
+            return (
+              <Route
+                key={route.path}
+                path={route.path}
+                element={<ProtectedRoute element={route.element} />}
+              />
+            )
+          })}
+        </Routes>
+        <Toaster />
+      </AuthProvider>
+    </Provider>
+  )
 }

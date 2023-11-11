@@ -1,6 +1,6 @@
 export enum CookiesType {
-    access = 'accessToken',
-    accessExp = 'accessTokenExp',
-    refresh = 'refreshToken',
-    refreshExp = 'refreshTokenExp',
+  access = 'accessToken',
+  accessExp = 'accessTokenExp',
+  refresh = 'refreshToken',
+  refreshExp = 'refreshTokenExp',
 }

@@ -9,63 +9,60 @@ import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service'
 
 export const PostList = ({
-    ingredients,
-    author,
+  ingredients,
+  author,
 }: {
-    ingredients?: string[]
-    author?: string
+  ingredients?: string[]
+  author?: string
 }) => {
-    const [posts, setPosts] = useState<IPost[]>([])
-    const [openedPost, setOpenedPost] = useState<IPost>()
-    const { t } = useTranslation()
+  const [posts, setPosts] = useState<IPost[]>([])
+  const [openedPost, setOpenedPost] = useState<IPost>()
+  const { t } = useTranslation()
 
-    const fetchPosts = () => {
-        PostService.getPosts({ ingredients, author })
-            .then((res) => {
-                setPosts(res.posts)
-            })
-            .catch((err) => {
-                toast({
-                    variant: 'destructive',
-                    title: err.message ?? t('common.serverError'),
-                })
-            })
-    }
+  const fetchPosts = () => {
+    PostService.getPosts({ ingredients, author })
+      .then((res) => {
+        setPosts(res.posts)
+      })
+      .catch((err) => {
+        toast({
+          variant: 'destructive',
+          title: err.message ?? t('common.serverError'),
+        })
+      })
+  }
 
-    const handleOpenChange = (open: boolean) => {
-        if (!open) setOpenedPost(undefined)
-    }
+  const handleOpenChange = (open: boolean) => {
+    if (!open) setOpenedPost(undefined)
+  }
 
-    useEffect(() => {
-        fetchPosts()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [ingredients, author])
+  useEffect(() => {
+    fetchPosts()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ingredients, author])
 
-    return (
-        <div className="flex flex-col w-full gap-8 mt-10">
-            {posts.length > 0
-                ? posts.map((post) => {
-                      return (
-                          <Post
-                              post={post}
-                              openPost={() => {
-                                  setOpenedPost(post)
-                              }}
-                              fetchPosts={fetchPosts}
-                              key={post._id}
-                          />
-                      )
-                  })
-                : [...Array(3)].map((_, i) => <SkeletonPost key={i} />)}
+  return (
+    <div className="flex flex-col w-full gap-8 mt-10">
+      {posts.length > 0
+        ? posts.map((post) => {
+            return (
+              <Post
+                post={post}
+                openPost={() => {
+                  setOpenedPost(post)
+                }}
+                fetchPosts={fetchPosts}
+                key={post._id}
+              />
+            )
+          })
+        : [...Array(3)].map((_, i) => <SkeletonPost key={i} />)}
 
-            <Dialog
-                open={openedPost !== undefined}
-                onOpenChange={handleOpenChange}
-            >
-                {openedPost !== undefined && (
-                    <PostDetail post={openedPost} fetchPosts={fetchPosts} />
-                )}
-            </Dialog>
-        </div>
-    )
+      <Dialog open={openedPost !== undefined} onOpenChange={handleOpenChange}>
+        {openedPost !== undefined && (
+          <PostDetail post={openedPost} fetchPosts={fetchPosts} />
+        )}
+      </Dialog>
+    </div>
+  )
 }

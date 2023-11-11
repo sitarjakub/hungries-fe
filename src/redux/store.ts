@@ -3,8 +3,8 @@ import { rootReducer } from '@/redux/rootReducer'
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux'
 
 export const store = configureStore({
-    reducer: rootReducer,
-    devTools: true,
+  reducer: rootReducer,
+  devTools: true,
 })
 
 export type AppDispatch = typeof store.dispatch

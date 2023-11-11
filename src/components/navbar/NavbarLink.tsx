@@ -3,23 +3,21 @@ import { Button } from '@/components/ui/button/button'
 import { cn } from '@/lib/utils'
 
 interface NavbarLinkInterface {
-    path: string
-    title: string
+  path: string
+  title: string
 }
 
 export const NavbarLink = ({ path, title }: NavbarLinkInterface) => {
-    const navigate = useNavigate()
-    const location = useLocation()
+  const navigate = useNavigate()
+  const location = useLocation()
 
-    return (
-        <Button
-            variant={'link'}
-            onClick={() => navigate(path)}
-            className={cn(
-                path === location.pathname && 'text-primary underline'
-            )}
-        >
-            {title}
-        </Button>
-    )
+  return (
+    <Button
+      variant={'link'}
+      onClick={() => navigate(path)}
+      className={cn(path === location.pathname && 'text-primary underline')}
+    >
+      {title}
+    </Button>
+  )
 }
