@@ -15,7 +15,7 @@ export interface IPost extends IPostData {
     author: string
     picture: string
     likes: string[]
-    comments: IComment[]
+    comments: string[]
 }
 
 export interface IPostsFilter {

@@ -4,6 +4,7 @@ import {
     IRefreshTokensResponse,
     IRegisterData,
     IUser,
+    IUserBrief,
 } from '@/services/users/users.interface'
 import { requests } from '@/services//http.no-auth'
 import { CookieService } from '@/services/cookies/cookies.service'
@@ -39,5 +40,8 @@ export const UserService = {
     },
     getProfilePic: (userId: string): string => {
         return `${APIURL}/users/${userId}/profile-picture`
+    },
+    getUserBrief: (userId: string): Promise<IUserBrief> => {
+        return requests.get(`users/${userId}`)
     },
 }

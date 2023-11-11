@@ -34,6 +34,9 @@ export const PostService = {
             formData as FormData
         )
     },
+    getPostComments: (postId: string): Promise<IComment[]> => {
+        return requests.get(`posts/${postId}/comments`)
+    },
     postComment: (postId: string, content: string): Promise<IComment> => {
         return requestsAuth.post(`posts/${postId}/comments`, { content })
     },

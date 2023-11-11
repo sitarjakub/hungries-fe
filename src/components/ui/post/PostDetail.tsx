@@ -1,6 +1,6 @@
 import { DialogContent } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { IComment, IPost } from '@/services/posts/posts.interface'
 import { PostActions } from '@/components/ui/post/PostActions'
 import { NewComment } from '@/components/ui/comments/NewComment'
@@ -19,7 +19,7 @@ export const PostDetail = ({
     const newCommentRef = useRef<HTMLInputElement>(null)
 
     const { t } = useTranslation()
-    const [comments, setComments] = useState<IComment[]>(post.comments)
+    const [comments, setComments] = useState<IComment[]>([])
 
     const scrollToComments = () => {
         commentsRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -29,6 +29,12 @@ export const PostDetail = ({
     const handleAddComment = (comment: IComment) => {
         setComments((prev) => [...prev, comment])
     }
+
+    useEffect(() => {
+        PostService.getPostComments(post._id).then((res) => {
+            setComments(res)
+        })
+    }, [post._id])
 
     return (
         <DialogContent className="w-2/3 h-[80vh] bg-transparent rounded-lg">

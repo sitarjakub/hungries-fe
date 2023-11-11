@@ -1,5 +1,10 @@
 import { IToken } from '@/services/cookies/cookies.interface'
 
+export interface IUserBrief {
+    displayName: string
+    profilePic?: string
+}
+
 export interface IUser {
     id: string
     displayName: string
