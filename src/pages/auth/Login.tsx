@@ -66,7 +66,12 @@ export const Login = () => {
             type="password"
             placeholder={`${t('pages.login.yourPassword')}...`}
           />
-          <Button type="submit" className="px-10" disabled={loading}>
+          <Button
+            type="submit"
+            variant="submit"
+            className="px-10"
+            disabled={loading}
+          >
             {t('pages.login.login')}
           </Button>
         </div>

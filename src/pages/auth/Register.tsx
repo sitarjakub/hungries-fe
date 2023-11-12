@@ -61,7 +61,7 @@ export const Register = () => {
         <Label>{t('pages.register.name')}</Label>
         <Input
           {...register('displayName')}
-          placeholder={`${t('pages.register.namePlaceholder')}...`}
+          placeholder={`${t('pages.register.namePlaceholder')}`}
           className="mb-4"
         />
         <Label>{t('pages.register.email')}</Label>
@@ -78,13 +78,18 @@ export const Register = () => {
           className="mb-4"
         />
         <Label>{t('pages.register.repeatPassword')}</Label>
-        <div className="flex items-center">
+        <div className="flex items-center gap-3">
           <Input
             {...register('repeatPassword')}
             type="password"
             placeholder={`${t('pages.register.repeatPassword')}...`}
           />
-          <Button type="submit" className="px-10" disabled={loading}>
+          <Button
+            type="submit"
+            variant="submit"
+            className="px-10"
+            disabled={loading}
+          >
             {t('pages.register.register')}
           </Button>
         </div>

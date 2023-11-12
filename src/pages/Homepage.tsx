@@ -41,7 +41,7 @@ export const Homepage = () => {
             {...register('ingredient')}
             placeholder={`${t('pages.homepage.searchPlaceholder')}...`}
           />
-          <Button type="submit" className="px-10">
+          <Button type="submit" variant="submit" className="px-10">
             {t('pages.homepage.add')}
           </Button>
         </div>
