@@ -1,0 +1,70 @@
+import { Editor, EditorState, RichUtils } from 'draft-js'
+import 'draft-js/dist/Draft.css'
+import { HTMLEditorProps } from '@/components/ui/editor/HTMLEditor.interface.ts'
+import { stateToHTML } from 'draft-js-export-html'
+import { useState } from 'react'
+import { Toolbar } from '@/components/ui/editor/toolbar/Toolbar.tsx'
+import {
+  HTMLEditorButton,
+  HTMLEditorSelect,
+} from '@/components/ui/editor/toolbar/Toolbar.interface.ts'
+import { BoldIcon, ItalicIcon, UnderlineIcon } from 'lucide-react'
+
+export const HTMLEditor = ({ onChange, ...props }: HTMLEditorProps) => {
+  const [editorState, setEditorState] = useState<EditorState>(
+    EditorState.createEmpty()
+  )
+  const handleChange = (state: EditorState) => {
+    setEditorState(state)
+    if (onChange !== undefined) {
+      onChange(stateToHTML(state.getCurrentContent()))
+    }
+  }
+
+  const buttons: Array<HTMLEditorButton | HTMLEditorSelect | 'divider'> = [
+    {
+      icon: <BoldIcon size={'1rem'} />,
+      action: () => {
+        setEditorState(RichUtils.toggleInlineStyle(editorState, 'BOLD'))
+      },
+    },
+    {
+      icon: <ItalicIcon size={'1rem'} />,
+      action: () => {
+        setEditorState(RichUtils.toggleInlineStyle(editorState, 'ITALIC'))
+      },
+    },
+    {
+      icon: <UnderlineIcon size={'1rem'} />,
+      action: () => {
+        setEditorState(RichUtils.toggleInlineStyle(editorState, 'UNDERLINE'))
+      },
+    },
+    'divider',
+    {
+      items: [
+        {
+          text: 'Text',
+          value: 'unstyled',
+        },
+        {
+          text: 'Heading',
+          value: 'header-one',
+        },
+        {
+          text: 'Subheading',
+          value: 'header-two',
+        },
+      ],
+      onChange: (value) =>
+        setEditorState(RichUtils.toggleBlockType(editorState, value)),
+    },
+  ]
+
+  return (
+    <div className={'flex flex-col border-2 rounded-xl border-gray-100'}>
+      <Toolbar buttons={buttons} />
+      <Editor editorState={editorState} onChange={handleChange} {...props} />
+    </div>
+  )
+}

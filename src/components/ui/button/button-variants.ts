@@ -5,7 +5,8 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:
+        default: 'bg-transparent border-0',
+        submit:
           'bg-primary text-primary-foreground hover:bg-primary/90 font-sans',
         destructive:
           'bg-destructive text-destructive-foreground hover:bg-destructive/90',

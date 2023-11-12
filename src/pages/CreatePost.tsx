@@ -5,7 +5,6 @@ import { ChangeEvent, KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
-import { Textarea } from '@/components/ui/textarea'
 import { Camera } from 'lucide-react'
 import {
   MultiSelect,
@@ -15,10 +14,10 @@ import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service'
 import { IngredientsService } from '@/services/ingredients/ingredients.service'
 import { useAppSelector } from '@/redux/store'
+import { HTMLEditor } from '@/components/ui/editor/HTMLEditor.tsx'
 
 interface PostData {
   name: string
-  description: string
   ingredient: string
 }
 
@@ -30,6 +29,8 @@ export const CreatePost = () => {
   const [selectedIngredients, setSelectedIngredients] = useState<
     MultiSelectItem[]
   >([])
+
+  const [description, setDescription] = useState<string>('')
 
   const [uploadedPic, setUploadedPic] = useState<File>()
   const picUploadRef = useRef<HTMLInputElement>(null)
@@ -43,7 +44,8 @@ export const CreatePost = () => {
   const onSubmit: SubmitHandler<PostData> = async (data) => {
     setLoading(true)
     PostService.createPost({
-      ...data,
+      name: data.name,
+      description,
       ingredients: selectedIngredients.map((i) => i.value),
     })
       .then((res) => {
@@ -184,12 +186,13 @@ export const CreatePost = () => {
           placeholder={`${t('pages.createPost.name')}...`}
           className="mb-4"
         />
+
         <Label>{t('pages.createPost.description')}</Label>
-        <Textarea
-          {...register('description')}
+        <HTMLEditor
+          onChange={setDescription}
           placeholder={`${t('pages.createPost.description')}...`}
-          className="mb-4 h-72 resize-none"
         />
+
         <Label>{t('pages.createPost.ingredients')}</Label>
         <MultiSelect
           items={ingredients}
@@ -199,7 +202,12 @@ export const CreatePost = () => {
           onKeyDown={handleKeyDown}
         />
 
-        <Button type="submit" className="w-full mt-6" disabled={loading}>
+        <Button
+          type="submit"
+          className="w-full mt-6"
+          disabled={loading}
+          variant={'submit'}
+        >
           {t('pages.createPost.createPost')}
         </Button>
       </form>

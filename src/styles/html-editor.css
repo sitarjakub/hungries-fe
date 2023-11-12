@@ -1,0 +1,11 @@
+.DraftEditor-root {
+    @apply p-2;
+    @apply min-h-[150px]
+}
+
+.DraftEditor-editorContainer h1 {
+    @apply text-2xl;
+}
+.DraftEditor-editorContainer h2 {
+    @apply text-xl;
+}
