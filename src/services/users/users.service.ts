@@ -22,16 +22,11 @@ export const UserService = {
   login: (data: ILoginData): Promise<ILoginResponse> => {
     return requests.post(`users/login`, data)
   },
-  refreshTokens: () => {
+  refreshTokens: (): Promise<IRefreshTokensResponse> => {
     const refreshToken = CookieService.getRefreshToken()
-
-    if (refreshToken) {
-      requests.get(`users/refresh-tokens`).then((res) => {
-        const tokens = res as IRefreshTokensResponse
-        CookieService.setAccessToken(tokens.accessToken)
-        CookieService.setRefreshToken(tokens.refreshToken)
-      })
-    } else throw Error('No refresh token found')
+    return requests.post(`users/refresh-tokens`, {
+      refreshToken: refreshToken?.token,
+    })
   },
   postProfilePic: (picture: File): Promise<IUser> => {
     const formData = new FormData()

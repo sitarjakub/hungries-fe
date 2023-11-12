@@ -13,14 +13,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const refreshToken = CookieService.getRefreshToken()
     const currentTime = new Date().getTime()
 
+    const updateUser = () => {
+      UserService.whoAmI()
+        .then((user) => {
+          dispatch(setCurrentUser(user))
+        })
+        .catch(CookieService.removeAllCookies)
+    }
+
     if (accessToken !== undefined && accessToken.expiration > currentTime) {
-      if (currentUser._id === undefined) {
-        UserService.whoAmI()
-          .then((user) => {
-            dispatch(setCurrentUser(user))
-          })
-          .catch(CookieService.removeAllCookies)
-      }
+      if (currentUser._id === undefined) updateUser()
 
       const interval = setInterval(UserService.refreshTokens, 1000 * 60 * 8)
       return () => clearInterval(interval)
@@ -29,6 +31,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       refreshToken.expiration > currentTime
     ) {
       UserService.refreshTokens()
+        .then((res) => {
+          CookieService.setAccessToken(res.accessToken)
+          CookieService.setRefreshToken(res.refreshToken)
+          updateUser()
+        })
+        .catch(CookieService.removeAllCookies)
     } else CookieService.removeAllCookies()
   }, [currentUser._id, dispatch])
 
