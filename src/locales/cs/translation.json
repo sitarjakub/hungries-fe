@@ -27,7 +27,8 @@
             "comments": "Komentáře"
         },
         "commentsList": {
-            "noComments": "Žádné komentáře"
+            "noComments": "Žádné komentáře",
+            "commentLikeFailed": "Like nebyl uložen"
         },
         "multiSelect": {
             "noItems": "Nic nenalezeno"

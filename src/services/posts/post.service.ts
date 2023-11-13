@@ -40,6 +40,9 @@ export const PostService = {
   postComment: (postId: string, content: string): Promise<IComment> => {
     return requestsAuth.post(`posts/${postId}/comments`, { content })
   },
+  likeComment: (commentId: string): Promise<IComment> => {
+    return requestsAuth.post(`comments/${commentId}/like`)
+  },
   likePost: (postId: string): Promise<IPost> => {
     return requestsAuth.post(`posts/${postId}/like`)
   },

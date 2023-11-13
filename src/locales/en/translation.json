@@ -27,7 +27,8 @@
             "comments": "Comments"
         },
         "commentsList": {
-            "noComments": "No comments"
+            "noComments": "No comments",
+            "commentLikeFailed": "Liking comment failed"
         },
         "multiSelect": {
             "noItems": "No items"
