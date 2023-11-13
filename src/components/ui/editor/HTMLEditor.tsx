@@ -8,7 +8,13 @@ import {
   HTMLEditorButton,
   HTMLEditorSelect,
 } from '@/components/ui/editor/toolbar/Toolbar.interface.ts'
-import { BoldIcon, ItalicIcon, UnderlineIcon } from 'lucide-react'
+import {
+  BoldIcon,
+  ItalicIcon,
+  ListOrderedIcon,
+  List,
+  UnderlineIcon,
+} from 'lucide-react'
 
 export const HTMLEditor = ({ onChange, ...props }: HTMLEditorProps) => {
   const [editorState, setEditorState] = useState<EditorState>(
@@ -58,6 +64,23 @@ export const HTMLEditor = ({ onChange, ...props }: HTMLEditorProps) => {
       ],
       onChange: (value) =>
         setEditorState(RichUtils.toggleBlockType(editorState, value)),
+    },
+    'divider',
+    {
+      icon: <ListOrderedIcon size={'1rem'} />,
+      action: () => {
+        setEditorState(
+          RichUtils.toggleBlockType(editorState, 'ordered-list-item')
+        )
+      },
+    },
+    {
+      icon: <List size={'1rem'} />,
+      action: () => {
+        setEditorState(
+          RichUtils.toggleBlockType(editorState, 'unordered-list-item')
+        )
+      },
     },
   ]
 
