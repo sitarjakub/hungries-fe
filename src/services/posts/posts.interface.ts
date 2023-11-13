@@ -2,6 +2,7 @@ export interface IComment {
   _id: string
   author: string
   content: string
+  createdAt: number
 }
 
 export interface IPostData {

@@ -25,8 +25,15 @@ export const Comment = ({ comment }: { comment: IComment }) => {
           })`,
         }}
       />
-      <div>
-        <p className="text-sm font-bold">{author?.displayName ?? '...'}</p>
+      <div className="flex-grow bg-gray-100 rounded-md p-2">
+        <div className="flex items-center justify-between pb-1">
+          <p className="text-sm text-gray-500">
+            {author?.displayName ?? '...'}
+          </p>
+          <p className="text-sm text-gray-500 italic">
+            {new Date(comment.createdAt).toLocaleString()}
+          </p>
+        </div>
         <p className="text-sm flex-grow">{comment.content}</p>
       </div>
     </div>
