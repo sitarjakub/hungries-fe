@@ -6,9 +6,11 @@ import {
 import { requestsAuth } from '../http.auth'
 
 export const IngredientsService = {
-  getIngredients: (filter?: string): Promise<IIngredient[]> => {
+  getIngredients: (filter?: string, limit?: number): Promise<IIngredient[]> => {
     return requests.get(
-      `ingredients${filter === undefined ? '' : `?filter=${filter}`}`
+      `ingredients?${filter === undefined ? '' : `filter=${filter}`}${
+        limit === undefined ? '' : `&limit=${limit}`
+      }`
     )
   },
   postIngredient: (data: IIngredientDto): Promise<IIngredient> => {

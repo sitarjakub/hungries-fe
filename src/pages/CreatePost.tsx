@@ -25,10 +25,9 @@ export const CreatePost = () => {
   const { register, handleSubmit } = useForm<PostData>()
 
   const [newIngredient, setNewIngredient] = useState<string>('')
-  const [ingredients, setIngredients] = useState<MultiSelectItem[]>([])
-  const [selectedIngredients, setSelectedIngredients] = useState<
-    MultiSelectItem[]
-  >([])
+  const [multiselectItems, setMultiselectItems] = useState<MultiSelectItem[]>(
+    []
+  )
 
   const [description, setDescription] = useState<string>('')
 
@@ -46,7 +45,9 @@ export const CreatePost = () => {
     PostService.createPost({
       name: data.name,
       description,
-      ingredients: selectedIngredients.map((i) => i.value),
+      ingredients: multiselectItems
+        .filter((i) => i.selected)
+        .map((i) => i.value),
     })
       .then((res) => {
         if (uploadedPic) {
@@ -90,18 +91,12 @@ export const CreatePost = () => {
         })
           .then((res) => {
             if (res) {
-              setIngredients([
-                ...ingredients,
+              setMultiselectItems((prev) => [
+                ...prev,
                 {
                   value: res.value,
                   label: res.value.charAt(0).toUpperCase() + res.value.slice(1),
-                },
-              ])
-              setSelectedIngredients([
-                ...selectedIngredients,
-                {
-                  value: res.value,
-                  label: res.value.charAt(0).toUpperCase() + res.value.slice(1),
+                  selected: true,
                 },
               ])
               setNewIngredient('')
@@ -128,26 +123,33 @@ export const CreatePost = () => {
   }
 
   useEffect(() => {
-    IngredientsService.getIngredients(
-      newIngredient !== '' ? newIngredient : undefined
-    )
+    IngredientsService.getIngredients(newIngredient || undefined, 5)
       .then((res) => {
-        if (res.length > 0)
-          setIngredients(
-            res.map((i) => ({
-              value: i.value,
-              label: i.value.charAt(0).toUpperCase() + i.value.slice(1),
-            }))
-          )
+        if (res.length > 0) {
+          const newMultiselectItems = multiselectItems.filter((i) => i.selected)
+          res.forEach((ingredient) => {
+            if (
+              !newMultiselectItems.some((i) => i.value === ingredient.value)
+            ) {
+              newMultiselectItems.push({
+                value: ingredient.value,
+                label:
+                  ingredient.value.charAt(0).toUpperCase() +
+                  ingredient.value.slice(1),
+                selected: false,
+              })
+            }
+          })
+          setMultiselectItems(newMultiselectItems)
+        }
       })
       .catch((err) => {
         toast({
           variant: 'destructive',
-          title: err.message ?? t('common.serverError'),
+          title: err.message || t('common.serverError'),
         })
       })
-    setIngredients([])
-  }, [newIngredient, t, toast])
+  }, [multiselectItems, newIngredient, t, toast])
 
   return (
     <div className="flex flex-col h-full justify-center w-2/3 mx-auto">
@@ -195,8 +197,8 @@ export const CreatePost = () => {
 
         <Label>{t('pages.createPost.ingredients')}</Label>
         <MultiSelect
-          items={ingredients}
-          onSelectChange={(items) => setSelectedIngredients(items)}
+          items={multiselectItems}
+          onSelectChange={(items) => setMultiselectItems(items)}
           value={newIngredient}
           onChange={(e) => setNewIngredient(e.target.value)}
           onKeyDown={handleKeyDown}

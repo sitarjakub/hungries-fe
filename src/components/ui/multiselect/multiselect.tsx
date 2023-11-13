@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 export interface MultiSelectItem {
   label: string
   value: string
+  selected: boolean
 }
 
 export interface MultiSelectProps extends InputProps {
@@ -16,23 +17,21 @@ export interface MultiSelectProps extends InputProps {
 
 export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
   ({ items, className, onSelectChange, ...props }, ref) => {
-    const [selectedItems, setSelectedItems] = useState<MultiSelectItem[]>([])
     const [inputFocused, setInputFocused] = useState<boolean>(false)
     const [menuHovered, setMenuHovered] = useState<boolean>(false)
     const menuOpen = inputFocused || menuHovered
     const { t } = useTranslation()
 
     const selectItem = (item: MultiSelectItem) => {
-      if (selectedItems.some((i) => i.value === item.value)) {
-        const newSelectedItems = selectedItems.filter(
-          (i) => i.value !== item.value
-        )
-        setSelectedItems(newSelectedItems)
-        onSelectChange && onSelectChange(newSelectedItems)
-      } else {
-        setSelectedItems([...selectedItems, item])
-        onSelectChange && onSelectChange([...selectedItems, item])
-      }
+      const currentItems = items.filter((i) => i.value !== item.value)
+      onSelectChange &&
+        onSelectChange([
+          ...currentItems,
+          {
+            ...item,
+            selected: !item.selected,
+          },
+        ])
     }
 
     return (
@@ -45,21 +44,23 @@ export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
           {...props}
         />
 
-        {selectedItems.length > 0 && (
+        {items.some((i) => i.selected) && (
           <div className="flex gap-3 overflow-x-scroll no-scrollbar">
-            {selectedItems.map((item) => {
-              return (
-                <div
-                  key={item.value}
-                  className="flex gap-1 items-center bg-gray-200 rounded-sm px-2 py-1 text-sm font-semibold text-gray-700 mt-3"
-                >
-                  <p>{item.label}</p>
-                  <span onClick={() => selectItem(item)}>
-                    <X className="h-4 cursor-pointer" />
-                  </span>
-                </div>
-              )
-            })}
+            {items
+              .filter((i) => i.selected)
+              .map((item) => {
+                return (
+                  <div
+                    key={item.value}
+                    className="flex gap-1 items-center bg-gray-200 rounded-sm px-2 py-1 text-sm font-semibold text-gray-700 mt-3"
+                  >
+                    <p>{item.label}</p>
+                    <span onClick={() => selectItem(item)}>
+                      <X className="h-4 cursor-pointer" />
+                    </span>
+                  </div>
+                )
+              })}
           </div>
         )}
 
@@ -70,17 +71,19 @@ export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
             onMouseLeave={() => setMenuHovered(false)}
           >
             {items.length > 0 ? (
-              items.map((item) => {
-                return (
-                  <div
-                    key={item.value}
-                    className="py-2 px-3 transition-all hover:bg-gray-200"
-                    onClick={() => selectItem(item)}
-                  >
-                    <p className="cursor-pointer">{item.label}</p>
-                  </div>
-                )
-              })
+              items
+                .filter((i) => !i.selected)
+                .map((item) => {
+                  return (
+                    <div
+                      key={item.value}
+                      className="py-2 px-3 transition-all hover:bg-gray-200"
+                      onClick={() => selectItem(item)}
+                    >
+                      <p className="cursor-pointer">{item.label}</p>
+                    </div>
+                  )
+                })
             ) : (
               <div className="py-2 px-3">
                 <p>{t('components.multiSelect.noItems')}</p>

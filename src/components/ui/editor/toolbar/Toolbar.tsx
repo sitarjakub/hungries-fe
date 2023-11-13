@@ -13,7 +13,7 @@ export const Toolbar = ({ buttons }: HTMLEditorToolbar) => {
     <div className={'flex items-center gap-4 p-2 bg-gray-100'}>
       {buttons.map((item, index) => {
         if (item === 'divider') {
-          return <span>|</span>
+          return <span key={index}>|</span>
         }
 
         if ('items' in item) {
@@ -29,9 +29,7 @@ export const Toolbar = ({ buttons }: HTMLEditorToolbar) => {
               <SelectContent>
                 {item.items.map((selectItem, selectIndex) => (
                   <SelectItem key={selectIndex} value={selectItem.value}>
-                    {selectItem.icon !== undefined
-                      ? selectItem.icon
-                      : selectItem.text}
+                    {selectItem.text}
                   </SelectItem>
                 ))}
               </SelectContent>
