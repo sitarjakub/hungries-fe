@@ -7,6 +7,7 @@ import {
 } from '@/services/posts/posts.interface'
 import { requestsAuth } from '@/services/http.auth'
 import { requests } from '@/services/http.no-auth'
+import { ITag } from '@/services/tags/tags.interface.ts'
 
 const APIURL = import.meta.env.VITE_API_URL
 
@@ -51,5 +52,8 @@ export const PostService = {
   },
   deletePost: (postId: string): Promise<IPost> => {
     return requestsAuth.delete(`posts/${postId}`)
+  },
+  getPostsTags: (postId: string): Promise<ITag[]> => {
+    return requests.get(`posts/${postId}/tags`)
   },
 }

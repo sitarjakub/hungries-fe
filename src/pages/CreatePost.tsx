@@ -50,6 +50,7 @@ export const CreatePost = () => {
       ingredients: multiselectIngredients
         .filter((i) => i.selected)
         .map((i) => i.value),
+      tags: multiselectTags.filter((i) => i.selected).map((i) => i.value),
     })
       .then((res) => {
         if (uploadedPic) {
@@ -121,7 +122,7 @@ export const CreatePost = () => {
           setMultiselectTags((prev) => [
             ...prev,
             {
-              value: res.name,
+              value: res._id,
               label: `#${res.name}`,
               selected: true,
               color: res.color,
@@ -170,7 +171,7 @@ export const CreatePost = () => {
         res.forEach((tag) => {
           if (!newMultiselectItems.some((i) => i.value === tag.name)) {
             newMultiselectItems.push({
-              value: tag.name,
+              value: tag._id,
               label: `#${tag.name}`,
               selected: false,
               color: tag.color,

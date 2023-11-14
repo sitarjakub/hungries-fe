@@ -12,6 +12,7 @@ export interface IPostData {
   name: string
   description?: string
   ingredients: string[]
+  tags: string[]
 }
 
 export interface IPost extends IPostData {

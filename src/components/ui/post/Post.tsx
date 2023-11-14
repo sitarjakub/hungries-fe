@@ -2,6 +2,10 @@ import { IPost } from '@/services/posts/posts.interface'
 import { Skeleton } from '@/components/ui/skeleton'
 import { PostActions } from '@/components/ui/post/PostActions'
 import { PostService } from '@/services/posts/post.service.ts'
+import { useEffect, useState } from 'react'
+import { ITag } from '@/services/tags/tags.interface.ts'
+import { toast } from '@/components/ui/use-toast.ts'
+import { Tag } from '@/components/ui/tag.tsx'
 
 export const Post = ({
   post,
@@ -14,6 +18,21 @@ export const Post = ({
   fetchPosts: () => void
   setFocusedComments: () => void
 }) => {
+  const [tags, setTags] = useState<ITag[]>([])
+
+  useEffect(() => {
+    PostService.getPostsTags(post._id)
+      .then((res) => {
+        setTags(res)
+      })
+      .catch((err) => {
+        toast({
+          title: err.title,
+          description: err.message,
+        })
+      })
+  }, [post._id])
+
   return (
     <div className="flex w-full gap-3 min-h-[200px] shadow-xl rounded-md">
       {post.picture !== undefined ? (
@@ -32,12 +51,20 @@ export const Post = ({
       )}
 
       <div className="w-3/5 relative">
-        <PostActions
-          post={post}
-          commentsAction={setFocusedComments}
-          containerClass="absolute top-3 right-3 flex-row-reverse"
-          fetchPosts={fetchPosts}
-        />
+        <div className="absolute top-3 left-0 right-3 flex justify-between items-center">
+          <div className="flex items-center gap-2">
+            {tags.map((tag, index) => {
+              return index < 3 ? <Tag key={tag._id} tag={tag} /> : undefined
+            })}
+          </div>
+
+          <PostActions
+            post={post}
+            commentsAction={setFocusedComments}
+            containerClass="flex-row-reverse"
+            fetchPosts={fetchPosts}
+          />
+        </div>
 
         <div className="h-full flex flex-col gap-3 justify-center">
           <h4>{post.name}</h4>
