@@ -7,38 +7,34 @@ export const Post = ({
   post,
   openPost,
   fetchPosts,
+  setFocusedComments,
 }: {
   post: IPost
   openPost: () => void
   fetchPosts: () => void
+  setFocusedComments: () => void
 }) => {
-  const openComments = () => {
-    // dispatch(
-    //     openPost({
-    //         post: post,
-    //         openComments: true,
-    //     })
-    // )
-  }
-
   return (
     <div className="flex w-full gap-3 min-h-[200px] shadow-xl rounded-md">
       {post.picture !== undefined ? (
         <div
-          className="w-2/5 bg-cover bg-center rounded-l-md"
+          className="w-2/5 bg-cover bg-center rounded-l-md cursor-pointer"
           style={{
             backgroundImage: `url(${PostService.getPostPicture(post._id)})`,
           }}
           onClick={openPost}
         ></div>
       ) : (
-        <Skeleton className="w-2/5 h-full rounded-md" onClick={openPost} />
+        <Skeleton
+          className="w-2/5 h-full rounded-md cursor-pointer"
+          onClick={openPost}
+        />
       )}
 
       <div className="w-3/5 relative">
         <PostActions
           post={post}
-          commentsAction={openComments}
+          commentsAction={setFocusedComments}
           containerClass="absolute top-3 right-3 flex-row-reverse"
           fetchPosts={fetchPosts}
         />
@@ -55,13 +51,13 @@ export const Post = ({
           )}
         </div>
         <div className="flex absolute bottom-3 right-3 gap-2">
-          {post.ingredients.map((ingre, i) => {
+          {post.ingredients.map((ingredient, i) => {
             return i < 5 ? (
               <p
-                key={`${post._id}-${ingre}`}
+                key={`${post._id}-${ingredient}`}
                 className="text-xs text-text-secondary"
               >
-                {ingre}
+                {ingredient}
               </p>
             ) : null
           })}

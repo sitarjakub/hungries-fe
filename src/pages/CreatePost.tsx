@@ -186,6 +186,8 @@ export const CreatePost = () => {
           description: err.message ?? t('common.serverError'),
         })
       })
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [newIngredient, newTag, t, toast])
 
   return (

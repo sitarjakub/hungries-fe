@@ -1,6 +1,6 @@
 import { DialogContent } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
-import { useEffect, useRef, useState } from 'react'
+import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react'
 import { IComment, IPost } from '@/services/posts/posts.interface'
 import { PostActions } from '@/components/ui/post/PostActions'
 import { NewComment } from '@/components/ui/comments/NewComment'
@@ -11,20 +11,19 @@ import { PostService } from '@/services/posts/post.service.ts'
 export const PostDetail = ({
   post,
   fetchPosts,
+  focusedComments,
+  setFocusedComments,
 }: {
   post: IPost
   fetchPosts: () => void
+  focusedComments: boolean
+  setFocusedComments: Dispatch<SetStateAction<boolean>>
 }) => {
   const commentsRef = useRef<HTMLDivElement>(null)
   const newCommentRef = useRef<HTMLInputElement>(null)
 
   const { t } = useTranslation()
   const [comments, setComments] = useState<IComment[]>([])
-
-  const scrollToComments = () => {
-    commentsRef.current?.scrollIntoView({ behavior: 'smooth' })
-    newCommentRef.current?.focus()
-  }
 
   const handleAddComment = (comment: IComment) => {
     setComments((prev) => [...prev, comment])
@@ -35,6 +34,13 @@ export const PostDetail = ({
       setComments(res)
     })
   }, [post._id])
+
+  useEffect(() => {
+    if (focusedComments) {
+      commentsRef.current?.scrollIntoView({ behavior: 'smooth' })
+      newCommentRef.current?.focus()
+    }
+  }, [focusedComments])
 
   return (
     <DialogContent className="w-2/3 h-[80vh] bg-transparent rounded-lg">
@@ -59,8 +65,8 @@ export const PostDetail = ({
                     {t('components.postDetail.ingredients')}:
                   </p>
                   <ul className="mb-3">
-                    {post.ingredients.map((ingre) => {
-                      return <li key={ingre}>{ingre}</li>
+                    {post.ingredients.map((ingredient) => {
+                      return <li key={ingredient}>{ingredient}</li>
                     })}
                   </ul>
                 </>
@@ -74,7 +80,7 @@ export const PostDetail = ({
               )}
               <PostActions
                 post={post}
-                commentsAction={scrollToComments}
+                commentsAction={() => setFocusedComments(true)}
                 containerClass="absolute bottom-5 left-0"
                 fetchPosts={fetchPosts}
               />

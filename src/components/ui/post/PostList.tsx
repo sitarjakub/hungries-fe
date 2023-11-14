@@ -17,6 +17,7 @@ export const PostList = ({
 }) => {
   const [posts, setPosts] = useState<IPost[]>([])
   const [openedPost, setOpenedPost] = useState<IPost>()
+  const [focusedComments, setFocusedComments] = useState<boolean>(false)
   const { t } = useTranslation()
 
   const fetchPosts = () => {
@@ -33,7 +34,10 @@ export const PostList = ({
   }
 
   const handleOpenChange = (open: boolean) => {
-    if (!open) setOpenedPost(undefined)
+    if (!open) {
+      setOpenedPost(undefined)
+      setFocusedComments(false)
+    }
   }
 
   useEffect(() => {
@@ -51,6 +55,10 @@ export const PostList = ({
                 openPost={() => {
                   setOpenedPost(post)
                 }}
+                setFocusedComments={() => {
+                  setOpenedPost(post)
+                  setFocusedComments(true)
+                }}
                 fetchPosts={fetchPosts}
                 key={post._id}
               />
@@ -60,7 +68,12 @@ export const PostList = ({
 
       <Dialog open={openedPost !== undefined} onOpenChange={handleOpenChange}>
         {openedPost !== undefined && (
-          <PostDetail post={openedPost} fetchPosts={fetchPosts} />
+          <PostDetail
+            post={openedPost}
+            fetchPosts={fetchPosts}
+            focusedComments={focusedComments}
+            setFocusedComments={setFocusedComments}
+          />
         )}
       </Dialog>
     </div>
