@@ -79,7 +79,8 @@
             "createPost": "Vytvořit příspěvek",
             "name": "Název",
             "description": "Popis",
-            "ingredients": "Ingredience"
+            "ingredients": "Ingredience",
+            "tags": "Štítky"
         }
     }
 }

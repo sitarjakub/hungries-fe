@@ -13,8 +13,8 @@ import {
 import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service'
 import { IngredientsService } from '@/services/ingredients/ingredients.service'
-import { useAppSelector } from '@/redux/store'
 import { HTMLEditor } from '@/components/ui/editor/HTMLEditor.tsx'
+import { TagsService } from "@/services/tags/tags.service.ts";
 
 interface PostData {
   name: string
@@ -29,6 +29,8 @@ export const CreatePost = () => {
     []
   )
 
+  const [newTag, setNewTag] = useState<string>('')
+
   const [description, setDescription] = useState<string>('')
 
   const [uploadedPic, setUploadedPic] = useState<File>()
@@ -37,7 +39,6 @@ export const CreatePost = () => {
   const navigate = useNavigate()
   const { toast } = useToast()
   const { t } = useTranslation()
-  const currentUser = useAppSelector((state) => state.user)
   const [loading, setLoading] = useState<boolean>(false)
 
   const onSubmit: SubmitHandler<PostData> = async (data) => {
@@ -81,44 +82,49 @@ export const CreatePost = () => {
     }
   }
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+  const handleIngredientKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault()
 
-      if (currentUser._id !== undefined) {
-        IngredientsService.postIngredient({
-          value: newIngredient,
+      IngredientsService.postIngredient({
+        value: newIngredient,
+      })
+        .then((res) => {
+          setMultiselectItems((prev) => [
+            ...prev,
+            {
+              value: res.value,
+              label: res.value.charAt(0).toUpperCase() + res.value.slice(1),
+              selected: true,
+            },
+          ])
+          setNewIngredient('')
         })
-          .then((res) => {
-            if (res) {
-              setMultiselectItems((prev) => [
-                ...prev,
-                {
-                  value: res.value,
-                  label: res.value.charAt(0).toUpperCase() + res.value.slice(1),
-                  selected: true,
-                },
-              ])
-              setNewIngredient('')
-            } else {
-              toast({
-                variant: 'destructive',
-                title: t('common.serverError'),
-              })
-            }
+        .catch((err) => {
+          toast({
+            variant: 'destructive',
+            title: err.message ?? t('common.serverError'),
           })
-          .catch((err) => {
-            toast({
-              variant: 'destructive',
-              title: err.message ?? t('common.serverError'),
-            })
-          })
-      } else {
-        toast({
-          variant: 'destructive',
-          title: t('pages.createPost.messages.notLoggedIn'),
         })
-      }
+    }
+  }
+
+  const handleTagKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+
+      TagsService.createTag({
+        name: newTag,
+      })
+        .then(() => {
+          setNewTag('')
+        })
+        .catch((err) => {
+          toast({
+            variant: 'destructive',
+            title: err.message ?? t('common.serverError'),
+          })
+        })
     }
   }
 
@@ -149,7 +155,7 @@ export const CreatePost = () => {
           title: err.message || t('common.serverError'),
         })
       })
-  }, [multiselectItems, newIngredient, t, toast])
+  }, [newIngredient, t, toast])
 
   return (
     <div className="flex flex-col h-full justify-center w-2/3 mx-auto">
@@ -201,7 +207,16 @@ export const CreatePost = () => {
           onSelectChange={(items) => setMultiselectItems(items)}
           value={newIngredient}
           onChange={(e) => setNewIngredient(e.target.value)}
-          onKeyDown={handleKeyDown}
+          onKeyDown={handleIngredientKeyDown}
+        />
+
+        <Label>{t('pages.createPost.tags')}</Label>
+        <MultiSelect
+          items={[]}
+          onSelectChange={() => {}}
+          value={newTag}
+          onChange={(e) => setNewTag(e.target.value)}
+          onKeyDown={handleTagKeyDown}
         />
 
         <Button

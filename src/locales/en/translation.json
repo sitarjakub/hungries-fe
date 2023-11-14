@@ -79,7 +79,8 @@
             "createPost": "Create post",
             "name": "Name",
             "description": "Description",
-            "ingredients": "Ingredients"
+            "ingredients": "Ingredients",
+            "tags": "Tags"
         }
     }
 }
