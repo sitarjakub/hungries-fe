@@ -3,11 +3,13 @@ import { Input, InputProps } from '@/components/ui/input'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useTranslation } from 'react-i18next'
+import { cx } from 'class-variance-authority'
 
 export interface MultiSelectItem {
   label: string
   value: string
   selected: boolean
+  color?: string
 }
 
 export interface MultiSelectProps extends InputProps {
@@ -52,7 +54,11 @@ export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
                 return (
                   <div
                     key={item.value}
-                    className="flex gap-1 items-center bg-gray-200 rounded-sm px-2 py-1 text-sm font-semibold text-gray-700 mt-3"
+                    className={cx(
+                      'flex gap-1 items-center rounded-sm px-2 py-1 text-sm font-semibold text-gray-700 mt-3',
+                      item.color ? '' : 'bg-gray-200'
+                    )}
+                    style={item.color ? { backgroundColor: item.color } : {}}
                   >
                     <p>{item.label}</p>
                     <span onClick={() => selectItem(item)}>
@@ -66,7 +72,7 @@ export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
 
         {menuOpen && (
           <div
-            className="absolute top-[100%] mt-3 rounded-md bg-gray-100 w-full flex flex-col overflow-y-scroll"
+            className="absolute top-[100%] mt-3 rounded-md bg-gray-100 w-full flex flex-col overflow-y-scroll z-50"
             onMouseEnter={() => setMenuHovered(true)}
             onMouseLeave={() => setMenuHovered(false)}
           >

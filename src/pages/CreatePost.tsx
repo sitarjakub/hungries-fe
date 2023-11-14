@@ -14,7 +14,7 @@ import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service'
 import { IngredientsService } from '@/services/ingredients/ingredients.service'
 import { HTMLEditor } from '@/components/ui/editor/HTMLEditor.tsx'
-import { TagsService } from "@/services/tags/tags.service.ts";
+import { TagsService } from '@/services/tags/tags.service.ts'
 
 interface PostData {
   name: string
@@ -25,11 +25,12 @@ export const CreatePost = () => {
   const { register, handleSubmit } = useForm<PostData>()
 
   const [newIngredient, setNewIngredient] = useState<string>('')
-  const [multiselectItems, setMultiselectItems] = useState<MultiSelectItem[]>(
-    []
-  )
+  const [multiselectIngredients, setMultiselectIngredients] = useState<
+    MultiSelectItem[]
+  >([])
 
   const [newTag, setNewTag] = useState<string>('')
+  const [multiselectTags, setMultiselectTags] = useState<MultiSelectItem[]>([])
 
   const [description, setDescription] = useState<string>('')
 
@@ -46,7 +47,7 @@ export const CreatePost = () => {
     PostService.createPost({
       name: data.name,
       description,
-      ingredients: multiselectItems
+      ingredients: multiselectIngredients
         .filter((i) => i.selected)
         .map((i) => i.value),
     })
@@ -90,7 +91,7 @@ export const CreatePost = () => {
         value: newIngredient,
       })
         .then((res) => {
-          setMultiselectItems((prev) => [
+          setMultiselectIngredients((prev) => [
             ...prev,
             {
               value: res.value,
@@ -116,7 +117,16 @@ export const CreatePost = () => {
       TagsService.createTag({
         name: newTag,
       })
-        .then(() => {
+        .then((res) => {
+          setMultiselectTags((prev) => [
+            ...prev,
+            {
+              value: res.name,
+              label: `#${res.name}`,
+              selected: true,
+              color: res.color,
+            },
+          ])
           setNewTag('')
         })
         .catch((err) => {
@@ -129,33 +139,54 @@ export const CreatePost = () => {
   }
 
   useEffect(() => {
-    IngredientsService.getIngredients(newIngredient || undefined, 5)
+    IngredientsService.getIngredients(newIngredient ?? undefined, 5)
       .then((res) => {
-        if (res.length > 0) {
-          const newMultiselectItems = multiselectItems.filter((i) => i.selected)
-          res.forEach((ingredient) => {
-            if (
-              !newMultiselectItems.some((i) => i.value === ingredient.value)
-            ) {
-              newMultiselectItems.push({
-                value: ingredient.value,
-                label:
-                  ingredient.value.charAt(0).toUpperCase() +
-                  ingredient.value.slice(1),
-                selected: false,
-              })
-            }
-          })
-          setMultiselectItems(newMultiselectItems)
-        }
+        const newMultiselectItems = multiselectIngredients.filter(
+          (i) => i.selected
+        )
+        res.forEach((ingredient) => {
+          if (!newMultiselectItems.some((i) => i.value === ingredient.value)) {
+            newMultiselectItems.push({
+              value: ingredient.value,
+              label:
+                ingredient.value.charAt(0).toUpperCase() +
+                ingredient.value.slice(1),
+              selected: false,
+            })
+          }
+        })
+        setMultiselectIngredients(newMultiselectItems)
       })
       .catch((err) => {
         toast({
           variant: 'destructive',
-          title: err.message || t('common.serverError'),
+          title: err.message ?? t('common.serverError'),
         })
       })
-  }, [newIngredient, t, toast])
+
+    TagsService.getTags(newTag ?? undefined, 5)
+      .then((res) => {
+        const newMultiselectItems = multiselectTags.filter((i) => i.selected)
+        res.forEach((tag) => {
+          if (!newMultiselectItems.some((i) => i.value === tag.name)) {
+            newMultiselectItems.push({
+              value: tag.name,
+              label: `#${tag.name}`,
+              selected: false,
+              color: tag.color,
+            })
+          }
+        })
+        setMultiselectTags(newMultiselectItems)
+      })
+      .catch((err) => {
+        toast({
+          variant: 'destructive',
+          title: err.title ?? t('common.serverError'),
+          description: err.message ?? t('common.serverError'),
+        })
+      })
+  }, [newIngredient, newTag, t, toast])
 
   return (
     <div className="flex flex-col h-full justify-center w-2/3 mx-auto">
@@ -203,8 +234,8 @@ export const CreatePost = () => {
 
         <Label>{t('pages.createPost.ingredients')}</Label>
         <MultiSelect
-          items={multiselectItems}
-          onSelectChange={(items) => setMultiselectItems(items)}
+          items={multiselectIngredients}
+          onSelectChange={(items) => setMultiselectIngredients(items)}
           value={newIngredient}
           onChange={(e) => setNewIngredient(e.target.value)}
           onKeyDown={handleIngredientKeyDown}
@@ -212,8 +243,8 @@ export const CreatePost = () => {
 
         <Label>{t('pages.createPost.tags')}</Label>
         <MultiSelect
-          items={[]}
-          onSelectChange={() => {}}
+          items={multiselectTags}
+          onSelectChange={(items) => setMultiselectTags(items)}
           value={newTag}
           onChange={(e) => setNewTag(e.target.value)}
           onKeyDown={handleTagKeyDown}
