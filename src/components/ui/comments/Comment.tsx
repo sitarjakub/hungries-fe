@@ -4,7 +4,7 @@ import { UserService } from '@/services/users/users.service.ts'
 import { useEffect, useState } from 'react'
 import { IUserBrief } from '@/services/users/users.interface.ts'
 import { Button } from '@/components/ui/button/button.tsx'
-import { Heart } from 'lucide-react'
+import { Heart, Trash2 } from 'lucide-react'
 import { useAppSelector } from '@/redux/store.ts'
 import { PostService } from '@/services/posts/post.service.ts'
 import { toast } from '@/components/ui/use-toast.ts'
@@ -17,6 +17,7 @@ export const Comment = ({ comment }: { comment: IComment }) => {
   const [liked, setLiked] = useState<boolean>(
     currentUser._id !== undefined && comment.likes.includes(currentUser._id)
   )
+  const [deleted, setDeleted] = useState<boolean>(false)
   const { t } = useTranslation()
 
   const handleLike = () => {
@@ -37,13 +38,27 @@ export const Comment = ({ comment }: { comment: IComment }) => {
       })
   }
 
+  const handleDelete = () => {
+    PostService.deleteComment(comment._id)
+      .then(() => {
+        setDeleted(true)
+      })
+      .catch((err) => {
+        toast({
+          title: err.title,
+          description:
+            err.message ?? t('components.commentsList.commentDeleteFailed'),
+        })
+      })
+  }
+
   useEffect(() => {
     UserService.getUserBrief(comment.author).then((res) => {
       setAuthor(res)
     })
   }, [comment.author])
 
-  return (
+  return deleted ? undefined : (
     <div className="flex items-start gap-3 w-full">
       <Avatar
         className="h-9 w-9 cursor-pointer"
@@ -66,21 +81,27 @@ export const Comment = ({ comment }: { comment: IComment }) => {
         </div>
         <p className="text-sm flex-grow">{comment.content}</p>
 
-        <Button
+        <div
           className={cx(
-            'like absolute right-2 bottom-[-0.5rem] p-1.5 bg-gray-100 transition-opacity duration-300',
+            'commentActions flex gap-2 absolute right-2 bottom-[-0.5rem] p-1.5 rounded-full bg-gray-100 transition-opacity duration-300',
             !liked && 'opacity-0'
           )}
-          size="icon"
-          onClick={handleLike}
         >
-          <Heart
-            size={'1rem'}
-            className={
-              liked ? 'fill-red-400 stroke-red-400' : 'stroke-gray-400'
-            }
-          />
-        </Button>
+          {currentUser._id !== undefined &&
+            currentUser._id === comment.author && (
+              <Button size="icon" onClick={handleDelete}>
+                <Trash2 size={'1rem'} className="stroke-gray-400" />
+              </Button>
+            )}
+          <Button size="icon" onClick={handleLike}>
+            <Heart
+              size={'1rem'}
+              className={
+                liked ? 'fill-red-400 stroke-red-400' : 'stroke-gray-400'
+              }
+            />
+          </Button>
+        </div>
       </div>
     </div>
   )

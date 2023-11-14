@@ -28,7 +28,8 @@
         },
         "commentsList": {
             "noComments": "Žádné komentáře",
-            "commentLikeFailed": "Like nebyl uložen"
+            "commentLikeFailed": "Like nebyl uložen",
+            "commentDeleteFailed": "Smazání komentáře se nezdařilo"
         },
         "multiSelect": {
             "noItems": "Nic nenalezeno"

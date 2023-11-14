@@ -28,7 +28,8 @@
         },
         "commentsList": {
             "noComments": "No comments",
-            "commentLikeFailed": "Liking comment failed"
+            "commentLikeFailed": "Liking comment failed",
+            "commentDeleteFailed": "Comment couldn't be deleted"
         },
         "multiSelect": {
             "noItems": "No items"

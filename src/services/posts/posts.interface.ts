@@ -1,9 +1,11 @@
 export interface IComment {
   _id: string
   author: string
+  post: string
   content: string
   likes: string[]
   createdAt: number
+  _v: number
 }
 
 export interface IPostData {

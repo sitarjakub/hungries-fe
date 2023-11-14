@@ -3,7 +3,7 @@ import { useAppSelector } from '@/redux/store'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
 import { Send } from 'lucide-react'
-import { forwardRef, useState } from 'react'
+import React, { forwardRef, useState } from 'react'
 import { toast } from '@/components/ui/use-toast'
 import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service.ts'
@@ -32,6 +32,10 @@ export const NewComment = forwardRef<
       })
   }
 
+  const handleKeyPress = (event: React.KeyboardEvent) => {
+    if (event.key === 'Enter') submitComment()
+  }
+
   return (
     <div className="flex items-center gap-3 w-full">
       <Avatar
@@ -48,6 +52,7 @@ export const NewComment = forwardRef<
         <Input
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
+          onKeyDown={handleKeyPress}
           className="grow"
           ref={ref}
         />
