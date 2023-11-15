@@ -4,7 +4,7 @@ import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
 import { useToast } from '@/components/ui/use-toast'
-import { PostList } from '@/components/ui/post/PostList'
+import { PostList } from '@/components/ui/post/post-list.tsx'
 import { useTranslation } from 'react-i18next'
 
 export const Homepage = () => {

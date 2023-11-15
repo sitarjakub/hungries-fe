@@ -1,6 +1,6 @@
 import { ProfilePicture } from '@/components/ui/profile-picture.tsx'
-import { SkeletonProfile } from '@/components/ui/skeletons/SkeletonProfile.tsx'
-import { PostList } from '@/components/ui/post/PostList.tsx'
+import { SkeletonProfile } from '@/components/ui/skeletons/skeleton-profile.tsx'
+import { PostList } from '@/components/ui/post/post-list.tsx'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { IUserBrief } from '@/services/users/users.interface.ts'

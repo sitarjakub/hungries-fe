@@ -1,13 +1,13 @@
 import { Editor, EditorState, RichUtils } from 'draft-js'
 import 'draft-js/dist/Draft.css'
-import { HTMLEditorProps } from '@/components/ui/editor/HTMLEditor.interface.ts'
+import { HTMLEditorProps } from '@/components/ui/editor/html-editor.interface.ts'
 import { stateToHTML } from 'draft-js-export-html'
 import { useState } from 'react'
-import { Toolbar } from '@/components/ui/editor/toolbar/Toolbar.tsx'
+import { Toolbar } from '@/components/ui/editor/toolbar/toolbar.tsx'
 import {
   HTMLEditorButton,
   HTMLEditorSelect,
-} from '@/components/ui/editor/toolbar/Toolbar.interface.ts'
+} from '@/components/ui/editor/toolbar/toolbar.interface.ts'
 import {
   BoldIcon,
   ItalicIcon,
@@ -16,7 +16,7 @@ import {
   UnderlineIcon,
 } from 'lucide-react'
 
-export const HTMLEditor = ({ onChange, ...props }: HTMLEditorProps) => {
+export const HtmlEditor = ({ onChange, ...props }: HTMLEditorProps) => {
   const [editorState, setEditorState] = useState<EditorState>(
     EditorState.createEmpty()
   )

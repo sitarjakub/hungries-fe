@@ -1,7 +1,7 @@
 import { ReactNode, useEffect } from 'react'
 import { CookieService } from '@/services/cookies/cookies.service.ts'
 import { UserService } from '@/services/users/users.service.ts'
-import { setCurrentUser } from '@/redux/user/userSlice.ts'
+import { setCurrentUser } from '@/redux/user/user-slice.ts'
 import { useAppDispatch, useAppSelector } from '@/redux/store.ts'
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {

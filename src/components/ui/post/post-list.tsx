@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { IPost } from '@/services/posts/posts.interface'
 import { toast } from '@/components/ui/use-toast'
-import { Post } from '@/components/ui/post/Post'
-import { SkeletonPost } from '@/components/ui/skeletons/SkeletonPost'
+import { Post } from '@/components/ui/post/post.tsx'
+import { SkeletonPost } from '@/components/ui/skeletons/skeleton-post.tsx'
 import { Dialog } from '@/components/ui/dialog'
-import { PostDetail } from '@/components/ui/post/PostDetail'
+import { PostDetail } from '@/components/ui/post/post-detail.tsx'
 import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service'
 

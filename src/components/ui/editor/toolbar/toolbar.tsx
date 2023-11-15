@@ -1,4 +1,4 @@
-import { HTMLEditorToolbar } from '@/components/ui/editor/toolbar/Toolbar.interface.ts'
+import { HTMLEditorToolbar } from '@/components/ui/editor/toolbar/toolbar.interface.ts'
 import { Button } from '@/components/ui/button/button.tsx'
 import {
   Select,

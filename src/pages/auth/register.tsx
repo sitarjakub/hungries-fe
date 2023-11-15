@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button/button'
 import { useTranslation } from 'react-i18next'
 import { UserService } from '@/services/users/users.service'
 import { CookieService } from '@/services/cookies/cookies.service'
-import { setCurrentUser } from '@/redux/user/userSlice'
+import { setCurrentUser } from '@/redux/user/user-slice.ts'
 
 interface Credentials {
   displayName: string

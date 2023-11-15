@@ -1,8 +1,8 @@
-import { Login } from '@/pages/auth/Login'
-import { Register } from '@/pages/auth/Register'
-import { Homepage } from '@/pages/Homepage'
+import { Login } from '@/pages/auth/login.tsx'
+import { Register } from '@/pages/auth/register.tsx'
+import { Homepage } from '@/pages/homepage.tsx'
 import { IRoute } from '@/router/router.interface'
-import { Profile } from '@/pages/Profile.tsx'
+import { Profile } from '@/pages/profile.tsx'
 
 export const publicRoutes: IRoute[] = [
   { path: '/', element: Homepage },

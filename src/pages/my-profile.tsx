@@ -1,13 +1,13 @@
 import { ChangeEvent, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from '@/components/ui/use-toast'
-import { SkeletonProfile } from '@/components/ui/skeletons/SkeletonProfile'
+import { SkeletonProfile } from '@/components/ui/skeletons/skeleton-profile.tsx'
 import { Button } from '@/components/ui/button/button'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
-import { PostList } from '@/components/ui/post/PostList'
+import { PostList } from '@/components/ui/post/post-list.tsx'
 import { useTranslation } from 'react-i18next'
 import { UserService } from '@/services/users/users.service'
-import { setCurrentUser } from '@/redux/user/userSlice.ts'
+import { setCurrentUser } from '@/redux/user/user-slice.ts'
 import { ProfilePicture } from '@/components/ui/profile-picture.tsx'
 
 export const MyProfile = () => {

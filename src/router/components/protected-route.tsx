@@ -1,7 +1,7 @@
 import { FC, ReactNode, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CookieService } from '@/services/cookies/cookies.service.ts'
-import { PageLayout } from '@/router/components/PageLayout.tsx'
+import { PageLayout } from '@/router/components/page-layout.tsx'
 
 export const ProtectedRoute = ({ element }: { element: FC }): ReactNode => {
   const navigate = useNavigate()

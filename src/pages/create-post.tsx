@@ -13,7 +13,7 @@ import {
 import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service'
 import { IngredientsService } from '@/services/ingredients/ingredients.service'
-import { HTMLEditor } from '@/components/ui/editor/HTMLEditor.tsx'
+import { HtmlEditor } from '@/components/ui/editor/html-editor.tsx'
 import { TagsService } from '@/services/tags/tags.service.ts'
 
 interface PostData {
@@ -230,7 +230,7 @@ export const CreatePost = () => {
         />
 
         <Label>{t('pages.createPost.description')}</Label>
-        <HTMLEditor
+        <HtmlEditor
           onChange={setDescription}
           placeholder={`${t('pages.createPost.description')}...`}
         />

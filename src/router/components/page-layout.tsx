@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import { Navbar } from '@/components/navbar/Navbar.tsx'
+import { Navbar } from '@/components/navbar/navbar.tsx'
 
 export const PageLayout = (Children: FC) => {
   return (

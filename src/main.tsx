@@ -1,6 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { Router } from '@/router/Router'
+import { Router } from '@/router/router.tsx'
 import '@/locales/i18n'
 import { BrowserRouter } from 'react-router-dom'
 

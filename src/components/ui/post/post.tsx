@@ -1,6 +1,6 @@
 import { IPost } from '@/services/posts/posts.interface'
 import { Skeleton } from '@/components/ui/skeleton'
-import { PostActions } from '@/components/ui/post/PostActions'
+import { PostActions } from '@/components/ui/post/post-actions.tsx'
 import { PostService } from '@/services/posts/post.service.ts'
 import { useEffect, useState } from 'react'
 import { ITag } from '@/services/tags/tags.interface.ts'

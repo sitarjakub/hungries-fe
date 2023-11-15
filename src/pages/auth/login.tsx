@@ -9,7 +9,7 @@ import { useToast } from '@/components/ui/use-toast'
 import { useTranslation } from 'react-i18next'
 import { UserService } from '@/services/users/users.service'
 import { CookieService } from '@/services/cookies/cookies.service'
-import { setCurrentUser } from '@/redux/user/userSlice'
+import { setCurrentUser } from '@/redux/user/user-slice.ts'
 
 interface Credentials {
   email: string
