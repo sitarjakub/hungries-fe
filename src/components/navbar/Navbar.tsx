@@ -44,7 +44,7 @@ export const Navbar = () => {
       <NavbarLink path="/explore" title={t('components.navbar.explore')} />
       {currentUser._id !== undefined ? (
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
+          <DropdownMenuTrigger>
             <ProfilePicture userId={currentUser._id} />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-[160px]">

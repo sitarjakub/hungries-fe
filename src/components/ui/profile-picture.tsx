@@ -4,15 +4,19 @@ import { Avatar } from '@/components/ui/avatar.tsx'
 import { BadgeCheck } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { cx } from 'class-variance-authority'
+import { useNavigate } from 'react-router-dom'
 
 export const ProfilePicture = ({
   userId,
   size,
+  isLink,
 }: {
   userId?: string
   size?: 'small' | 'large'
+  isLink?: boolean
 }) => {
   const [user, setUser] = useState<IUserBrief | undefined>(undefined)
+  const navigate = useNavigate()
 
   useEffect(() => {
     userId &&
@@ -22,9 +26,14 @@ export const ProfilePicture = ({
   }, [userId])
 
   return (
-    <div className={cx('relative', size === 'large' ? 'h-16 w-16' : 'h-8 w-8')}>
+    <div
+      className={cx('relative', size === 'large' ? 'h-16 w-16' : 'h-8 w-8')}
+      onClick={() => {
+        isLink && user?._id !== undefined && navigate(`/profile/${user._id}`)
+      }}
+    >
       <Avatar
-        className="h-full w-full"
+        className={cx('h-full w-full', isLink && 'cursor-pointer')}
         style={{
           backgroundImage: `url(${
             user && user.profilePic !== undefined

@@ -60,7 +60,7 @@ export const Comment = ({ comment }: { comment: IComment }) => {
 
   return deleted ? undefined : (
     <div className="flex items-start gap-3 w-full">
-      <ProfilePicture userId={comment.author} />
+      <ProfilePicture userId={comment.author} isLink={true} />
       <div className="relative comment flex-grow bg-gray-100 rounded-md p-2">
         <div className="flex items-center justify-between pb-1">
           <p className="text-sm text-gray-500">
