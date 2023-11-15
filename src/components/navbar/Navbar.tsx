@@ -5,7 +5,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { Avatar } from '@/components/ui/avatar'
 import { useNavigate } from 'react-router-dom'
 import { useToast } from '@/components/ui/use-toast'
 import { NavbarLink } from '@/components/navbar/NavbarLink'
@@ -13,7 +12,7 @@ import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { removeCurrentUser } from '@/redux/user/userSlice'
 import { useTranslation } from 'react-i18next'
 import { CookieService } from '@/services/cookies/cookies.service'
-import { UserService } from '@/services/users/users.service.ts'
+import { ProfilePicture } from '@/components/ui/profile-picture.tsx'
 
 export const Navbar = () => {
   const currentUser = useAppSelector((state) => state.user)
@@ -46,16 +45,7 @@ export const Navbar = () => {
       {currentUser._id !== undefined ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Avatar
-              className="h-8 w-8 cursor-pointer"
-              style={{
-                backgroundImage: `url(${
-                  currentUser.profilePic !== undefined
-                    ? UserService.getProfilePic(currentUser._id)
-                    : '/src/assets/avatar.svg'
-                })`,
-              }}
-            />
+            <ProfilePicture userId={currentUser._id} />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-[160px]">
             <DropdownMenuItem onClick={() => navigate('/profile')}>

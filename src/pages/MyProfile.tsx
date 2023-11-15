@@ -1,7 +1,6 @@
 import { ChangeEvent, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from '@/components/ui/use-toast'
-import { Avatar } from '@/components/ui/avatar'
 import { SkeletonProfile } from '@/components/ui/skeletons/SkeletonProfile'
 import { Button } from '@/components/ui/button/button'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
@@ -9,6 +8,7 @@ import { PostList } from '@/components/ui/post/PostList'
 import { useTranslation } from 'react-i18next'
 import { UserService } from '@/services/users/users.service'
 import { setCurrentUser } from '@/redux/user/userSlice.ts'
+import { ProfilePicture } from '@/components/ui/profile-picture.tsx'
 
 export const MyProfile = () => {
   const currentUser = useAppSelector((state) => state.user)
@@ -56,16 +56,7 @@ export const MyProfile = () => {
                 document.getElementById('uploadProfilePicInput')?.click()
               }}
             >
-              <Avatar
-                className="h-16 w-16"
-                style={{
-                  backgroundImage: `url(${
-                    currentUser.profilePic !== undefined
-                      ? UserService.getProfilePic(currentUser._id)
-                      : '/src/assets/avatar.svg'
-                  })`,
-                }}
-              />
+              <ProfilePicture userId={currentUser._id} size="large" />
             </Button>
           </div>
 

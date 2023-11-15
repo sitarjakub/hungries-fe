@@ -1,16 +1,19 @@
 import { IToken } from '@/services/cookies/cookies.interface'
 
 export interface IUserBrief {
+  _id: string
   displayName: string
   profilePic?: string
+  verified: boolean
 }
 
 export interface IUser {
-  id: string
+  _id: string
   displayName: string
   email: string
   posts: string[]
   profilePic?: string
+  verified: boolean
 }
 
 export interface IRegisterData {

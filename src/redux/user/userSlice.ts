@@ -6,6 +6,7 @@ interface User {
   email?: string
   profilePic?: string
   posts?: string[]
+  verified?: boolean
 }
 
 const initialState: User = {
@@ -14,6 +15,7 @@ const initialState: User = {
   email: undefined,
   profilePic: undefined,
   posts: undefined,
+  verified: undefined,
 }
 
 const userSlice = createSlice({
@@ -26,12 +28,15 @@ const userSlice = createSlice({
       state.email = action.payload.email
       state.profilePic = action.payload.profilePic
       state.posts = action.payload.posts
+      state.verified = action.payload.verified
     },
     removeCurrentUser: (state) => {
       state._id = undefined
       state.displayName = undefined
       state.email = undefined
       state.profilePic = undefined
+      state.posts = undefined
+      state.verified = undefined
     },
   },
 })

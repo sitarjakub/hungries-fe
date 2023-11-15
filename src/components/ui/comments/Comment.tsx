@@ -1,5 +1,4 @@
 import { IComment } from '@/services/posts/posts.interface'
-import { Avatar } from '@/components/ui/avatar'
 import { UserService } from '@/services/users/users.service.ts'
 import { useEffect, useState } from 'react'
 import { IUserBrief } from '@/services/users/users.interface.ts'
@@ -10,6 +9,7 @@ import { PostService } from '@/services/posts/post.service.ts'
 import { toast } from '@/components/ui/use-toast.ts'
 import { useTranslation } from 'react-i18next'
 import { cx } from 'class-variance-authority'
+import { ProfilePicture } from '@/components/ui/profile-picture.tsx'
 
 export const Comment = ({ comment }: { comment: IComment }) => {
   const currentUser = useAppSelector((state) => state.user)
@@ -60,16 +60,7 @@ export const Comment = ({ comment }: { comment: IComment }) => {
 
   return deleted ? undefined : (
     <div className="flex items-start gap-3 w-full">
-      <Avatar
-        className="h-9 w-9 cursor-pointer"
-        style={{
-          backgroundImage: `url(${
-            author?.profilePic
-              ? UserService.getProfilePic(comment.author)
-              : '/src/assets/avatar.svg'
-          })`,
-        }}
-      />
+      <ProfilePicture userId={comment.author} />
       <div className="relative comment flex-grow bg-gray-100 rounded-md p-2">
         <div className="flex items-center justify-between pb-1">
           <p className="text-sm text-gray-500">

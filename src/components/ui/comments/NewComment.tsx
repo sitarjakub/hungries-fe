@@ -1,4 +1,3 @@
-import { Avatar } from '@/components/ui/avatar'
 import { useAppSelector } from '@/redux/store'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
@@ -8,7 +7,7 @@ import { toast } from '@/components/ui/use-toast'
 import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service.ts'
 import { IComment } from '@/services/posts/posts.interface.ts'
-import { UserService } from '@/services/users/users.service.ts'
+import { ProfilePicture } from '@/components/ui/profile-picture.tsx'
 
 export const NewComment = forwardRef<
   HTMLInputElement,
@@ -38,16 +37,7 @@ export const NewComment = forwardRef<
 
   return (
     <div className="flex items-center gap-3 w-full">
-      <Avatar
-        className="h-9 w-9 cursor-pointer"
-        style={{
-          backgroundImage: `url(${
-            currentUser._id && currentUser.profilePic !== undefined
-              ? UserService.getProfilePic(currentUser._id)
-              : '/src/assets/avatar.svg'
-          })`,
-        }}
-      />
+      <ProfilePicture userId={currentUser._id} />
       <div className="flex items-center gap-3 grow">
         <Input
           value={newComment}
