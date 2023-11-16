@@ -88,6 +88,24 @@ export const CreatePost = () => {
     if (e.key === 'Enter') {
       e.preventDefault()
 
+      if (newIngredient === '') return
+
+      const ingredientExists = multiselectIngredients.some(
+        (i) => i.value === newIngredient.toLowerCase()
+      )
+      if (ingredientExists) {
+        const newMultiselectItems = multiselectIngredients.map((i) =>
+          i.value === newIngredient.toLowerCase()
+            ? {
+                ...i,
+                selected: true,
+              }
+            : i
+        )
+        setMultiselectIngredients(newMultiselectItems)
+        return
+      }
+
       IngredientsService.postIngredient({
         value: newIngredient,
       })

@@ -72,7 +72,7 @@ export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
 
         {menuOpen && (
           <div
-            className="absolute top-[100%] mt-3 rounded-md bg-gray-100 w-full flex flex-col overflow-y-scroll z-50"
+            className="absolute top-[100%] mt-3 rounded-xl bg-gray-100 w-full flex flex-col overflow-y-scroll no-scrollbar z-50 shadow-2xl"
             onMouseEnter={() => setMenuHovered(true)}
             onMouseLeave={() => setMenuHovered(false)}
           >
