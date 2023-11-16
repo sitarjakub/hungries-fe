@@ -26,6 +26,13 @@ export const PostActions = ({
   )
 
   const likePost = () => {
+    if (currentUser._id === undefined)
+      return toast({
+        title: t('common.errors.unauthorized'),
+        description: t('common.notLogged'),
+        variant: 'error',
+      })
+
     setLiked((prev) => !prev)
     PostService.likePost(post._id)
       .then((newPost) => {
@@ -36,8 +43,8 @@ export const PostActions = ({
       })
       .catch((err) => {
         toast({
-          title: err.message ?? t('common.serverError'),
-          variant: 'destructive',
+          title: err.message ?? t('common.errors.server'),
+          variant: 'error',
         })
       })
   }
@@ -51,7 +58,7 @@ export const PostActions = ({
       .catch((err) => {
         toast({
           title: err.message ?? 'Error occurred when deleting the post',
-          variant: 'destructive',
+          variant: 'error',
         })
       })
   }

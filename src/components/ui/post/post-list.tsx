@@ -27,8 +27,8 @@ export const PostList = ({
       })
       .catch((err) => {
         toast({
-          variant: 'destructive',
-          title: err.message ?? t('common.serverError'),
+          variant: 'error',
+          title: err.message ?? t('common.errors.server'),
         })
       })
   }

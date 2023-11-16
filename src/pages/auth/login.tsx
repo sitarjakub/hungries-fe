@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { useAppDispatch, useAppSelector } from '@/redux/store'
+import { useState } from 'react'
+import { useAppDispatch } from '@/redux/store'
 import { useNavigate } from 'react-router-dom'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { Input } from '@/components/ui/input'
@@ -18,7 +18,6 @@ interface Credentials {
 
 export const Login = () => {
   const { register, handleSubmit } = useForm<Credentials>()
-  const userId = useAppSelector((state) => state.user._id)
   const navigate = useNavigate()
   const { toast } = useToast()
   const { t } = useTranslation()
@@ -35,19 +34,22 @@ export const Login = () => {
         navigate('/')
       })
       .catch((err) => {
-        toast({
-          title: 'Error',
-          description: err.message ?? t('common.serverError'),
-        })
+        if (err.statusCode === 401) {
+          toast({
+            description: t('pages.login.messages.wrongCredentials'),
+            variant: 'error',
+          })
+        } else {
+          toast({
+            description: err.message ?? t('common.errors.server'),
+            variant: 'error',
+          })
+        }
       })
       .finally(() => {
         setLoading(false)
       })
   }
-
-  useEffect(() => {
-    userId !== undefined && navigate('/')
-  }, [userId, navigate])
 
   return (
     <div className="flex flex-col h-full justify-center w-2/3 mx-auto">

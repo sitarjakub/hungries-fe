@@ -1,6 +1,7 @@
 import ky from 'ky'
 import { CookieService } from './cookies/cookies.service'
 import { UserService } from './users/users.service'
+import { HTTPError } from '@/services/http.error.ts'
 
 const APIURL = import.meta.env.VITE_API_URL
 
@@ -37,7 +38,10 @@ export const instanceAuth = ky.extend({
         if (!response.ok) {
           const errorResponse = await response.json()
           const message = errorResponse.message || 'Something went wrong'
-          throw new Error(message)
+          const error = errorResponse.error || 'Error'
+          const statusCode = errorResponse.statusCode || 500
+
+          throw new HTTPError(message, error, statusCode)
         }
         return response
       },

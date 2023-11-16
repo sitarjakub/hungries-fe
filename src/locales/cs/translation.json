@@ -1,6 +1,10 @@
 {
     "common": {
-        "serverError": "Chyba serveru",
+        "errors": {
+            "server": "Chyba serveru",
+            "badRequest": "Špatný požadavek",
+            "unauthorized": "Neautorizovaný"
+        },
         "notLogged": "Nejste přihlášeni"
     },
     "components": {
@@ -37,6 +41,9 @@
     },
     "pages": {
         "login": {
+            "messages": {
+                "wrongCredentials": "Špatné přihlašovací údaje"
+            },
             "email": "Email",
             "yourEmail": "Váš email",
             "password": "Heslo",
@@ -46,6 +53,7 @@
         "register": {
             "messages": {
                 "success": "Registrace proběhla úspěšně",
+                "welcome": "Vítejte na palubě!",
                 "passwordsDontMatch": "Hesla se neshodují"
             },
             "name": "Jméno",
@@ -67,13 +75,19 @@
         },
         "myProfile": {
             "messages": {
-                "refreshRequired": "Obnovte stránku",
-                "imageUploaded": "Obrázek nahrán"
+                "refreshRequired": "Je potřeba obnovit stránku pro zobrazení změn",
+                "profilePicUploaded": "Obrázek nahrán"
+            }
+        },
+        "userProfile": {
+            "messages": {
+                "userNotFound": "Uživatel nenalezen"
             }
         },
         "createPost": {
             "messages": {
                 "postCreated": "Příspěvek vytvořen",
+                "imageUploadError": "Nahrání obrázku se nezdařilo",
                 "notLogged": "Nejste přihlášen"
             },
             "createPost": "Vytvořit příspěvek",

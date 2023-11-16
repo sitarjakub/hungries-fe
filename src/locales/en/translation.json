@@ -1,6 +1,10 @@
 {
     "common": {
-        "serverError": "Server error",
+        "errors": {
+            "server": "Server error",
+            "badRequest": "Bad request",
+            "unauthorized": "Unauthorized"
+        },
         "notLogged": "You're not logged in"
     },
     "components": {
@@ -37,6 +41,9 @@
     },
     "pages": {
         "login": {
+            "messages": {
+                "wrongCredentials": "Wrong credentials"
+            },
             "email": "Email",
             "yourEmail": "Your email",
             "password": "Password",
@@ -46,6 +53,7 @@
         "register": {
             "messages": {
                 "success": "You have successfully registered",
+                "welcome": "Welcome to the community!",
                 "passwordsDontMatch": "Passwords don't match"
             },
             "register": "Register",
@@ -67,13 +75,19 @@
         },
         "myProfile": {
             "messages": {
-                "refreshRequired": "Refresh required",
-                "imageUploaded": "Image uploaded"
+                "refreshRequired": "It is required to reload the page to see the changes",
+                "profilePicUploaded": "Image uploaded"
+            }
+        },
+        "userProfile": {
+            "messages": {
+                "userNotFound": "User not found"
             }
         },
         "createPost": {
             "messages": {
                 "postCreated": "Post saved",
+                "imageUploadError": "Image upload failed",
                 "notLogged": "You are not logged in"
             },
             "createPost": "Create post",

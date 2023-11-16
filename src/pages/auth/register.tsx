@@ -37,6 +37,8 @@ export const Register = () => {
           CookieService.setRefreshToken(res.refreshToken)
           toast({
             title: t('pages.register.messages.success'),
+            description: t('pages.register.messages.welcome'),
+            variant: 'success',
           })
           navigate('/')
         })
@@ -44,7 +46,10 @@ export const Register = () => {
           setLoading(false)
         })
     } else {
-      toast({ title: t('pages.register.messages.passwordsDontMatch') })
+      toast({
+        description: t('pages.register.messages.passwordsDontMatch'),
+        variant: 'error',
+      })
     }
   }
 

@@ -7,12 +7,14 @@ import { IUserBrief } from '@/services/users/users.interface.ts'
 import { UserService } from '@/services/users/users.service.ts'
 import { toast } from '@/components/ui/use-toast.ts'
 import { useAppSelector } from '@/redux/store.ts'
+import { useTranslation } from 'react-i18next'
 
 export const Profile = () => {
   const { userId } = useParams()
   const currentUser = useAppSelector((state) => state.user)
   const [user, setUser] = useState<IUserBrief | undefined>()
   const navigate = useNavigate()
+  const { t } = useTranslation()
 
   useEffect(() => {
     if (currentUser._id === userId) return navigate('/profile')
@@ -22,14 +24,14 @@ export const Profile = () => {
         .then((res) => {
           setUser(res)
         })
-        .catch((err) => {
+        .catch(() => {
           toast({
-            title: err.title,
-            description: err.message,
+            description: t('pages.userProfile.messages.userNotFound'),
+            variant: 'error',
           })
           navigate('/')
         })
-  }, [currentUser._id, userId, navigate])
+  }, [t, currentUser._id, userId, navigate])
 
   return userId === undefined ? (
     <Navigate to={'/'} />

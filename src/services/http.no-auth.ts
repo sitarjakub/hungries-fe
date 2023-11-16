@@ -1,4 +1,5 @@
 import ky from 'ky'
+import { HTTPError } from '@/services/http.error.ts'
 
 const APIURL = import.meta.env.VITE_API_URL
 
@@ -9,6 +10,21 @@ const instance = ky.extend({
     accept: 'application/json',
   },
   timeout: 1000 * 60,
+  hooks: {
+    afterResponse: [
+      async (_, _options, response) => {
+        if (!response.ok) {
+          const errorResponse = await response.json()
+          const message = errorResponse.message || 'Something went wrong'
+          const error = errorResponse.error || 'Error'
+          const statusCode = errorResponse.statusCode || 500
+
+          throw new HTTPError(message, error, statusCode)
+        }
+        return response
+      },
+    ],
+  },
 })
 
 export const requests = {

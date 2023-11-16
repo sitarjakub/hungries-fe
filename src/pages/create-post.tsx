@@ -54,23 +54,35 @@ export const CreatePost = () => {
     })
       .then((res) => {
         if (uploadedPic) {
-          PostService.uploadPostPicture(res._id, uploadedPic).then(() => {
-            toast({
-              title: t('pages.createPost.messages.postCreated'),
+          setLoading(true)
+          PostService.uploadPostPicture(res._id, uploadedPic)
+            .then(() => {
+              toast({
+                title: t('pages.createPost.messages.postCreated'),
+                variant: 'success',
+              })
             })
-            navigate('/')
-          })
+            .catch((err) => {
+              toast({
+                description:
+                  err.message ??
+                  t('pages.createPost.messages.imageUploadError'),
+                variant: 'warning',
+              })
+            })
+            .finally(() => setLoading(false))
         } else {
           toast({
             title: t('pages.createPost.messages.postCreated'),
+            variant: 'success',
           })
-          navigate('/')
         }
+        navigate('/')
       })
       .catch((err) => {
         toast({
-          variant: 'destructive',
-          title: err.message ?? t('common.serverError'),
+          title: err.message ?? t('common.errors.server'),
+          variant: 'error',
         })
       })
       .finally(() => {
@@ -122,8 +134,8 @@ export const CreatePost = () => {
         })
         .catch((err) => {
           toast({
-            variant: 'destructive',
-            title: err.message ?? t('common.serverError'),
+            variant: 'error',
+            title: err.message ?? t('common.errors.server'),
           })
         })
     }
@@ -150,8 +162,8 @@ export const CreatePost = () => {
         })
         .catch((err) => {
           toast({
-            variant: 'destructive',
-            title: err.message ?? t('common.serverError'),
+            variant: 'error',
+            title: err.message ?? t('common.errors.server'),
           })
         })
     }
@@ -178,8 +190,8 @@ export const CreatePost = () => {
       })
       .catch((err) => {
         toast({
-          variant: 'destructive',
-          title: err.message ?? t('common.serverError'),
+          variant: 'error',
+          title: err.message ?? t('common.errors.server'),
         })
       })
 
@@ -200,9 +212,9 @@ export const CreatePost = () => {
       })
       .catch((err) => {
         toast({
-          variant: 'destructive',
-          title: err.title ?? t('common.serverError'),
-          description: err.message ?? t('common.serverError'),
+          variant: 'error',
+          title: err.title ?? t('common.errors.server'),
+          description: err.message ?? t('common.errors.server'),
         })
       })
 

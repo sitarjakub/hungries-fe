@@ -25,8 +25,8 @@ export const NewComment = forwardRef<
       })
       .catch((err) => {
         toast({
-          title: err.message ?? t('common.serverError'),
-          variant: 'destructive',
+          title: err.message ?? t('common.errors.server'),
+          variant: 'error',
         })
       })
   }

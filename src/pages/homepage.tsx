@@ -18,7 +18,10 @@ export const Homepage = () => {
     const loweredIngredient = data.ingredient.toLowerCase()
 
     if (ingredients.includes(loweredIngredient)) {
-      toast({ title: t('pages.homepage.messages.alreadyIncluded') })
+      toast({
+        title: t('pages.homepage.messages.alreadyIncluded'),
+        variant: 'warning',
+      })
     } else {
       setIngredients((prev) => [...prev, loweredIngredient])
       reset()
