@@ -7,6 +7,9 @@ import { NewComment } from '@/components/ui/comments/new-comment.tsx'
 import { CommentsList } from '@/components/ui/comments/comments-list.tsx'
 import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service.ts'
+import { toast } from '@/components/ui/use-toast.ts'
+import { ITag } from '@/services/tags/tags.interface.ts'
+import { Tag } from '@/components/ui/tag.tsx'
 
 export const PostDetail = ({
   post,
@@ -19,10 +22,12 @@ export const PostDetail = ({
   focusedComments: boolean
   setFocusedComments: Dispatch<SetStateAction<boolean>>
 }) => {
+  const { t } = useTranslation()
+
+  const [tags, setTags] = useState<ITag[]>([])
+
   const commentsRef = useRef<HTMLDivElement>(null)
   const newCommentRef = useRef<HTMLInputElement>(null)
-
-  const { t } = useTranslation()
   const [comments, setComments] = useState<IComment[]>([])
 
   const handleAddComment = (comment: IComment) => {
@@ -30,6 +35,18 @@ export const PostDetail = ({
   }
 
   useEffect(() => {
+    PostService.getPostsTags(post._id)
+      .then((res) => {
+        setTags(res)
+      })
+      .catch((err) => {
+        toast({
+          title: err.title,
+          description: err.message,
+          variant: 'error',
+        })
+      })
+
     PostService.getPostComments(post._id).then((res) => {
       setComments(res)
     })
@@ -43,7 +60,7 @@ export const PostDetail = ({
   }, [focusedComments])
 
   return (
-    <DialogContent className="w-2/3 h-[80vh] bg-transparent rounded-lg">
+    <DialogContent className="w-2/3 h-[80vh] bg-transparent rounded-lg noCloseButton">
       {post !== undefined ? (
         <div className="flex max-h-[80vh]">
           {post.picture !== undefined ? (
@@ -57,33 +74,40 @@ export const PostDetail = ({
             <Skeleton className="w-2/5 h-full rounded-md" />
           )}
           <div className="w-3/5 px-5 min-h-full bg-white overflow-y-auto no-scrollbar">
-            <div className="relative flex flex-col justify-center min-h-[80vh] py-16">
-              <h4>{post.name}</h4>
+            <div className="relative flex flex-col justify-center min-h-[80vh] pt-4 pb-16">
+              <div className="flex justify-between items-center mb-16">
+                <div className="flex items-center gap-2">
+                  {tags.map((tag) => {
+                    return <Tag key={tag._id} tag={tag} />
+                  })}
+                </div>
+
+                <PostActions
+                  post={post}
+                  commentsAction={() => setFocusedComments(true)}
+                  containerClass="ml-auto"
+                  fetchPosts={fetchPosts}
+                />
+              </div>
+
+              <h4 className="font-bold text-xl">{post.name}</h4>
+
               {post.ingredients.length > 0 && (
-                <>
-                  <p className="mt-3">
-                    {t('components.postDetail.ingredients')}:
-                  </p>
-                  <ul className="mb-3">
-                    {post.ingredients.map((ingredient) => {
-                      return <li key={ingredient}>{ingredient}</li>
-                    })}
-                  </ul>
-                </>
+                <ul className="my-4">
+                  {post.ingredients.map((ingredient) => {
+                    return <li key={ingredient}>{ingredient}</li>
+                  })}
+                </ul>
               )}
+
               {post.description && (
-                <p
+                <div
+                  className={'DraftEditor-editorContainer'}
                   dangerouslySetInnerHTML={{
                     __html: post.description,
                   }}
-                ></p>
+                ></div>
               )}
-              <PostActions
-                post={post}
-                commentsAction={() => setFocusedComments(true)}
-                containerClass="absolute bottom-5 left-0"
-                fetchPosts={fetchPosts}
-              />
             </div>
             <div ref={commentsRef} className="pb-10">
               <NewComment

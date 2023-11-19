@@ -29,6 +29,7 @@ export const Post = ({
         toast({
           title: err.title,
           description: err.message,
+          variant: 'error',
         })
       })
   }, [post._id])
