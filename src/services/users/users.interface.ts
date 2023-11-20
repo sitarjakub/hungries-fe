@@ -5,6 +5,9 @@ export interface IUserBrief {
   displayName: string
   profilePic?: string
   verified: boolean
+  postsCount: number
+  followers: number
+  following: number
 }
 
 export interface IUser {

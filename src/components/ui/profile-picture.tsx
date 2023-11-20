@@ -27,7 +27,7 @@ export const ProfilePicture = ({
 
   return (
     <div
-      className={cx('relative', size === 'large' ? 'h-16 w-16' : 'h-8 w-8')}
+      className={cx('relative', size === 'large' ? 'h-32 w-32' : 'h-8 w-8')}
       onClick={() => {
         isLink && user?._id !== undefined && navigate(`/profile/${user._id}`)
       }}
@@ -44,7 +44,7 @@ export const ProfilePicture = ({
       />
       {user && user.verified && (
         <BadgeCheck
-          size={size === 'large' ? '1.5rem' : '0.75rem'}
+          size={size === 'large' ? '2rem' : '0.75rem'}
           className="absolute bottom-0 right-0 fill-blue-700 stroke-white"
         />
       )}

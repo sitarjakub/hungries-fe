@@ -8,6 +8,7 @@ import { UserService } from '@/services/users/users.service.ts'
 import { toast } from '@/components/ui/use-toast.ts'
 import { useAppSelector } from '@/redux/store.ts'
 import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui/button/button.tsx'
 
 export const Profile = () => {
   const { userId } = useParams()
@@ -38,11 +39,26 @@ export const Profile = () => {
   ) : (
     <div className="flex flex-col h-full justify-center w-2/3 mx-auto py-[100px]">
       {user !== undefined ? (
-        <div className="flex items-center gap-3 mb-10">
+        <div className="flex items-center gap-16 mb-10">
           <ProfilePicture userId={user._id} size="large" />
 
           <div>
-            <p className="text-xl">{user.displayName}</p>
+            <p className="text-xl mb-4">{user.displayName}</p>
+            <div className="flex items-center gap-8 mb-4">
+              <p className="text-sm">
+                <b>{user.postsCount}</b> posts
+              </p>
+              <p className="text-sm">
+                <b>{user.followers}</b> followers
+              </p>
+              <p className="text-sm">
+                <b>{user.following}</b> following
+              </p>
+            </div>
+            <div className="flex items-center gap-4">
+              <Button variant="primary">Follow</Button>
+              <Button variant="primary">Message</Button>
+            </div>
           </div>
         </div>
       ) : (
