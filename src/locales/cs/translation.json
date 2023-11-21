@@ -82,7 +82,13 @@
         "userProfile": {
             "messages": {
                 "userNotFound": "Uživatel nenalezen"
-            }
+            },
+            "follow": "Sledovat",
+            "following": "Sledujete",
+            "message": "Zpráva",
+            "posts": "Příspěvky",
+            "followers": "Sledující",
+            "followingCount": "Sleduje"
         },
         "createPost": {
             "messages": {

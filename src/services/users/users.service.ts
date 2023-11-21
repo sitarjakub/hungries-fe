@@ -39,4 +39,7 @@ export const UserService = {
   getUserBrief: (userId: string): Promise<IUserBrief> => {
     return requests.get(`users/${userId}`)
   },
+  followUser: (userId: string): Promise<IUser> => {
+    return requestsAuth.post(`users/${userId}/follow`)
+  },
 }

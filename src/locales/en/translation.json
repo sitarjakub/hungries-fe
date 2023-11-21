@@ -82,7 +82,13 @@
         "userProfile": {
             "messages": {
                 "userNotFound": "User not found"
-            }
+            },
+            "follow": "Follow",
+            "following": "Following",
+            "message": "Message",
+            "posts": "Posts",
+            "followers": "Followers",
+            "followingCount": "Following"
         },
         "createPost": {
             "messages": {

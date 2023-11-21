@@ -6,8 +6,8 @@ export interface IUserBrief {
   profilePic?: string
   verified: boolean
   postsCount: number
-  followers: number
-  following: number
+  followers: string[]
+  following: string[]
 }
 
 export interface IUser {
@@ -17,6 +17,8 @@ export interface IUser {
   posts: string[]
   profilePic?: string
   verified: boolean
+  following: string[]
+  followers: string[]
 }
 
 export interface IRegisterData {

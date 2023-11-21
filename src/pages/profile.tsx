@@ -9,13 +9,29 @@ import { toast } from '@/components/ui/use-toast.ts'
 import { useAppSelector } from '@/redux/store.ts'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button/button.tsx'
+import { cx } from 'class-variance-authority'
 
 export const Profile = () => {
   const { userId } = useParams()
   const currentUser = useAppSelector((state) => state.user)
   const [user, setUser] = useState<IUserBrief | undefined>()
   const navigate = useNavigate()
+  const [following, setFollowing] = useState<boolean>(false)
   const { t } = useTranslation()
+
+  const handleFollow = () => {
+    userId !== undefined &&
+      UserService.followUser(userId)
+        .then((res) => {
+          setFollowing(res.following.includes(userId))
+        })
+        .catch((err) => {
+          toast({
+            description: err.message ?? t('common.serverError'),
+            variant: 'error',
+          })
+        })
+  }
 
   useEffect(() => {
     if (currentUser._id === userId) return navigate('/profile')
@@ -24,6 +40,8 @@ export const Profile = () => {
       UserService.getUserBrief(userId)
         .then((res) => {
           setUser(res)
+          currentUser._id !== undefined &&
+            setFollowing(res.followers.includes(currentUser._id))
         })
         .catch(() => {
           toast({
@@ -46,18 +64,32 @@ export const Profile = () => {
             <p className="text-xl mb-4">{user.displayName}</p>
             <div className="flex items-center gap-8 mb-4">
               <p className="text-sm">
-                <b>{user.postsCount}</b> posts
+                <b>{user.postsCount}</b> {t('pages.userProfile.posts')}
               </p>
               <p className="text-sm">
-                <b>{user.followers}</b> followers
+                <b>{user.followers.length}</b>{' '}
+                {t('pages.userProfile.followers')}
               </p>
               <p className="text-sm">
-                <b>{user.following}</b> following
+                <b>{user.following.length}</b>{' '}
+                {t('pages.userProfile.followingCount')}
               </p>
             </div>
             <div className="flex items-center gap-4">
-              <Button variant="primary">Follow</Button>
-              <Button variant="primary">Message</Button>
+              <Button
+                variant="primary"
+                onClick={handleFollow}
+                className={cx(
+                  !following && 'bg-blue-700 text-white hover:bg-blue-500'
+                )}
+              >
+                {following
+                  ? t('pages.userProfile.following')
+                  : t('pages.userProfile.follow')}
+              </Button>
+              <Button variant="primary">
+                {t('pages.userProfile.message')}
+              </Button>
             </div>
           </div>
         </div>
