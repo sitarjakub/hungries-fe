@@ -1,4 +1,4 @@
-import { ChangeEvent, useEffect } from 'react'
+import { ChangeEvent, useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { toast } from '@/components/ui/use-toast'
 import { Button } from '@/components/ui/button/button'
@@ -8,9 +8,11 @@ import { useTranslation } from 'react-i18next'
 import { UserService } from '@/services/users/users.service'
 import { setCurrentUser } from '@/redux/user/user-slice.ts'
 import { ProfilePicture } from '@/components/ui/profile-picture.tsx'
+import { IUser } from '@/services/users/users.interface.ts'
 
 export const MyProfile = () => {
   const currentUser = useAppSelector((state) => state.user)
+  const [userData, setUserData] = useState<IUser | undefined>()
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const { t } = useTranslation()
@@ -43,42 +45,63 @@ export const MyProfile = () => {
   }
 
   useEffect(() => {
-    UserService.whoAmI().catch((err) => {
-      toast({
-        title: err.error ?? t('common.errors.unauthorized'),
-        description: err.message ?? t('common.notLogged'),
-        variant: 'error',
+    UserService.whoAmI()
+      .then((res) => {
+        setUserData(res)
       })
-    })
+      .catch((err) => {
+        toast({
+          title: err.error ?? t('common.errors.unauthorized'),
+          description: err.message ?? t('common.notLogged'),
+          variant: 'error',
+        })
+      })
   }, [t, currentUser._id, navigate])
 
   return currentUser._id === undefined ? (
     <Navigate to={'/'} />
   ) : (
     <div className="flex flex-col h-full justify-center w-2/3 mx-auto py-[100px]">
-      <div className="flex items-center gap-3 mb-10">
-        <div>
-          <input
-            id="uploadProfilePicInput"
-            type="file"
-            style={{ display: 'none' }}
-            onChange={(e) => uploadProfilePic(e)}
-            multiple={false}
-          />
-          <Button
-            variant={'ghost'}
-            onClick={() => {
-              document.getElementById('uploadProfilePicInput')?.click()
-            }}
-          >
-            <ProfilePicture userId={currentUser._id} size="large" />
-          </Button>
-        </div>
+      {userData === undefined ? (
+        <p>Loading...</p>
+      ) : (
+        <div className="flex items-center gap-8 mb-10">
+          <div>
+            <input
+              id="uploadProfilePicInput"
+              type="file"
+              style={{ display: 'none' }}
+              onChange={(e) => uploadProfilePic(e)}
+              multiple={false}
+            />
+            <Button
+              size={'icon'}
+              onClick={() => {
+                document.getElementById('uploadProfilePicInput')?.click()
+              }}
+            >
+              <ProfilePicture userId={currentUser._id} size="large" />
+            </Button>
+          </div>
 
-        <div>
-          <p className="text-xl">{currentUser.displayName}</p>
+          <div>
+            <p className="text-xl mb-4">{userData.displayName}</p>
+            <div className="flex items-center gap-8 mb-4">
+              <p className="text-sm">
+                <b>{userData.posts.length}</b> {t('pages.userProfile.posts')}
+              </p>
+              <p className="text-sm">
+                <b>{userData.followers.length}</b>{' '}
+                {t('pages.userProfile.followers')}
+              </p>
+              <p className="text-sm">
+                <b>{userData.following.length}</b>{' '}
+                {t('pages.userProfile.followingCount')}
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
+      )}
 
       <PostList author={currentUser._id} />
     </div>
