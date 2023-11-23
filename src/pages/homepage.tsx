@@ -1,4 +1,4 @@
-import { KeyboardEvent, useEffect, useRef, useState } from 'react'
+import { KeyboardEvent, useEffect, useState } from 'react'
 import { useToast } from '@/components/ui/use-toast'
 import { PostList } from '@/components/ui/post/post-list.tsx'
 import { useTranslation } from 'react-i18next'
@@ -11,12 +11,6 @@ import { IngredientsService } from '@/services/ingredients/ingredients.service.t
 export const Homepage = () => {
   const [ingredients, setIngredients] = useState<MultiSelectItem[]>([])
   const [newIngredient, setNewIngredient] = useState<string>('')
-
-  const placeholders = ['Eggs', 'Chicken', 'Rice', 'Potatoes', 'Salmon']
-  const [placeholder, setPlaceholder] = useState('')
-
-  const placeholderListIndex = useRef(0)
-  const placeholderIndex = useRef(0)
 
   const { toast } = useToast()
   const { t } = useTranslation()
@@ -44,32 +38,6 @@ export const Homepage = () => {
       setNewIngredient('')
     }
   }
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (placeholderListIndex.current >= placeholders.length)
-        placeholderListIndex.current = 0
-
-      if (
-        placeholderIndex.current <
-        placeholders[placeholderListIndex.current].length
-      ) {
-        setPlaceholder(
-          (prevText) =>
-            prevText +
-            placeholders[placeholderListIndex.current][placeholderIndex.current]
-        )
-        placeholderIndex.current++
-      } else {
-        placeholderIndex.current = 0
-        placeholderListIndex.current++
-        setPlaceholder('')
-      }
-    }, 500)
-
-    return () => clearInterval(interval)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
 
   useEffect(() => {
     IngredientsService.getIngredients(newIngredient, 5)
@@ -107,7 +75,7 @@ export const Homepage = () => {
         value={newIngredient}
         onChange={(e) => setNewIngredient(e.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder={`${placeholder}_`}
+        placeholder="Chicken..."
       />
 
       <PostList
