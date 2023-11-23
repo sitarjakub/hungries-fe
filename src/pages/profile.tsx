@@ -27,7 +27,7 @@ export const Profile = () => {
         })
         .catch((err) => {
           toast({
-            description: err.message ?? t('common.serverError'),
+            description: err.message ?? t('common.errors.server'),
             variant: 'error',
           })
         })

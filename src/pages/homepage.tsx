@@ -1,72 +1,118 @@
-import { useState } from 'react'
-import { SubmitHandler, useForm } from 'react-hook-form'
-import { Label } from '@/components/ui/label'
-import { Input } from '@/components/ui/input'
-import { Button } from '@/components/ui/button/button'
+import { KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { useToast } from '@/components/ui/use-toast'
 import { PostList } from '@/components/ui/post/post-list.tsx'
 import { useTranslation } from 'react-i18next'
+import {
+  MultiSelect,
+  MultiSelectItem,
+} from '@/components/ui/multiselect/multiselect.tsx'
+import { IngredientsService } from '@/services/ingredients/ingredients.service.ts'
 
 export const Homepage = () => {
-  const [ingredients, setIngredients] = useState<string[]>([])
+  const [ingredients, setIngredients] = useState<MultiSelectItem[]>([])
+  const [newIngredient, setNewIngredient] = useState<string>('')
+
+  const placeholders = ['Eggs', 'Chicken', 'Rice', 'Potatoes', 'Salmon']
+  const [placeholder, setPlaceholder] = useState('')
+
+  const placeholderListIndex = useRef(0)
+  const placeholderIndex = useRef(0)
 
   const { toast } = useToast()
   const { t } = useTranslation()
-  const { register, handleSubmit, reset } = useForm<{ ingredient: string }>()
 
-  const onSubmit: SubmitHandler<{ ingredient: string }> = async (data) => {
-    const loweredIngredient = data.ingredient.toLowerCase()
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      if (newIngredient === '') return
 
-    if (ingredients.includes(loweredIngredient)) {
-      toast({
-        title: t('pages.homepage.messages.alreadyIncluded'),
-        variant: 'warning',
-      })
-    } else {
-      setIngredients((prev) => [...prev, loweredIngredient])
-      reset()
+      const ingredientExists = ingredients.some(
+        (i) => i.value === newIngredient.toLowerCase()
+      )
+      if (ingredientExists) {
+        const newMultiselectItems = ingredients.map((i) =>
+          i.value === newIngredient.toLowerCase()
+            ? {
+                ...i,
+                selected: true,
+              }
+            : i
+        )
+        setIngredients(newMultiselectItems)
+      }
+
+      setNewIngredient('')
     }
   }
 
-  const removeIngredient = (ingr: string) => {
-    const newIngredients = ingredients.filter((item) => item !== ingr)
-    setIngredients(newIngredients)
-  }
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (placeholderListIndex.current >= placeholders.length)
+        placeholderListIndex.current = 0
+
+      if (
+        placeholderIndex.current <
+        placeholders[placeholderListIndex.current].length
+      ) {
+        setPlaceholder(
+          (prevText) =>
+            prevText +
+            placeholders[placeholderListIndex.current][placeholderIndex.current]
+        )
+        placeholderIndex.current++
+      } else {
+        placeholderIndex.current = 0
+        placeholderListIndex.current++
+        setPlaceholder('')
+      }
+    }, 500)
+
+    return () => clearInterval(interval)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
+    IngredientsService.getIngredients(newIngredient, 5)
+      .then((res) => {
+        const newMultiselectItems = ingredients.filter((i) => i.selected)
+        res.forEach((ingredient) => {
+          if (!newMultiselectItems.some((i) => i.value === ingredient.value)) {
+            newMultiselectItems.push({
+              value: ingredient.value,
+              label:
+                ingredient.value.charAt(0).toUpperCase() +
+                ingredient.value.slice(1),
+              selected: false,
+            })
+          }
+        })
+        setIngredients(newMultiselectItems)
+      })
+      .catch((err) => {
+        toast({
+          variant: 'error',
+          title: err.message ?? t('common.errors.server'),
+        })
+      })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [newIngredient, t, toast])
 
   return (
     <div className="flex flex-col h-full justify-center w-2/3 mx-auto py-[100px]">
       <h1 className="text-center text-4xl mb-10">Hungries</h1>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Label>{t('pages.homepage.searchLabel')}</Label>
-        <div className="flex items-center gap-3 mt-1">
-          <Input
-            {...register('ingredient')}
-            placeholder={`${t('pages.homepage.searchPlaceholder')}...`}
-          />
-          <Button type="submit" variant="submit" className="px-10">
-            {t('pages.homepage.add')}
-          </Button>
-        </div>
-      </form>
+      <MultiSelect
+        items={ingredients}
+        onSelectChange={setIngredients}
+        value={newIngredient}
+        onChange={(e) => setNewIngredient(e.target.value)}
+        onKeyDown={handleKeyDown}
+        placeholder={`${placeholder}_`}
+      />
 
-      {ingredients.length > 0 && (
-        <div className="flex items-center gap-3 mt-3">
-          {ingredients.map((ingr) => {
-            return (
-              <p
-                className="text-xs cursor-pointer"
-                key={ingr}
-                onClick={() => removeIngredient(ingr)}
-              >
-                {ingr}
-              </p>
-            )
-          })}
-        </div>
-      )}
-
-      <PostList ingredients={ingredients} />
+      <PostList
+        ingredients={ingredients.filter((i) => i.selected).map((i) => i.value)}
+      />
     </div>
   )
 }
