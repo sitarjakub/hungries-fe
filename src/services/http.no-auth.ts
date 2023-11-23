@@ -15,9 +15,16 @@ const instance = ky.extend({
       async (_, _options, response) => {
         if (!response.ok) {
           const errorResponse = await response.json()
-          const message = errorResponse.message || 'Something went wrong'
-          const error = errorResponse.error || 'Error'
+          const message =
+            errorResponse.message === undefined
+              ? 'Something went wrong'
+              : Array.isArray(errorResponse.message)
+              ? errorResponse.message[0]
+              : errorResponse.message
+          const error = errorResponse.error ?? 'Error'
           const statusCode = errorResponse.statusCode || 500
+
+          console.log(message)
 
           throw new HTTPError(message, error, statusCode)
         }

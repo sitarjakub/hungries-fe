@@ -42,6 +42,13 @@ export const Register = () => {
           })
           navigate('/')
         })
+        .catch((err) => {
+          toast({
+            title: err.title,
+            description: err.message,
+            variant: 'error',
+          })
+        })
         .finally(() => {
           setLoading(false)
         })
