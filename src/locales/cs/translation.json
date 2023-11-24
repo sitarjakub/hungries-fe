@@ -28,7 +28,8 @@
         },
         "postDetail": {
             "ingredients": "Ingredience",
-            "comments": "Komentáře"
+            "comments": "Komentáře",
+            "writeComment": "Napište komentář"
         },
         "commentsList": {
             "noComments": "Žádné komentáře",

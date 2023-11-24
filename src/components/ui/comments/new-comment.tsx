@@ -44,9 +44,10 @@ export const NewComment = forwardRef<
           onChange={(e) => setNewComment(e.target.value)}
           onKeyDown={handleKeyPress}
           className="grow"
+          placeholder={`${t('components.postDetail.writeComment')}...`}
           ref={ref}
         />
-        <Button variant={'ghost'} size={'icon'} onClick={submitComment}>
+        <Button size={'icon'} onClick={submitComment}>
           <Send size={'1.2rem'} className="stroke-gray-400" />
         </Button>
       </div>

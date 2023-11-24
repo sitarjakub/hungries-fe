@@ -28,7 +28,8 @@
         },
         "postDetail": {
             "ingredients": "Ingredients",
-            "comments": "Comments"
+            "comments": "Comments",
+            "writeComment": "Write a comment"
         },
         "commentsList": {
             "noComments": "No comments",
