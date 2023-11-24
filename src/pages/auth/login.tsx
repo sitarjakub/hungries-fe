@@ -53,7 +53,9 @@ export const Login = () => {
 
   return (
     <div className="flex flex-col h-full justify-center w-2/3 mx-auto">
-      <h1 className="font-serif text-center text-4xl mb-10">Login</h1>
+      <h1 className="font-serif text-center text-4xl mb-10">
+        {t('pages.login.login')}
+      </h1>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Label>{t('pages.login.email')}</Label>
         <Input
@@ -71,7 +73,7 @@ export const Login = () => {
           <Button
             type="submit"
             variant="submit"
-            className="px-10"
+            className="px-10 min-w-fit"
             disabled={loading}
           >
             {t('pages.login.login')}

@@ -18,6 +18,13 @@ export const NewComment = forwardRef<
   const { t } = useTranslation()
 
   const submitComment = () => {
+    if (currentUser._id === undefined)
+      return toast({
+        title: t('common.errors.unauthorized'),
+        description: t('common.notLogged'),
+        variant: 'error',
+      })
+
     PostService.postComment(postId, newComment)
       .then((comment) => {
         onSubmit(comment)

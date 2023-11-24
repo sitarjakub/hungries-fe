@@ -21,8 +21,15 @@ export const Comment = ({ comment }: { comment: IComment }) => {
   const { t } = useTranslation()
 
   const handleLike = () => {
-    setLiked((prev) => !prev)
+    if (currentUser._id === undefined) {
+      return toast({
+        title: t('common.errors.unauthorized'),
+        description: t('common.notLogged'),
+        variant: 'error',
+      })
+    }
 
+    setLiked((prev) => !prev)
     PostService.likeComment(comment._id)
       .then((res) => {
         setLiked(
@@ -34,6 +41,7 @@ export const Comment = ({ comment }: { comment: IComment }) => {
           title: err.title,
           description:
             err.message ?? t('components.commentsList.commentLikeFailed'),
+          variant: 'error',
         })
       })
   }
