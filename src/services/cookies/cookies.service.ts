@@ -3,7 +3,7 @@ import { Cookies } from 'react-cookie'
 import { CookiesType } from '@/services/cookies/cookies.enum'
 
 const cookies = new Cookies()
-const domain = 'localhost'
+const domain = import.meta.env.VITE_DOMAIN ?? 'localhost'
 
 export const CookieService = {
   setAccessToken: (token: IToken) => {
