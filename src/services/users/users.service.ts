@@ -34,7 +34,7 @@ export const UserService = {
     return requestsAuth.postFile(`users/profile-picture`, formData)
   },
   getProfilePic: (userId: string): string => {
-    return `${APIURL}/users/${userId}/profile-picture`
+    return `${APIURL}users/${userId}/profile-picture`
   },
   getUserBrief: (userId: string): Promise<IUserBrief> => {
     return requests.get(`users/${userId}`)

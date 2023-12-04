@@ -24,8 +24,6 @@ const instance = ky.extend({
           const error = errorResponse.error ?? 'Error'
           const statusCode = errorResponse.statusCode || 500
 
-          console.log(message)
-
           throw new HTTPError(message, error, statusCode)
         }
         return response
