@@ -66,7 +66,7 @@ export const Homepage = () => {
   }, [newIngredient, t, toast])
 
   return (
-    <div className="flex flex-col h-full justify-center w-2/3 mx-auto py-[100px]">
+    <div className="flex flex-col h-full justify-center px-8 sm:w-2/3 sm:px-0 mx-auto py-[100px]">
       <h1 className="text-center text-4xl mb-10">Hungries</h1>
 
       <MultiSelect
