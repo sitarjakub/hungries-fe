@@ -5,6 +5,7 @@ import { BadgeCheck } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { cx } from 'class-variance-authority'
 import { useNavigate } from 'react-router-dom'
+import defaultAvatar from '@/assets/avatar.svg'
 
 export const ProfilePicture = ({
   userId,
@@ -38,7 +39,7 @@ export const ProfilePicture = ({
           backgroundImage: `url(${
             user && user.profilePic !== undefined
               ? UserService.getProfilePic(user._id)
-              : '/src/assets/avatar.svg'
+              : defaultAvatar
           })`,
         }}
       />
