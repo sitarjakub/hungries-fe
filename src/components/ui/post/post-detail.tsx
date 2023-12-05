@@ -60,21 +60,21 @@ export const PostDetail = ({
   }, [focusedComments])
 
   return (
-    <DialogContent className="w-2/3 h-[80vh] bg-transparent rounded-lg noCloseButton">
+    <DialogContent className="w-11/12 h-[80vh] bg-transparent rounded-lg lg:w-2/3 noCloseButton overflow-y-auto no-scrollbar">
       {post !== undefined ? (
-        <div className="flex max-h-[80vh]">
+        <div className="flex flex-col lg:flex-row max-h-[80vh]">
           {post.picture !== undefined ? (
             <div
-              className="w-2/5 h-full bg-cover bg-center rounded-l-lg"
+              className="w-full lg:w-2/5 min-h-[200px] h-full bg-cover bg-center rounded-t-lg lg:rounded-l-lg"
               style={{
                 backgroundImage: `url(${PostService.getPostPicture(post._id)})`,
               }}
             ></div>
           ) : (
-            <Skeleton className="w-2/5 h-full rounded-md" />
+            <Skeleton className="w-full lg:w-2/5 h-full rounded-md" />
           )}
-          <div className="w-3/5 px-5 min-h-full bg-white overflow-y-auto no-scrollbar">
-            <div className="relative flex flex-col justify-center min-h-[80vh] pt-4 pb-16">
+          <div className="w-full lg:w-3/5 lg:min-h-full px-4 bg-white lg:overflow-y-auto no-scrollbar">
+            <div className="relative flex flex-col justify-center lg:min-h-[80vh] pt-4 pb-16">
               <div className="flex justify-between items-center mb-16">
                 <div className="flex items-center gap-2">
                   {tags.map((tag) => {
