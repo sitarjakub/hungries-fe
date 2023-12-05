@@ -35,10 +35,10 @@ export const Post = ({
   }, [post._id])
 
   return (
-    <div className="flex w-full gap-3 min-h-[200px] shadow-xl rounded-md">
+    <div className="flex flex-col md:flex-row w-full gap-3 min-h-[200px] shadow-xl rounded-md">
       {post.picture !== undefined ? (
         <div
-          className="w-2/5 bg-cover bg-center rounded-l-md cursor-pointer"
+          className="md:w-2/5 md:h-full h-64 bg-cover bg-center rounded-t-md md:rounded-l-md cursor-pointer"
           style={{
             backgroundImage: `url(${PostService.getPostPicture(post._id)})`,
           }}
@@ -46,39 +46,12 @@ export const Post = ({
         ></div>
       ) : (
         <Skeleton
-          className="w-2/5 h-full rounded-md cursor-pointer"
+          className="md:w-2/5 md:h-full h-64 rounded-md cursor-pointer"
           onClick={openPost}
         />
       )}
-
-      <div className="w-3/5 relative">
-        <div className="absolute top-3 left-0 right-3 flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            {tags.map((tag, index) => {
-              return index < 3 ? <Tag key={tag._id} tag={tag} /> : undefined
-            })}
-          </div>
-
-          <PostActions
-            post={post}
-            commentsAction={setFocusedComments}
-            containerClass="flex-row-reverse"
-            fetchPosts={fetchPosts}
-          />
-        </div>
-
-        <div className="h-full flex flex-col gap-3 justify-center">
-          <h4>{post.name}</h4>
-          {post.description && (
-            <p
-              className="block max-h-14 overflow-y-hidden text-sm"
-              dangerouslySetInnerHTML={{
-                __html: post.description,
-              }}
-            ></p>
-          )}
-        </div>
-        <div className="flex absolute bottom-3 right-3 gap-2">
+      <div className="flex flex-col md:w-3/5 min-h-[150px] px-3 relative">
+        <div className="flex gap-2 ml-auto">
           {post.ingredients.map((ingredient, i) => {
             return i < 5 ? (
               <p
@@ -93,6 +66,33 @@ export const Post = ({
           {post.ingredients.length >= 5 && (
             <p className="text-xs text-text-secondary">...</p>
           )}
+        </div>
+
+        <div className="flex flex-col gap-3 justify-center">
+          <h4>{post.name}</h4>
+          {post.description && (
+            <p
+              className="block max-h-14 overflow-y-hidden text-sm"
+              dangerouslySetInnerHTML={{
+                __html: post.description,
+              }}
+            ></p>
+          )}
+        </div>
+
+        <div className="mt-auto mb-6 md:mb-3 flex justify-between items-center">
+          <div className="flex items-center gap-2">
+            {tags.map((tag, index) => {
+              return index < 3 ? <Tag key={tag._id} tag={tag} /> : undefined
+            })}
+          </div>
+
+          <PostActions
+            post={post}
+            commentsAction={setFocusedComments}
+            containerClass="flex-row-reverse"
+            fetchPosts={fetchPosts}
+          />
         </div>
       </div>
     </div>

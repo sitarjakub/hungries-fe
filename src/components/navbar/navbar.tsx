@@ -39,7 +39,7 @@ export const Navbar = () => {
   }
 
   return (
-    <div className="fixed top-0 w-full px-8 py-2 bg-white justify-end sm:right-8 flex gap-7 sm:gap-10 sm:w-auto sm:justify-end">
+    <div className="fixed top-0 w-full px-8 py-2 bg-white justify-end sm:right-8 flex gap-0 sm:gap-10 sm:w-auto sm:justify-end">
       <NavbarLink path="/" title={t('components.navbar.home')} />
       <NavbarLink path="/explore" title={t('components.navbar.explore')} />
       {currentUser._id !== undefined ? (
