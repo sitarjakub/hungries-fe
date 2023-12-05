@@ -61,7 +61,7 @@ export const MyProfile = () => {
   return currentUser._id === undefined ? (
     <Navigate to={'/'} />
   ) : (
-    <div className="flex flex-col h-full justify-center w-2/3 mx-auto py-[100px]">
+    <div className="flex flex-col h-full justify-center px-8 sm:w-2/3 sm:px-0 mx-auto py-[100px]">
       {userData === undefined ? (
         <p>Loading...</p>
       ) : (

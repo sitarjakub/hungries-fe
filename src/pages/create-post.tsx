@@ -222,7 +222,7 @@ export const CreatePost = () => {
   }, [newIngredient, newTag, t, toast])
 
   return (
-    <div className="flex flex-col h-full justify-center w-2/3 mx-auto">
+    <div className="flex flex-col h-full justify-center px-8 sm:w-2/3 sm:px-0 mx-auto">
       <h1 className="font-serif text-center text-4xl mb-10">
         {t('pages.createPost.createPost')}
       </h1>

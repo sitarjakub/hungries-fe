@@ -55,7 +55,7 @@ export const Profile = () => {
   return userId === undefined ? (
     <Navigate to={'/'} />
   ) : (
-    <div className="flex flex-col h-full justify-center w-2/3 mx-auto py-[100px]">
+    <div className="flex flex-col h-full justify-center px-8 sm:w-2/3 sm:px-0 mx-auto py-[100px]">
       {user !== undefined ? (
         <div className="flex items-center gap-16 mb-10">
           <ProfilePicture userId={user._id} size="large" />

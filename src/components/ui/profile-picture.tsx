@@ -28,7 +28,10 @@ export const ProfilePicture = ({
 
   return (
     <div
-      className={cx('relative', size === 'large' ? 'h-32 w-32' : 'h-8 w-8')}
+      className={cx(
+        'relative',
+        size === 'large' ? 'h-24 w-24 sm:h-32 sm:w-32' : 'h-8 w-8'
+      )}
       onClick={() => {
         isLink && user?._id !== undefined && navigate(`/profile/${user._id}`)
       }}
