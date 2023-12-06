@@ -56,4 +56,7 @@ export const PostService = {
   getPostsTags: (postId: string): Promise<ITag[]> => {
     return requests.get(`posts/${postId}/tags`)
   },
+  updatePost: (postId: string, data: IPostData): Promise<IPost> => {
+    return requestsAuth.put(`posts/${postId}`, data)
+  },
 }

@@ -16,9 +16,13 @@ import {
   UnderlineIcon,
 } from 'lucide-react'
 
-export const HtmlEditor = ({ onChange, ...props }: HTMLEditorProps) => {
+export const HtmlEditor = ({
+  defaultEditorState,
+  onChange,
+  ...props
+}: HTMLEditorProps) => {
   const [editorState, setEditorState] = useState<EditorState>(
-    EditorState.createEmpty()
+    defaultEditorState ?? EditorState.createEmpty()
   )
   const handleChange = (state: EditorState) => {
     setEditorState(state)

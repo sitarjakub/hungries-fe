@@ -7,6 +7,7 @@ import { Dialog } from '@/components/ui/dialog'
 import { PostDetail } from '@/components/ui/post/post-detail.tsx'
 import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service'
+import { PostEdit } from '@/components/ui/post/post-edit.tsx'
 
 export const PostList = ({
   ingredients,
@@ -16,9 +17,12 @@ export const PostList = ({
   author?: string
 }) => {
   const [posts, setPosts] = useState<IPost[]>([])
+  const { t } = useTranslation()
+
   const [openedPost, setOpenedPost] = useState<IPost>()
   const [focusedComments, setFocusedComments] = useState<boolean>(false)
-  const { t } = useTranslation()
+
+  const [openedEditPost, setOpenedEditPost] = useState<IPost>()
 
   const fetchPosts = () => {
     PostService.getPosts({ ingredients, author })
@@ -40,6 +44,12 @@ export const PostList = ({
     }
   }
 
+  const handleOpenEditChange = (open: boolean) => {
+    if (!open) {
+      setOpenedEditPost(undefined)
+    }
+  }
+
   useEffect(() => {
     fetchPosts()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -54,6 +64,10 @@ export const PostList = ({
                 post={post}
                 openPost={() => {
                   setOpenedPost(post)
+                }}
+                openEditPost={() => {
+                  setOpenedPost(undefined)
+                  setOpenedEditPost(post)
                 }}
                 setFocusedComments={() => {
                   setOpenedPost(post)
@@ -73,6 +87,23 @@ export const PostList = ({
             fetchPosts={fetchPosts}
             focusedComments={focusedComments}
             setFocusedComments={setFocusedComments}
+            openEditPost={() => {
+              setOpenedEditPost(openedPost)
+              setOpenedPost(undefined)
+            }}
+          />
+        )}
+      </Dialog>
+
+      <Dialog
+        open={openedEditPost !== undefined}
+        onOpenChange={handleOpenEditChange}
+      >
+        {openedEditPost !== undefined && (
+          <PostEdit
+            post={openedEditPost}
+            fetchPosts={fetchPosts}
+            onClose={() => setOpenedEditPost(undefined)}
           />
         )}
       </Dialog>

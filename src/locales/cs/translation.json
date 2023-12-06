@@ -31,6 +31,14 @@
             "comments": "Komentáře",
             "writeComment": "Napište komentář"
         },
+        "postEdit": {
+            "submit": "Uložit změny",
+            "success": "Změny uloženy",
+            "errors": {
+                "tagsNotFound": "Štítky nebyly nalezeny",
+                "update": "Aktualizace se nezdařila"
+            }
+        },
         "commentsList": {
             "noComments": "Žádné komentáře",
             "commentLikeFailed": "Like nebyl uložen",

@@ -10,11 +10,13 @@ import { Tag } from '@/components/ui/tag.tsx'
 export const Post = ({
   post,
   openPost,
+  openEditPost,
   fetchPosts,
   setFocusedComments,
 }: {
   post: IPost
   openPost: () => void
+  openEditPost: () => void
   fetchPosts: () => void
   setFocusedComments: () => void
 }) => {
@@ -89,6 +91,7 @@ export const Post = ({
 
           <PostActions
             post={post}
+            openEditPost={openEditPost}
             commentsAction={setFocusedComments}
             containerClass="flex-row-reverse"
             fetchPosts={fetchPosts}

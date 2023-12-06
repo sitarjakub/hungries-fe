@@ -31,6 +31,14 @@
             "comments": "Comments",
             "writeComment": "Write a comment"
         },
+        "postEdit": {
+            "submit": "Submit",
+            "success": "Post updated",
+            "errors": {
+                "tagsNotFound": "Tags not found",
+                "update": "Post update failed"
+            }
+        },
         "commentsList": {
             "noComments": "No comments",
             "commentLikeFailed": "Liking comment failed",

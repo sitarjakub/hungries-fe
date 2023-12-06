@@ -10,17 +10,21 @@ import { PostService } from '@/services/posts/post.service.ts'
 import { toast } from '@/components/ui/use-toast.ts'
 import { ITag } from '@/services/tags/tags.interface.ts'
 import { Tag } from '@/components/ui/tag.tsx'
+import { cn } from '@/lib/utils.ts'
+import { Image } from 'lucide-react'
 
 export const PostDetail = ({
   post,
   fetchPosts,
   focusedComments,
   setFocusedComments,
+  openEditPost,
 }: {
   post: IPost
   fetchPosts: () => void
   focusedComments: boolean
   setFocusedComments: Dispatch<SetStateAction<boolean>>
+  openEditPost: () => void
 }) => {
   const { t } = useTranslation()
 
@@ -63,16 +67,22 @@ export const PostDetail = ({
     <DialogContent className="w-11/12 h-[80vh] bg-transparent rounded-lg lg:w-2/3 noCloseButton overflow-y-auto no-scrollbar">
       {post !== undefined ? (
         <div className="flex flex-col lg:flex-row max-h-[80vh]">
-          {post.picture !== undefined ? (
-            <div
-              className="w-full lg:w-2/5 min-h-[200px] h-full bg-cover bg-center rounded-t-lg lg:rounded-l-lg"
-              style={{
+          <div
+            className={cn(
+              'w-full lg:w-2/5 min-h-[200px] h-full bg-cover bg-center rounded-t-lg lg:rounded-l-lg',
+              post.picture === undefined &&
+                'bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center'
+            )}
+            style={{
+              ...(post.picture !== undefined && {
                 backgroundImage: `url(${PostService.getPostPicture(post._id)})`,
-              }}
-            ></div>
-          ) : (
-            <Skeleton className="w-full lg:w-2/5 h-full rounded-md" />
-          )}
+              }),
+            }}
+          >
+            {post.picture === undefined && (
+              <Image className={'stroke-gray-200 h-24 w-24'} />
+            )}
+          </div>
           <div className="w-full lg:w-3/5 lg:min-h-full px-4 bg-white lg:overflow-y-auto no-scrollbar">
             <div className="relative flex flex-col justify-center lg:min-h-[80vh] pt-4 pb-16">
               <div className="flex justify-between items-center mb-16">
@@ -87,6 +97,7 @@ export const PostDetail = ({
                   commentsAction={() => setFocusedComments(true)}
                   containerClass="ml-auto"
                   fetchPosts={fetchPosts}
+                  openEditPost={openEditPost}
                 />
               </div>
 

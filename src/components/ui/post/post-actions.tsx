@@ -1,4 +1,4 @@
-import { Heart, MessageCircle, Trash2 } from 'lucide-react'
+import { Heart, MessageCircle, Pencil, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button/button'
 import { IPost } from '@/services/posts/posts.interface'
 import { useState } from 'react'
@@ -13,11 +13,13 @@ export const PostActions = ({
   commentsAction,
   containerClass,
   fetchPosts,
+  openEditPost,
 }: {
   post: IPost
   commentsAction: () => void
   containerClass?: string
   fetchPosts: () => void
+  openEditPost: () => void
 }) => {
   const currentUser = useAppSelector((state) => state.user)
   const { t } = useTranslation()
@@ -77,9 +79,15 @@ export const PostActions = ({
       </Button>
 
       {currentUser._id !== undefined && post.author === currentUser._id && (
-        <Button size={'icon'} onClick={deletePost}>
-          <Trash2 size={'1rem'} className="stroke-gray-400" />
-        </Button>
+        <>
+          <Button size={'icon'} onClick={openEditPost}>
+            <Pencil size={'1rem'} className="stroke-gray-400" />
+          </Button>
+
+          <Button size={'icon'} onClick={deletePost}>
+            <Trash2 size={'1rem'} className="stroke-gray-400" />
+          </Button>
+        </>
       )}
     </div>
   )
