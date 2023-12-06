@@ -32,11 +32,15 @@
             "writeComment": "Write a comment"
         },
         "postEdit": {
-            "submit": "Submit",
+            "name": "Name",
+            "ingredients": "Ingredients",
+            "tags": "Tags",
+            "submit": "Save",
             "success": "Post updated",
             "errors": {
                 "tagsNotFound": "Tags not found",
-                "update": "Post update failed"
+                "update": "Post update failed",
+                "multipleFiles": "Multiple files not allowed"
             }
         },
         "commentsList": {

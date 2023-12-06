@@ -4,7 +4,7 @@ import { Skeleton } from '@/components/ui/skeleton.tsx'
 import { DialogContent } from '@/components/ui/dialog.tsx'
 import { cn } from '@/lib/utils.ts'
 import { Image } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { ChangeEvent, useEffect, useRef, useState } from 'react'
 import {
   MultiSelect,
   MultiSelectItem,
@@ -38,6 +38,31 @@ export const PostEdit = ({
 
   const [newTag, setNewTag] = useState<string>('')
   const [multiselectTags, setMultiselectTags] = useState<MultiSelectItem[]>([])
+
+  const uploadPicInput = useRef<HTMLInputElement>(null)
+  const [pictureTimeStamp, setPictureTimestamp] = useState<number>(Date.now())
+
+  const handleUploadPic = (e: ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files !== null && e.target.files.length > 1)
+      return toast({
+        title: t('components.postEdit.errors.multipleFiles'),
+        variant: 'error',
+      })
+
+    if (e.target.files !== null && e.target.files.length === 1) {
+      PostService.uploadPostPicture(post._id, e.target.files[0])
+        .then(() => {
+          setPictureTimestamp(Date.now())
+        })
+        .catch((err) => {
+          toast({
+            description:
+              err.message ?? t('pages.createPost.messages.imageUploadError'),
+            variant: 'warning',
+          })
+        })
+    }
+  }
 
   const handleSubmit = () => {
     PostService.updatePost(post._id, {
@@ -87,26 +112,39 @@ export const PostEdit = ({
     <DialogContent className="w-11/12 h-[80vh] bg-transparent rounded-lg lg:w-2/3 noCloseButton overflow-y-auto no-scrollbar">
       {post !== undefined ? (
         <div className="flex flex-col lg:flex-row max-h-[80vh]">
+          <Input
+            type={'file'}
+            multiple={false}
+            ref={uploadPicInput}
+            onChange={handleUploadPic}
+            className={'hidden'}
+          />
           <div
             className={cn(
-              'flex items-center justify-center group w-full lg:w-2/5 min-h-[200px] h-full bg-cover bg-center rounded-t-lg lg:rounded-l-lg cursor-pointer',
-              post.picture === undefined &&
-                'bg-gradient-to-br from-gray-50 to-gray-100 hover:from-gray-100 hover:to-gray-200 transition-all duration-500'
+              'flex items-center justify-center group w-full lg:w-2/5 min-h-[300px] h-full bg-cover bg-center rounded-t-lg lg:rounded-l-lg lg:rounded-t-none cursor-pointer transition-all duration-500',
+              post.picture === undefined
+                ? 'bg-gradient-to-br from-gray-50 to-gray-100 hover:from-gray-100 hover:to-gray-200'
+                : 'hover:brightness-50'
             )}
             style={{
               ...(post.picture !== undefined && {
-                backgroundImage: `url(${PostService.getPostPicture(post._id)})`,
+                backgroundImage: `url(${PostService.getPostPicture(
+                  post._id,
+                  pictureTimeStamp
+                )})`,
               }),
             }}
+            onClick={() => uploadPicInput.current?.click()}
           >
             <Image
               className={
-                'h-24 w-24 stroke-gray-400 opacity-50 group-hover:opacity-100 transition-all duration-500'
+                'h-24 w-24 stroke-white opacity-0 group-hover:opacity-100 transition-all duration-500'
               }
             />
           </div>
           <div className="w-full lg:w-3/5 lg:min-h-full px-4 bg-white lg:overflow-y-auto no-scrollbar">
             <div className="relative flex flex-col justify-center lg:min-h-[80vh] pt-4 pb-16">
+              <label className={'mt-6'}>{t('components.postEdit.name')}</label>
               <Input value={name} onChange={(e) => setName(e.target.value)} />
 
               <HtmlEditor
@@ -114,8 +152,12 @@ export const PostEdit = ({
                   stateFromHTML(description)
                 )}
                 onChange={setDescription}
+                className={'mt-6'}
               />
 
+              <label className={'mt-6'}>
+                {t('components.postEdit.ingredients')}
+              </label>
               <MultiSelect
                 items={multiselectIngredients}
                 onSelectChange={setMultiselectIngredients}
@@ -123,6 +165,7 @@ export const PostEdit = ({
                 onChange={(e) => setNewIngredient(e.target.value)}
               />
 
+              <label className={'mt-6'}>{t('components.postEdit.tags')}</label>
               <MultiSelect
                 items={multiselectTags}
                 onSelectChange={setMultiselectTags}
@@ -130,7 +173,11 @@ export const PostEdit = ({
                 onChange={(e) => setNewTag(e.target.value)}
               />
 
-              <Button variant={'submit'} onClick={handleSubmit}>
+              <Button
+                variant={'submit'}
+                onClick={handleSubmit}
+                className={'mt-6'}
+              >
                 {t('components.postEdit.submit')}
               </Button>
             </div>

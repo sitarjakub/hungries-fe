@@ -15,10 +15,12 @@ import {
   List,
   UnderlineIcon,
 } from 'lucide-react'
+import { cn } from '@/lib/utils.ts'
 
 export const HtmlEditor = ({
   defaultEditorState,
   onChange,
+  className,
   ...props
 }: HTMLEditorProps) => {
   const [editorState, setEditorState] = useState<EditorState>(
@@ -89,7 +91,12 @@ export const HtmlEditor = ({
   ]
 
   return (
-    <div className={'flex flex-col border-2 rounded-xl border-gray-100'}>
+    <div
+      className={cn(
+        'flex flex-col border-2 rounded-xl border-gray-100',
+        className
+      )}
+    >
       <Toolbar buttons={buttons} />
       <Editor editorState={editorState} onChange={handleChange} {...props} />
     </div>

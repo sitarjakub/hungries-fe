@@ -4,4 +4,5 @@ export interface HTMLEditorProps
   extends Omit<EditorProps, 'onChange' | 'editorState'> {
   defaultEditorState?: EditorState
   onChange?: (currentValue: string) => void
+  className?: string
 }

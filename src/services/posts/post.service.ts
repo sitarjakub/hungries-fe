@@ -24,8 +24,10 @@ export const PostService = {
       }${data.author ? `author=${data.author}&` : ''}`
     )
   },
-  getPostPicture: (postId: string): string => {
-    return `${APIURL}posts/${postId}/picture`
+  getPostPicture: (postId: string, timeStamp?: number): string => {
+    return `${APIURL}posts/${postId}/picture${
+      timeStamp !== undefined ? `?timestamp=${timeStamp}` : ''
+    }`
   },
   uploadPostPicture: (postId: string, picture: File) => {
     const formData = new FormData()

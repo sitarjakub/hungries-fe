@@ -32,11 +32,15 @@
             "writeComment": "Napište komentář"
         },
         "postEdit": {
-            "submit": "Uložit změny",
+            "name": "Název",
+            "ingredients": "Ingredience",
+            "tags": "Štítky",
+            "submit": "Uložit",
             "success": "Změny uloženy",
             "errors": {
                 "tagsNotFound": "Štítky nebyly nalezeny",
-                "update": "Aktualizace se nezdařila"
+                "update": "Aktualizace se nezdařila",
+                "multipleFiles": "Více souborů není dovoleno"
             }
         },
         "commentsList": {
