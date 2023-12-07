@@ -65,9 +65,6 @@ export const PostList = ({
                 openPost={() => {
                   setOpenedPostURL(post._id)
                 }}
-                openEditPost={() => {
-                  removeOpenedPostURL()
-                }}
                 setFocusedComments={() => {
                   setFocusedComments(true)
                 }}
