@@ -13,6 +13,7 @@ import { Tag } from '@/components/ui/tag.tsx'
 import { cn } from '@/lib/utils.ts'
 import { Image } from 'lucide-react'
 import { useOpenedPostUrl } from '@/hooks/use-opened-post-url.ts'
+import { ProfilePicture } from '@/components/ui/profile-picture.tsx'
 
 export const PostDetail = ({
   fetchPosts,
@@ -56,9 +57,17 @@ export const PostDetail = ({
             })
           })
 
-        PostService.getPostComments(res._id).then((res) => {
-          setComments(res)
-        })
+        PostService.getPostComments(res._id)
+          .then((res) => {
+            setComments(res)
+          })
+          .catch((err) => {
+            toast({
+              title: err.title,
+              description: err.message,
+              variant: 'error',
+            })
+          })
       })
       .catch((err) => {
         toast({
@@ -101,11 +110,11 @@ export const PostDetail = ({
           <div className="w-full lg:w-3/5 lg:min-h-full px-4 bg-white lg:overflow-y-auto no-scrollbar">
             <div className="relative flex flex-col justify-center lg:min-h-[80vh] pt-4 pb-16">
               <div className="flex justify-between items-center mb-16">
-                <div className="flex items-center gap-2">
-                  {tags.map((tag) => {
-                    return <Tag key={tag._id} tag={tag} />
-                  })}
-                </div>
+                <ProfilePicture
+                  userId={post.author}
+                  isLink={true}
+                  withDisplayName={true}
+                />
 
                 <PostActions
                   post={post}
@@ -123,6 +132,14 @@ export const PostDetail = ({
                     return <li key={ingredient}>{ingredient}</li>
                   })}
                 </ul>
+              )}
+
+              {tags.length > 0 && (
+                <div className="flex items-center justify-end gap-4 mb-4">
+                  {tags.map((tag) => {
+                    return <Tag key={tag._id} tag={tag} />
+                  })}
+                </div>
               )}
 
               {post.description && (

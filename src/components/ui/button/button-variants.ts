@@ -9,7 +9,7 @@ export const buttonVariants = cva(
         submit:
           'bg-primary text-primary-foreground hover:bg-primary/90 font-sans',
         primary: 'bg-gray-100 text-black hover:bg-gray-200',
-        link: 'underline-offset-4 hover:underline hover:text-primary transition-colors duration-300',
+        link: 'underline-offset-4 hover:underline hover:text-primary',
       },
       size: {
         default: 'h-10 px-4 py-2',
