@@ -8,6 +8,8 @@ import { PostDetail } from '@/components/ui/post/post-detail.tsx'
 import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service'
 import { PostEdit } from '@/components/ui/post/post-edit.tsx'
+import { useOpenedPostUrl } from '@/hooks/use-opened-post-url.ts'
+import { useEditingPostUrl } from '@/hooks/use-editing-post-url.ts'
 
 export const PostList = ({
   ingredients,
@@ -19,10 +21,10 @@ export const PostList = ({
   const [posts, setPosts] = useState<IPost[]>([])
   const { t } = useTranslation()
 
-  const [openedPost, setOpenedPost] = useState<IPost>()
+  const { openedPostId, setOpenedPostURL, removeOpenedPostURL } =
+    useOpenedPostUrl()
+  const { editingPostId, removeEditingPostURL } = useEditingPostUrl()
   const [focusedComments, setFocusedComments] = useState<boolean>(false)
-
-  const [openedEditPost, setOpenedEditPost] = useState<IPost>()
 
   const fetchPosts = () => {
     PostService.getPosts({ ingredients, author })
@@ -39,15 +41,13 @@ export const PostList = ({
 
   const handleOpenChange = (open: boolean) => {
     if (!open) {
-      setOpenedPost(undefined)
+      removeOpenedPostURL()
       setFocusedComments(false)
     }
   }
 
   const handleOpenEditChange = (open: boolean) => {
-    if (!open) {
-      setOpenedEditPost(undefined)
-    }
+    if (!open) removeEditingPostURL()
   }
 
   useEffect(() => {
@@ -63,14 +63,12 @@ export const PostList = ({
               <Post
                 post={post}
                 openPost={() => {
-                  setOpenedPost(post)
+                  setOpenedPostURL(post._id)
                 }}
                 openEditPost={() => {
-                  setOpenedPost(undefined)
-                  setOpenedEditPost(post)
+                  removeOpenedPostURL()
                 }}
                 setFocusedComments={() => {
-                  setOpenedPost(post)
                   setFocusedComments(true)
                 }}
                 fetchPosts={fetchPosts}
@@ -80,32 +78,19 @@ export const PostList = ({
           })
         : [...Array(3)].map((_, i) => <SkeletonPost key={i} />)}
 
-      <Dialog open={openedPost !== undefined} onOpenChange={handleOpenChange}>
-        {openedPost !== undefined && (
-          <PostDetail
-            post={openedPost}
-            fetchPosts={fetchPosts}
-            focusedComments={focusedComments}
-            setFocusedComments={setFocusedComments}
-            openEditPost={() => {
-              setOpenedEditPost(openedPost)
-              setOpenedPost(undefined)
-            }}
-          />
-        )}
+      <Dialog open={openedPostId !== undefined} onOpenChange={handleOpenChange}>
+        <PostDetail
+          fetchPosts={fetchPosts}
+          focusedComments={focusedComments}
+          setFocusedComments={setFocusedComments}
+        />
       </Dialog>
 
       <Dialog
-        open={openedEditPost !== undefined}
+        open={editingPostId !== undefined}
         onOpenChange={handleOpenEditChange}
       >
-        {openedEditPost !== undefined && (
-          <PostEdit
-            post={openedEditPost}
-            fetchPosts={fetchPosts}
-            onClose={() => setOpenedEditPost(undefined)}
-          />
-        )}
+        <PostEdit fetchPosts={fetchPosts} />
       </Dialog>
     </div>
   )

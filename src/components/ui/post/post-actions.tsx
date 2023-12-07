@@ -7,25 +7,25 @@ import { cn } from '@/lib/utils'
 import { useTranslation } from 'react-i18next'
 import { useAppSelector } from '@/redux/store.ts'
 import { PostService } from '@/services/posts/post.service.ts'
+import { useEditingPostUrl } from '@/hooks/use-editing-post-url.ts'
 
 export const PostActions = ({
   post,
   commentsAction,
   containerClass,
   fetchPosts,
-  openEditPost,
 }: {
   post: IPost
   commentsAction: () => void
   containerClass?: string
   fetchPosts: () => void
-  openEditPost: () => void
 }) => {
   const currentUser = useAppSelector((state) => state.user)
   const { t } = useTranslation()
   const [liked, setLiked] = useState<boolean>(
     currentUser._id !== undefined && post.likes.includes(currentUser._id)
   )
+  const { setEditingPostURL } = useEditingPostUrl()
 
   const likePost = () => {
     if (currentUser._id === undefined)
@@ -80,7 +80,7 @@ export const PostActions = ({
 
       {currentUser._id !== undefined && post.author === currentUser._id && (
         <>
-          <Button size={'icon'} onClick={openEditPost}>
+          <Button size={'icon'} onClick={() => setEditingPostURL(post._id)}>
             <Pencil size={'1rem'} className="stroke-gray-400" />
           </Button>
 

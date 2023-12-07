@@ -16,25 +16,20 @@ import { toast } from '@/components/ui/use-toast.ts'
 import { useTranslation } from 'react-i18next'
 import { stateFromHTML } from 'draft-js-import-html'
 import { Button } from '@/components/ui/button/button.tsx'
+import { useEditingPostUrl } from '@/hooks/use-editing-post-url.ts'
 
-export const PostEdit = ({
-  post,
-  fetchPosts,
-  onClose,
-}: {
-  post: IPost
-  fetchPosts: () => void
-  onClose: () => void
-}) => {
+export const PostEdit = ({ fetchPosts }: { fetchPosts: () => void }) => {
   const { t } = useTranslation()
+  const { editingPostId, removeEditingPostURL } = useEditingPostUrl()
+  const [post, setPost] = useState<IPost>()
 
-  const [name, setName] = useState<string>(post.name)
-  const [description, setDescription] = useState<string>(post.description ?? '')
+  const [name, setName] = useState<string>('')
+  const [description, setDescription] = useState<string>('')
 
   const [newIngredient, setNewIngredient] = useState<string>('')
   const [multiselectIngredients, setMultiselectIngredients] = useState<
     MultiSelectItem[]
-  >(post.ingredients.map((i) => ({ value: i, label: i, selected: true })))
+  >([])
 
   const [newTag, setNewTag] = useState<string>('')
   const [multiselectTags, setMultiselectTags] = useState<MultiSelectItem[]>([])
@@ -43,6 +38,7 @@ export const PostEdit = ({
   const [pictureTimeStamp, setPictureTimestamp] = useState<number>(Date.now())
 
   const handleUploadPic = (e: ChangeEvent<HTMLInputElement>) => {
+    if (post === undefined) return
     if (e.target.files !== null && e.target.files.length > 1)
       return toast({
         title: t('components.postEdit.errors.multipleFiles'),
@@ -65,6 +61,7 @@ export const PostEdit = ({
   }
 
   const handleSubmit = () => {
+    if (post === undefined) return
     PostService.updatePost(post._id, {
       name,
       description,
@@ -88,25 +85,45 @@ export const PostEdit = ({
       })
 
     fetchPosts()
-    onClose()
+    removeEditingPostURL()
   }
 
   useEffect(() => {
-    PostService.getPostsTags(post._id)
+    if (editingPostId === undefined) return
+    PostService.getSinglePost(editingPostId)
       .then((res) => {
-        setMultiselectTags(
-          res.map((i) => ({ value: i._id, label: i.name, selected: true }))
+        setPost(res)
+        setMultiselectIngredients(
+          res.ingredients.map((i) => ({ value: i, label: i, selected: true }))
         )
+
+        PostService.getPostsTags(res._id)
+          .then((resTags) => {
+            setMultiselectTags(
+              resTags.map((i) => ({
+                value: i._id,
+                label: i.name,
+                selected: true,
+              }))
+            )
+          })
+          .catch((err) => {
+            toast({
+              title: t('components.taskEdit.errors.tagsNotFound'),
+              description: err.message,
+              variant: 'error',
+            })
+          })
       })
       .catch((err) => {
         toast({
-          title: t('components.taskEdit.errors.tagsNotFound'),
-          description: err.message,
+          title: err.title,
+          description: err.description,
           variant: 'error',
         })
       })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [post._id])
+  }, [editingPostId])
 
   return (
     <DialogContent className="w-11/12 h-[80vh] bg-transparent rounded-lg lg:w-2/3 noCloseButton overflow-y-auto no-scrollbar">

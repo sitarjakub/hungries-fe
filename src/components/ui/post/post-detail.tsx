@@ -12,21 +12,21 @@ import { ITag } from '@/services/tags/tags.interface.ts'
 import { Tag } from '@/components/ui/tag.tsx'
 import { cn } from '@/lib/utils.ts'
 import { Image } from 'lucide-react'
+import { useOpenedPostUrl } from '@/hooks/use-opened-post-url.ts'
 
 export const PostDetail = ({
-  post,
   fetchPosts,
   focusedComments,
   setFocusedComments,
-  openEditPost,
 }: {
-  post: IPost
   fetchPosts: () => void
   focusedComments: boolean
   setFocusedComments: Dispatch<SetStateAction<boolean>>
-  openEditPost: () => void
 }) => {
   const { t } = useTranslation()
+  const { openedPostId, removeOpenedPostURL } = useOpenedPostUrl()
+
+  const [post, setPost] = useState<IPost>()
 
   const [tags, setTags] = useState<ITag[]>([])
 
@@ -39,22 +39,37 @@ export const PostDetail = ({
   }
 
   useEffect(() => {
-    PostService.getPostsTags(post._id)
+    if (openedPostId === undefined) return
+    PostService.getSinglePost(openedPostId)
       .then((res) => {
-        setTags(res)
+        setPost(res)
+
+        PostService.getPostsTags(res._id)
+          .then((res) => {
+            setTags(res)
+          })
+          .catch((err) => {
+            toast({
+              title: err.title,
+              description: err.message,
+              variant: 'error',
+            })
+          })
+
+        PostService.getPostComments(res._id).then((res) => {
+          setComments(res)
+        })
       })
       .catch((err) => {
         toast({
           title: err.title,
-          description: err.message,
+          description: err.description,
           variant: 'error',
         })
+        removeOpenedPostURL()
       })
-
-    PostService.getPostComments(post._id).then((res) => {
-      setComments(res)
-    })
-  }, [post._id])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openedPostId])
 
   useEffect(() => {
     if (focusedComments) {
@@ -97,7 +112,6 @@ export const PostDetail = ({
                   commentsAction={() => setFocusedComments(true)}
                   containerClass="ml-auto"
                   fetchPosts={fetchPosts}
-                  openEditPost={openEditPost}
                 />
               </div>
 

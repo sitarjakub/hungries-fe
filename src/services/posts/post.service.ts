@@ -24,6 +24,9 @@ export const PostService = {
       }${data.author ? `author=${data.author}&` : ''}`
     )
   },
+  getSinglePost: (postId: string): Promise<IPost> => {
+    return requests.get(`posts/${postId}`)
+  },
   getPostPicture: (postId: string, timeStamp?: number): string => {
     return `${APIURL}posts/${postId}/picture${
       timeStamp !== undefined ? `?timestamp=${timeStamp}` : ''
