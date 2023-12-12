@@ -11,9 +11,10 @@ import { toast } from '@/components/ui/use-toast.ts'
 import { ITag } from '@/services/tags/tags.interface.ts'
 import { Tag } from '@/components/ui/tag.tsx'
 import { cn } from '@/lib/utils.ts'
-import { Image } from 'lucide-react'
+import { Image, X } from 'lucide-react'
 import { useOpenedPostUrl } from '@/hooks/use-opened-post-url.ts'
 import { ProfilePicture } from '@/components/ui/profile-picture.tsx'
+import { Button } from '@/components/ui/button/button.tsx'
 
 export const PostDetail = ({
   fetchPosts,
@@ -89,11 +90,18 @@ export const PostDetail = ({
 
   return (
     <DialogContent className="w-11/12 h-[80vh] bg-transparent rounded-lg lg:w-2/3 noCloseButton overflow-y-auto no-scrollbar">
+      <Button
+        size={'icon'}
+        className={'absolute top-2 right-2 z-10 lg:hidden'}
+        onClick={removeOpenedPostURL}
+      >
+        <X className={'stroke-white'} />
+      </Button>
       {post !== undefined ? (
         <div className="flex flex-col lg:flex-row max-h-[80vh]">
           <div
             className={cn(
-              'w-full lg:w-2/5 min-h-[200px] h-full bg-cover bg-center rounded-t-lg lg:rounded-l-lg',
+              'w-full lg:w-2/5 min-h-[200px] h-full bg-cover bg-center rounded-t-lg lg:rounded-l-lg brightness-75 lg:brightness-100',
               post.picture === undefined &&
                 'bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center'
             )}

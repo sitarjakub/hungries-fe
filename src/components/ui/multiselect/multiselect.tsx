@@ -1,9 +1,8 @@
 import { forwardRef, useState } from 'react'
 import { Input, InputProps } from '@/components/ui/input'
 import { X } from 'lucide-react'
-import { cn } from '@/lib/utils'
 import { useTranslation } from 'react-i18next'
-import { cx } from 'class-variance-authority'
+import { cn } from '@/lib/utils.ts'
 
 export interface MultiSelectItem {
   label: string
@@ -18,7 +17,7 @@ export interface MultiSelectProps extends InputProps {
 }
 
 export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
-  ({ items, className, onSelectChange, ...props }, ref) => {
+  ({ items, onSelectChange, ...props }, ref) => {
     const [inputFocused, setInputFocused] = useState<boolean>(false)
     const [menuHovered, setMenuHovered] = useState<boolean>(false)
     const menuOpen = inputFocused || menuHovered
@@ -37,36 +36,35 @@ export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(
     }
 
     return (
-      <div className="relative">
+      <div className="relative w-full">
         <Input
           ref={ref}
-          className={cn('', className)}
           onFocus={() => setInputFocused(true)}
           onBlur={() => setInputFocused(false)}
           {...props}
         />
 
         {items.some((i) => i.selected) && (
-          <div className="flex gap-3 overflow-x-scroll no-scrollbar">
+          <div className="flex gap-3 overflow-x-auto no-scrollbar whitespace-nowrap">
             {items
               .filter((i) => i.selected)
-              .map((item) => {
-                return (
-                  <div
-                    key={item.value}
-                    className={cx(
-                      'flex gap-1 items-center rounded-sm px-2 py-1 text-sm font-semibold text-gray-700 mt-3',
-                      item.color ? '' : 'bg-gray-200'
-                    )}
-                    style={item.color ? { backgroundColor: item.color } : {}}
-                  >
-                    <p>{item.label}</p>
-                    <span onClick={() => selectItem(item)}>
-                      <X className="h-4 cursor-pointer" />
-                    </span>
-                  </div>
-                )
-              })}
+              .map((item) => (
+                <div
+                  key={item.value}
+                  className={cn(
+                    'flex gap-1 flex-shrink-0 items-center rounded-sm px-2 py-1 text-sm font-semibold text-gray-700 mt-3 hover:brightness-90 transition-all',
+                    item.color === undefined
+                      ? 'bg-gray-200'
+                      : `bg-[${item.color}]`
+                  )}
+                  style={item.color ? { backgroundColor: item.color } : {}}
+                >
+                  <p>{item.label}</p>
+                  <span onClick={() => selectItem(item)}>
+                    <X className="h-4 cursor-pointer" />
+                  </span>
+                </div>
+              ))}
           </div>
         )}
 
