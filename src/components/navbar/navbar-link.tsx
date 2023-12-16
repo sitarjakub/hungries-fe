@@ -5,17 +5,33 @@ import { cn } from '@/lib/utils'
 interface NavbarLinkInterface {
   path: string
   title: string
+  closeSidebar?: () => void
+  className?: string
 }
 
-export const NavbarLink = ({ path, title }: NavbarLinkInterface) => {
+export const NavbarLink = ({
+  path,
+  title,
+  closeSidebar,
+  className,
+}: NavbarLinkInterface) => {
   const navigate = useNavigate()
   const location = useLocation()
+
+  const handleClick = () => {
+    navigate(path)
+    if (closeSidebar !== undefined) closeSidebar()
+  }
 
   return (
     <Button
       variant={'link'}
-      onClick={() => navigate(path)}
-      className={cn(path === location.pathname && 'text-primary underline')}
+      size={'auto'}
+      onClick={handleClick}
+      className={cn(
+        className,
+        path === location.pathname && 'text-primary underline'
+      )}
     >
       {title}
     </Button>

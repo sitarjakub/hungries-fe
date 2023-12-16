@@ -16,6 +16,7 @@ export const buttonVariants = cva(
         sm: 'h-9 rounded-md px-3',
         lg: 'h-11 rounded-md px-8',
         icon: 'h-auto w-auto rounded-full',
+        auto: 'h-auto w-auto',
       },
     },
     defaultVariants: {

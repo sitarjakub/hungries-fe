@@ -1,79 +1,53 @@
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import { useNavigate } from 'react-router-dom'
-import { useToast } from '@/components/ui/use-toast'
+import { Sidebar } from '@/components/navbar/sidebar/sidebar.tsx'
+import { Button } from '@/components/ui/button/button.tsx'
+import { Menu } from 'lucide-react'
+import { useState } from 'react'
+import { UserDropdown } from '@/components/navbar/user-dropdown.tsx'
+import { useAppSelector } from '@/redux/store.ts'
 import { NavbarLink } from '@/components/navbar/navbar-link.tsx'
-import { useAppDispatch, useAppSelector } from '@/redux/store'
-import { removeCurrentUser } from '@/redux/user/user-slice.ts'
 import { useTranslation } from 'react-i18next'
-import { CookieService } from '@/services/cookies/cookies.service'
-import { ProfilePicture } from '@/components/ui/profile-picture.tsx'
 
 export const Navbar = () => {
   const currentUser = useAppSelector((state) => state.user)
-  const dispatch = useAppDispatch()
-  const navigate = useNavigate()
-  const { toast } = useToast()
-  const { t, i18n } = useTranslation()
-
-  const handleLogout = () => {
-    CookieService.removeAllCookies()
-    dispatch(removeCurrentUser())
-    toast({
-      title: t('components.navbar.messages.logout'),
-    })
-    navigate('/login')
-  }
-
-  const switchLanguage = () => {
-    if (i18n.resolvedLanguage === 'en') {
-      i18n.changeLanguage('cs')
-    } else {
-      i18n.changeLanguage('en')
-    }
-  }
+  const [openSidebar, setOpenSidebar] = useState<boolean>(false)
+  const { t } = useTranslation()
 
   return (
-    <div className="fixed top-0 w-full z-50 px-8 py-2 bg-white justify-end sm:right-8 flex gap-0 sm:gap-10 sm:w-auto sm:justify-end">
-      <NavbarLink path="/" title={t('components.navbar.home')} />
-      <NavbarLink path="/explore" title={t('components.navbar.explore')} />
-      {currentUser._id !== undefined ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger>
-            <ProfilePicture userId={currentUser._id} />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-[160px]">
-            <DropdownMenuItem onClick={() => navigate('/profile')}>
-              {t('components.navbar.dropdown.profile')}
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => navigate('/create-post')}>
-              {t('components.navbar.dropdown.createPost')}
-            </DropdownMenuItem>
+    <>
+      <div className="fixed top-0 right-0 z-50 px-8 h-14 w-full lg:w-3/5">
+        <div className="flex h-full w-full mx-auto items-center justify-between md:hidden">
+          <Button size={'icon'} onClick={() => setOpenSidebar((prev) => !prev)}>
+            <Menu />
+          </Button>
 
-            <DropdownMenuItem onClick={switchLanguage}>
-              {t('components.navbar.dropdown.switchLanguage')}
-            </DropdownMenuItem>
+          <UserDropdown />
+        </div>
 
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={handleLogout}>
-              {t('components.navbar.dropdown.logout')}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ) : (
-        <>
-          <NavbarLink path="/login" title={t('components.navbar.login')} />
+        <div className="hidden md:flex justify-end items-center gap-8 h-full w-full">
           <NavbarLink
-            path="/register"
-            title={t('components.navbar.register')}
+            path="/"
+            title={t('components.navbar.home')}
+            className="hidden md:inline-block"
           />
-        </>
-      )}
-    </div>
+          <NavbarLink
+            path="/explore"
+            title={t('components.navbar.explore')}
+            className="hidden md:inline-block"
+          />
+          {currentUser._id === undefined ? (
+            <>
+              <NavbarLink path="/login" title={t('components.navbar.login')} />
+              <NavbarLink
+                path="/register"
+                title={t('components.navbar.register')}
+              />
+            </>
+          ) : (
+            <UserDropdown />
+          )}
+        </div>
+      </div>
+      <Sidebar open={openSidebar} setOpen={setOpenSidebar} />
+    </>
   )
 }
