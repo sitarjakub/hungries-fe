@@ -13,11 +13,13 @@ export const ProfilePicture = ({
   size,
   isLink,
   withDisplayName,
+  className,
 }: {
   userId?: string
   size?: 'small' | 'large'
   isLink?: boolean
   withDisplayName?: boolean
+  className?: string
 }) => {
   const [user, setUser] = useState<IUserBrief | undefined>(undefined)
   const navigate = useNavigate()
@@ -34,7 +36,8 @@ export const ProfilePicture = ({
       <div
         className={cx(
           'relative',
-          size === 'large' ? 'h-24 w-24 sm:h-32 sm:w-32' : 'h-8 w-8'
+          size === 'large' ? 'h-24 w-24 sm:h-32 sm:w-32' : 'h-8 w-8',
+          className
         )}
         onClick={() => {
           isLink && user?._id !== undefined && navigate(`/profile/${user._id}`)

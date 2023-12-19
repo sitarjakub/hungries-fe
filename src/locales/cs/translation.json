@@ -16,6 +16,8 @@
             "register": "Registrace",
             "home": "Domů",
             "explore": "Objevovat",
+            "settings": "Nastavení",
+            "account": "Účet",
             "dropdown": {
                 "profile": "Profil",
                 "createPost": "Vytvořit příspěvek",

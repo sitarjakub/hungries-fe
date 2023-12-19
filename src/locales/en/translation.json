@@ -16,6 +16,8 @@
             "register": "Register",
             "home": "Home",
             "explore": "Explore",
+            "settings": "Settings",
+            "account": "Account",
             "dropdown": {
                 "profile": "Profile",
                 "createPost": "Create post",
