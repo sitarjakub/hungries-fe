@@ -1,4 +1,5 @@
 @import "components/html-editor.css";
+@import "components/html-container.css";
 @import "components/comment.css";
 
 @tailwind base;

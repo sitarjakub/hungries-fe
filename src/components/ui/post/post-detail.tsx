@@ -9,12 +9,12 @@ import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service.ts'
 import { toast } from '@/components/ui/use-toast.ts'
 import { ITag } from '@/services/tags/tags.interface.ts'
-import { Tag } from '@/components/ui/tag.tsx'
 import { cn } from '@/lib/utils.ts'
 import { Image, X } from 'lucide-react'
 import { useOpenedPostUrl } from '@/hooks/use-opened-post-url.ts'
 import { ProfilePicture } from '@/components/ui/profile-picture.tsx'
 import { Button } from '@/components/ui/button/button.tsx'
+import { Tag } from '@/components/ui/tag.tsx'
 
 export const PostDetail = ({
   fetchPosts,
@@ -101,7 +101,7 @@ export const PostDetail = ({
         <div className="flex flex-col lg:flex-row max-h-[80vh]">
           <div
             className={cn(
-              'w-full lg:w-2/5 min-h-[200px] h-full bg-cover bg-center rounded-t-lg lg:rounded-l-lg brightness-75 lg:brightness-100',
+              'w-full lg:w-2/5 min-h-[200px] h-full bg-cover bg-center rounded-t-lg lg:rounded-t-none lg:rounded-l-lg brightness-75 lg:brightness-100',
               post.picture === undefined &&
                 'bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center'
             )}
@@ -115,9 +115,23 @@ export const PostDetail = ({
               <Image className={'stroke-gray-200 h-24 w-24'} />
             )}
           </div>
-          <div className="w-full lg:w-3/5 lg:min-h-full px-4 bg-white lg:overflow-y-auto no-scrollbar">
-            <div className="relative flex flex-col justify-center lg:min-h-[80vh] pt-4 pb-16">
-              <div className="flex justify-between items-center mb-16">
+          <div className="relative w-full lg:w-3/5 lg:min-h-full px-4 bg-white lg:overflow-y-auto no-scrollbar">
+            {tags.length > 0 && (
+              <div
+                className={'absolute top-20 right-0 flex flex-col items-end'}
+              >
+                {tags.map((tag) => (
+                  <Tag
+                    tag={tag}
+                    key={tag._id}
+                    className={'rounded-r-none rounded-l-xl text-xs p-1.5'}
+                  />
+                ))}
+              </div>
+            )}
+
+            <div className="relative flex flex-col gap-12 lg:min-h-full pt-4 pb-16">
+              <div className="flex justify-between items-center">
                 <ProfilePicture
                   userId={post.author}
                   isLink={true}
@@ -132,32 +146,26 @@ export const PostDetail = ({
                 />
               </div>
 
-              <h4 className="font-bold text-xl">{post.name}</h4>
+              <div>
+                <h4 className="font-bold text-xl">{post.name}</h4>
 
-              {post.ingredients.length > 0 && (
-                <ul className="my-4">
-                  {post.ingredients.map((ingredient) => {
-                    return <li key={ingredient}>{ingredient}</li>
-                  })}
-                </ul>
-              )}
+                {post.ingredients.length > 0 && (
+                  <ul className="ml-4 my-4 list-disc">
+                    {post.ingredients.map((ingredient) => {
+                      return <li key={ingredient}>{ingredient}</li>
+                    })}
+                  </ul>
+                )}
 
-              {tags.length > 0 && (
-                <div className="flex items-center justify-end gap-4 mb-4">
-                  {tags.map((tag) => {
-                    return <Tag key={tag._id} tag={tag} />
-                  })}
-                </div>
-              )}
-
-              {post.description && (
-                <div
-                  className={'DraftEditor-editorContainer'}
-                  dangerouslySetInnerHTML={{
-                    __html: post.description,
-                  }}
-                ></div>
-              )}
+                {post.description && (
+                  <div
+                    className={'html-container'}
+                    dangerouslySetInnerHTML={{
+                      __html: post.description,
+                    }}
+                  ></div>
+                )}
+              </div>
             </div>
             <div ref={commentsRef} className="pb-10">
               <NewComment

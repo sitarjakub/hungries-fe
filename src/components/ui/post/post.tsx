@@ -50,7 +50,7 @@ export const Post = ({
           onClick={openPost}
         />
       )}
-      <div className="flex flex-col md:w-3/5 min-h-[150px] px-3 relative">
+      <div className="flex flex-col md:w-3/5 min-h-[150px] p-3 relative">
         <div className="flex gap-2 ml-auto">
           {post.ingredients.map((ingredient, i) => {
             return i < 5 ? (
