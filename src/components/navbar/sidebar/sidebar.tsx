@@ -123,9 +123,7 @@ export const Sidebar = ({
         </div>
       )}
 
-      <div
-        className={'w-full flex flex-col gap-8 bg-white rounded-xl py-12 px-8'}
-      >
+      <div className={'w-full flex flex-col gap-8 bg-white rounded-xl p-8'}>
         {links.map((link) => (
           <Link
             key={link.to}
