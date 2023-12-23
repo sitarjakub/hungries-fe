@@ -6,10 +6,10 @@ export const useEditingPostUrl = (): {
   removeEditingPostURL: () => void
 } => {
   const [searchParams, setSearchParams] = useSearchParams()
-  const editingPostId = searchParams.get('editingPostId') ?? undefined
+  const editingPostId = searchParams.get('edit') ?? undefined
 
   const setEditingPostURL = (postId: string) => {
-    setSearchParams({ editingPostId: postId })
+    setSearchParams({ edit: postId })
   }
 
   const removeEditingPostURL = () => {

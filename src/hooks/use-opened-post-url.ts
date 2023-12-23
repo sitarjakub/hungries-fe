@@ -6,10 +6,10 @@ export const useOpenedPostUrl = (): {
   removeOpenedPostURL: () => void
 } => {
   const [searchParams, setSearchParams] = useSearchParams()
-  const openedPostId = searchParams.get('post') ?? undefined
+  const openedPostId = searchParams.get('view') ?? undefined
 
   const setOpenedPostURL = (postId: string) => {
-    setSearchParams({ post: postId })
+    setSearchParams({ view: postId })
   }
 
   const removeOpenedPostURL = () => {
