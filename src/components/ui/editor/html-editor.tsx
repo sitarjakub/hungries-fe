@@ -2,7 +2,7 @@ import { Editor, EditorState, RichUtils } from 'draft-js'
 import 'draft-js/dist/Draft.css'
 import { HTMLEditorProps } from '@/components/ui/editor/html-editor.interface.ts'
 import { stateToHTML } from 'draft-js-export-html'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Toolbar } from '@/components/ui/editor/toolbar/toolbar.tsx'
 import {
   HTMLEditorButton,
@@ -24,7 +24,7 @@ export const HtmlEditor = ({
   ...props
 }: HTMLEditorProps) => {
   const [editorState, setEditorState] = useState<EditorState>(
-    defaultEditorState ?? EditorState.createEmpty()
+    EditorState.createEmpty()
   )
   const handleChange = (state: EditorState) => {
     setEditorState(state)
@@ -89,6 +89,10 @@ export const HtmlEditor = ({
       },
     },
   ]
+
+  useEffect(() => {
+    setEditorState(defaultEditorState ?? EditorState.createEmpty())
+  }, [defaultEditorState])
 
   return (
     <div

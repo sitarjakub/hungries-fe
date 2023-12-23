@@ -16,6 +16,7 @@ import { HtmlEditor } from '@/components/ui/editor/html-editor.tsx'
 import { Button } from '@/components/ui/button/button.tsx'
 import { EditorState } from 'draft-js'
 import { stateFromHTML } from 'draft-js-import-html'
+import { useOpenedPostUrl } from '@/hooks/use-opened-post-url.ts'
 
 interface IFormData extends Omit<IPostData, 'ingredients' | 'tags'> {}
 
@@ -23,7 +24,8 @@ export const PostEdit = ({ fetchPosts }: { fetchPosts: () => void }) => {
   const { t } = useTranslation()
   const { register, handleSubmit, setValue } = useForm<IFormData>()
 
-  const { editingPostId } = useEditingPostUrl()
+  const { editingPostId, removeEditingPostURL } = useEditingPostUrl()
+  const { setOpenedPostURL } = useOpenedPostUrl()
   const [post, setPost] = useState<IPost>()
 
   const [multiselectIngredients, setMultiselectIngredients] = useState<
@@ -49,6 +51,9 @@ export const PostEdit = ({ fetchPosts }: { fetchPosts: () => void }) => {
           variant: 'success',
         })
         fetchPosts()
+
+        removeEditingPostURL()
+        setOpenedPostURL(editingPostId)
       })
       .catch((err) => {
         toast({
