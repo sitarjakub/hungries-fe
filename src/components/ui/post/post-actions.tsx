@@ -67,24 +67,40 @@ export const PostActions = ({
 
   return (
     <div className={cn('flex gap-3', containerClass)}>
-      <Button size={'icon'} onClick={likePost}>
+      <Button
+        className={'hover:animate-bounce-once'}
+        size={'icon'}
+        onClick={likePost}
+      >
         <Heart
           size={'1rem'}
           className={liked ? 'fill-red-400 stroke-red-400' : 'stroke-gray-400'}
         />
       </Button>
 
-      <Button size={'icon'} onClick={commentsAction}>
+      <Button
+        className={'hover:animate-bounce-once'}
+        size={'icon'}
+        onClick={commentsAction}
+      >
         <MessageCircle size={'1rem'} className="stroke-gray-400" />
       </Button>
 
       {currentUser._id !== undefined && post.author === currentUser._id && (
         <>
-          <Button size={'icon'} onClick={() => setEditingPostURL(post._id)}>
+          <Button
+            className={'hover:animate-bounce-once'}
+            size={'icon'}
+            onClick={() => setEditingPostURL(post._id)}
+          >
             <Pencil size={'1rem'} className="stroke-gray-400" />
           </Button>
 
-          <Button size={'icon'} onClick={deletePost}>
+          <Button
+            className={'hover:animate-bounce-once'}
+            size={'icon'}
+            onClick={deletePost}
+          >
             <Trash2 size={'1rem'} className="stroke-gray-400" />
           </Button>
         </>

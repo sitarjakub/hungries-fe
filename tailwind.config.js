@@ -1,51 +1,46 @@
 /** @type {import('tailwindcss').Config} */
+// eslint-disable-next-line no-undef
 module.exports = {
-  darkMode: ["class"],
-  content: [
-    "./src/**/*.{js,jsx,ts,tsx}",
-  ],
+  darkMode: ['class'],
+  content: ['./src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: '2rem',
       screens: {
-        "2xl": "1400px",
+        '2xl': '1400px',
       },
     },
     extend: {
       fontFamily: {
-        'sans': ['Roboto', 'ui-sans-serif', 'system-ui'],
-        'serif': ['Libre Baskerville', 'ui-serif', 'Georgia'],
-        'body': ['Libre Baskerville', 'ui-serif', 'Georgia']
+        sans: ['Roboto', 'ui-sans-serif', 'system-ui'],
+        serif: ['Libre Baskerville', 'ui-serif', 'Georgia'],
+        body: ['Libre Baskerville', 'ui-serif', 'Georgia'],
       },
       colors: {
-        'primary': "#963D3D",
-        'primary-foreground': "#FFF",
-        'text-secondary': "#666"
+        primary: '#963D3D',
+        'primary-foreground': '#FFF',
+        'text-secondary': '#666',
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        lg: 'var(--radius)',
+        md: 'calc(var(--radius) - 2px)',
+        sm: 'calc(var(--radius) - 4px)',
       },
       keyframes: {
-        "accordion-down": {
-          from: { height: 0 },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: 0 },
+        bounce: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-30%)' },
         },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
+        'bounce-once': 'bounce 0.5s linear',
       },
       backgroundSize: {
-        "zoom": "200%",
-      }
+        zoom: '200%',
+      },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  // eslint-disable-next-line no-undef
+  plugins: [require('tailwindcss-animate')],
 }
