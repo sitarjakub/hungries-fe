@@ -90,16 +90,17 @@ export const Register = () => {
           className="mb-4"
         />
         <Label>{t('pages.register.repeatPassword')}</Label>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col lg:flex-row items-center gap-3">
           <Input
             {...register('repeatPassword')}
             type="password"
             placeholder={`${t('pages.register.repeatPassword')}...`}
+            className={'mb-4 lg:mb-0'}
           />
           <Button
             type="submit"
             variant="submit"
-            className="px-10"
+            className="w-full lg:w-auto px-10 flex items-center gap-3"
             disabled={loading}
           >
             {t('pages.register.register')}

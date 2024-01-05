@@ -64,16 +64,17 @@ export const Login = () => {
           className="mb-4"
         />
         <Label>{t('pages.login.password')}</Label>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col lg:flex-row items-center gap-3">
           <Input
             {...register('password')}
             type="password"
             placeholder={`${t('pages.login.yourPassword')}...`}
+            className={'mb-4 lg:mb-0'}
           />
           <Button
             type="submit"
             variant="submit"
-            className="px-10 min-w-fit"
+            className="w-full lg:w-auto px-10 min-w-fit"
             disabled={loading}
           >
             {t('pages.login.login')}
