@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next'
 import { UserService } from '@/services/users/users.service'
 import { CookieService } from '@/services/cookies/cookies.service'
 import { setCurrentUser } from '@/redux/user/user-slice.ts'
+import { PasswordField } from '@/components/ui/password-field.tsx'
 
 interface Credentials {
   displayName: string
@@ -18,13 +19,14 @@ interface Credentials {
 }
 
 export const Register = () => {
-  const { register, handleSubmit } = useForm<Credentials>()
+  const { register, handleSubmit, watch } = useForm<Credentials>()
   const userId = useAppSelector((state) => state.user._id)
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
   const { toast } = useToast()
   const { t } = useTranslation()
   const [loading, setLoading] = useState<boolean>(false)
+  const password = watch('password', '')
 
   const onSubmit: SubmitHandler<Credentials> = (data) => {
     if (data.password === data.repeatPassword) {
@@ -71,14 +73,13 @@ export const Register = () => {
       <form onSubmit={handleSubmit(onSubmit)} className={'flex flex-col gap-6'}>
         <Input {...register('displayName')} label={t('pages.register.name')} />
         <Input {...register('email')} label={t('pages.register.email')} />
-        <Input
+        <PasswordField
           {...register('password')}
-          type="password"
           label={t('pages.register.password')}
+          strongPassword={password.length > 6}
         />
-        <Input
+        <PasswordField
           {...register('repeatPassword')}
-          type="password"
           label={t('pages.register.repeatPassword')}
         />
         <Button type="submit" variant="submit" disabled={loading}>

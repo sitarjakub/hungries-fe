@@ -1,14 +1,18 @@
 import * as React from 'react'
 import { cn } from '@/lib/utils'
+import { InputHTMLAttributes, ReactNode } from 'react'
 
-export interface InputProps
-  extends React.InputHTMLAttributes<HTMLInputElement> {
+export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string
   containerClassName?: string
+  endAdornment?: ReactNode
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, containerClassName, type, label, ...props }, ref) => {
+  (
+    { className, containerClassName, type, label, endAdornment, ...props },
+    ref
+  ) => {
     return (
       <div
         className={cn('relative mt-[5px] h-[40px] w-full', containerClassName)}
@@ -44,6 +48,16 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             </legend>
           )}
         </fieldset>
+
+        {endAdornment !== undefined && (
+          <div
+            className={
+              'absolute top-1/2 right-4 z-20 translate-y-[-50%] flex items-center justify-center'
+            }
+          >
+            {endAdornment}
+          </div>
+        )}
       </div>
     )
   }

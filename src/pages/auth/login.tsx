@@ -9,6 +9,7 @@ import { UserService } from '@/services/users/users.service'
 import { CookieService } from '@/services/cookies/cookies.service'
 import { setCurrentUser } from '@/redux/user/user-slice.ts'
 import { Input } from '@/components/ui/input.tsx'
+import { PasswordField } from '@/components/ui/password-field.tsx'
 
 interface Credentials {
   email: string
@@ -56,9 +57,8 @@ export const Login = () => {
       <form onSubmit={handleSubmit(onSubmit)} className={'flex flex-col gap-6'}>
         <Input {...register('email')} label={t('pages.login.email')} />
 
-        <Input
+        <PasswordField
           {...register('password')}
-          type="password"
           label={t('pages.login.password')}
         />
 
