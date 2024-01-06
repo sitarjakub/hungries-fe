@@ -22,7 +22,6 @@
 
 @layer base {
   html {
-    @apply font-serif;
     font-size: 14px;
     @media (min-width: 576px) {
       font-size: 16px;

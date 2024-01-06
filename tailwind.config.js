@@ -13,9 +13,9 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        sans: ['Roboto', 'ui-sans-serif', 'system-ui'],
+        sans: ['Poppins', 'Roboto', 'ui-sans-serif', 'system-ui'],
         serif: ['Libre Baskerville', 'ui-serif', 'Georgia'],
-        body: ['Libre Baskerville', 'ui-serif', 'Georgia'],
+        body: ['Poppins', 'Roboto', 'sans-serif', 'arial'],
       },
       colors: {
         primary: '#963D3D',

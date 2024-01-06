@@ -2,14 +2,13 @@ import { useState } from 'react'
 import { useAppDispatch } from '@/redux/store'
 import { useNavigate } from 'react-router-dom'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
-import { Label } from '@/components/ui/label'
 import { useToast } from '@/components/ui/use-toast'
 import { useTranslation } from 'react-i18next'
 import { UserService } from '@/services/users/users.service'
 import { CookieService } from '@/services/cookies/cookies.service'
 import { setCurrentUser } from '@/redux/user/user-slice.ts'
+import { Input } from '@/components/ui/input.tsx'
 
 interface Credentials {
   email: string
@@ -53,33 +52,19 @@ export const Login = () => {
 
   return (
     <div className="flex flex-col h-full justify-center px-8 sm:w-2/3 sm:px-0 mx-auto">
-      <h1 className="font-serif text-center text-4xl mb-10">
-        {t('pages.login.login')}
-      </h1>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Label>{t('pages.login.email')}</Label>
+      <h1 className="text-center text-4xl mb-10">{t('pages.login.login')}</h1>
+      <form onSubmit={handleSubmit(onSubmit)} className={'flex flex-col gap-6'}>
+        <Input {...register('email')} label={t('pages.login.email')} />
+
         <Input
-          {...register('email')}
-          placeholder={`${t('pages.login.yourEmail')}...`}
-          className="mb-4"
+          {...register('password')}
+          type="password"
+          label={t('pages.login.password')}
         />
-        <Label>{t('pages.login.password')}</Label>
-        <div className="flex flex-col lg:flex-row items-center gap-3">
-          <Input
-            {...register('password')}
-            type="password"
-            placeholder={`${t('pages.login.yourPassword')}...`}
-            className={'mb-4 lg:mb-0'}
-          />
-          <Button
-            type="submit"
-            variant="submit"
-            className="w-full lg:w-auto px-10 min-w-fit"
-            disabled={loading}
-          >
-            {t('pages.login.login')}
-          </Button>
-        </div>
+
+        <Button type="submit" variant="submit" disabled={loading}>
+          {t('pages.login.login')}
+        </Button>
       </form>
     </div>
   )

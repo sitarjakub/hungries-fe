@@ -3,7 +3,6 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 import { useToast } from '@/components/ui/use-toast'
 import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
-import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
 import { useTranslation } from 'react-i18next'
@@ -66,46 +65,25 @@ export const Register = () => {
 
   return (
     <div className="flex flex-col h-full justify-center px-8 sm:w-2/3 sm:px-0 mx-auto">
-      <h1 className="font-serif text-center text-4xl mb-10">
+      <h1 className="text-center text-4xl mb-10">
         {t('pages.register.register')}
       </h1>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Label>{t('pages.register.name')}</Label>
-        <Input
-          {...register('displayName')}
-          placeholder={`${t('pages.register.namePlaceholder')}`}
-          className="mb-4"
-        />
-        <Label>{t('pages.register.email')}</Label>
-        <Input
-          {...register('email')}
-          placeholder={`${t('pages.register.yourEmail')}...`}
-          className="mb-4"
-        />
-        <Label>{t('pages.register.password')}</Label>
+      <form onSubmit={handleSubmit(onSubmit)} className={'flex flex-col gap-6'}>
+        <Input {...register('displayName')} label={t('pages.register.name')} />
+        <Input {...register('email')} label={t('pages.register.email')} />
         <Input
           {...register('password')}
           type="password"
-          placeholder={`${t('pages.register.yourPassword')}...`}
-          className="mb-4"
+          label={t('pages.register.password')}
         />
-        <Label>{t('pages.register.repeatPassword')}</Label>
-        <div className="flex flex-col lg:flex-row items-center gap-3">
-          <Input
-            {...register('repeatPassword')}
-            type="password"
-            placeholder={`${t('pages.register.repeatPassword')}...`}
-            className={'mb-4 lg:mb-0'}
-          />
-          <Button
-            type="submit"
-            variant="submit"
-            className="w-full lg:w-auto px-10 flex items-center gap-3"
-            disabled={loading}
-          >
-            {t('pages.register.register')}
-          </Button>
-        </div>
+        <Input
+          {...register('repeatPassword')}
+          type="password"
+          label={t('pages.register.repeatPassword')}
+        />
+        <Button type="submit" variant="submit" disabled={loading}>
+          {t('pages.register.register')}
+        </Button>
       </form>
     </div>
   )

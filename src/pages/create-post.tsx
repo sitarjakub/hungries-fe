@@ -2,7 +2,6 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { useToast } from '@/components/ui/use-toast'
 import { ChangeEvent, KeyboardEvent, useEffect, useRef, useState } from 'react'
-import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
 import { Camera } from 'lucide-react'
@@ -223,10 +222,10 @@ export const CreatePost = () => {
 
   return (
     <div className="flex flex-col h-full justify-center px-8 sm:w-2/3 sm:px-0 mx-auto">
-      <h1 className="font-serif text-center text-4xl mb-10">
+      <h1 className="text-center text-4xl mb-10">
         {t('pages.createPost.createPost')}
       </h1>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)} className={'flex flex-col gap-6'}>
         <span
           onClick={() => picUploadRef.current?.click()}
           className="mb-8 mx-auto flex items-center justify-center h-32 w-32 rounded-md bg-gray-100 cursor-pointer bg-center bg-cover"
@@ -241,7 +240,7 @@ export const CreatePost = () => {
             <Camera className="stroke-gray-300" size={'4rem'} />
           )}
         </span>
-        <Input
+        <input
           id="uploadPicInput"
           ref={picUploadRef}
           onChange={(e) => {
@@ -252,43 +251,32 @@ export const CreatePost = () => {
           className="hidden"
         />
 
-        <Label>{t('pages.createPost.name')}</Label>
-        <Input
-          {...register('name')}
-          placeholder={`${t('pages.createPost.name')}...`}
-          className="mb-4"
-        />
+        <Input {...register('name')} label={t('pages.createPost.name')} />
 
-        <Label>{t('pages.createPost.description')}</Label>
         <HtmlEditor
           onChange={setDescription}
           placeholder={`${t('pages.createPost.description')}...`}
         />
 
-        <Label>{t('pages.createPost.ingredients')}</Label>
         <MultiSelect
           items={multiselectIngredients}
           onSelectChange={(items) => setMultiselectIngredients(items)}
           value={newIngredient}
           onChange={(e) => setNewIngredient(e.target.value)}
           onKeyDown={handleIngredientKeyDown}
+          label={t('pages.createPost.ingredients')}
         />
 
-        <Label>{t('pages.createPost.tags')}</Label>
         <MultiSelect
           items={multiselectTags}
           onSelectChange={(items) => setMultiselectTags(items)}
           value={newTag}
           onChange={(e) => setNewTag(e.target.value)}
           onKeyDown={handleTagKeyDown}
+          label={t('pages.createPost.tags')}
         />
 
-        <Button
-          type="submit"
-          className="w-full mt-6"
-          disabled={loading}
-          variant={'submit'}
-        >
+        <Button type="submit" disabled={loading} variant={'submit'}>
           {t('pages.createPost.createPost')}
         </Button>
       </form>

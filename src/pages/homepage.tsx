@@ -75,7 +75,7 @@ export const Homepage = () => {
         value={newIngredient}
         onChange={(e) => setNewIngredient(e.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder="Chicken..."
+        label={t('pages.homepage.searchLabel')}
       />
 
       <PostList

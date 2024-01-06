@@ -10,7 +10,6 @@ import { toast } from '@/components/ui/use-toast.ts'
 import { useTranslation } from 'react-i18next'
 import { useEditingPostUrl } from '@/hooks/use-editing-post-url.ts'
 import { useForm } from 'react-hook-form'
-import { Label } from '@/components/ui/label.tsx'
 import { Input } from '@/components/ui/input.tsx'
 import { HtmlEditor } from '@/components/ui/editor/html-editor.tsx'
 import { Button } from '@/components/ui/button/button.tsx'
@@ -153,10 +152,9 @@ export const PostEdit = ({ fetchPosts }: { fetchPosts: () => void }) => {
             onSubmit={handleSubmit(onSubmit)}
             className={'flex flex-col gap-4 px-4 sm:px-8 py-10'}
           >
-            <Label>{t('components.postEdit.name')}</Label>
             <Input
               {...register('name')}
-              placeholder={`${t('components.postEdit.name')}...`}
+              label={t('components.postEdit.name')}
             />
 
             <HtmlEditor
@@ -170,16 +168,16 @@ export const PostEdit = ({ fetchPosts }: { fetchPosts: () => void }) => {
               onChange={(newValue) => setValue('description', newValue)}
             />
 
-            <Label>{t('components.postEdit.ingredients')}</Label>
             <MultiSelect
               items={multiselectIngredients}
               onSelectChange={setMultiselectIngredients}
+              label={t('components.postEdit.ingredients')}
             />
 
-            <Label>{t('components.postEdit.tags')}</Label>
             <MultiSelect
               items={multiselectTags}
               onSelectChange={setMultiselectTags}
+              label={t('components.postEdit.tags')}
             />
 
             <Button variant={'submit'} className={'mt-4'}>

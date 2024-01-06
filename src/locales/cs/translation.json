@@ -60,9 +60,7 @@
                 "wrongCredentials": "Špatné přihlašovací údaje"
             },
             "email": "Email",
-            "yourEmail": "Váš email",
             "password": "Heslo",
-            "yourPassword": "Vaše heslo",
             "login": "Přihlásit se"
         },
         "register": {
@@ -72,21 +70,13 @@
                 "passwordsDontMatch": "Hesla se neshodují"
             },
             "name": "Jméno",
-            "namePlaceholder": "Jak Vám máme říkat?",
             "email": "Email",
-            "yourEmail": "Váš email",
             "password": "Heslo",
-            "yourPassword": "Vaše heslo",
             "repeatPassword": "Zopakujte heslo",
             "register": "Registrace"
         },
         "homepage": {
-            "messages": {
-                "alreadyIncluded": "Ingredience již byla přidána"
-            },
-            "searchLabel": "Zadejte dostupné ingredience (v angličtině)",
-            "searchPlaceholder": "Eggs",
-            "add": "Přidat"
+            "searchLabel": "Zadejte dostupné ingredience (v angličtině)"
         },
         "myProfile": {
             "messages": {

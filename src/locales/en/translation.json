@@ -60,9 +60,7 @@
                 "wrongCredentials": "Wrong credentials"
             },
             "email": "Email",
-            "yourEmail": "Your email",
             "password": "Password",
-            "yourPassword": "Your password",
             "login": "Login"
         },
         "register": {
@@ -73,20 +71,12 @@
             },
             "register": "Register",
             "name": "Name",
-            "namePlaceholder": "How should we call you?",
             "email": "Email",
-            "yourEmail": "Your email",
             "password": "Password",
-            "yourPassword": "Your password",
             "repeatPassword": "Repeat password"
         },
         "homepage": {
-            "messages": {
-                "alreadyIncluded": "Ingredient is already included"
-            },
-            "searchLabel": "Type available ingredients",
-            "searchPlaceholder": "Eggs",
-            "add": "Add"
+            "searchLabel": "Insert available ingredients"
         },
         "myProfile": {
             "messages": {
