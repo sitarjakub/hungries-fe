@@ -15,7 +15,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ) => {
     return (
       <div
-        className={cn('relative mt-[5px] h-[40px] w-full', containerClassName)}
+        className={cn(
+          'relative h-[40px] w-full',
+          label !== undefined && 'mt-[5px]',
+          containerClassName
+        )}
       >
         {label !== undefined && (
           <label
@@ -37,7 +41,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         />
         <fieldset
           className={cn(
-            'absolute top-[-5px] left-0 border border-black rounded-md w-full h-[45px] pl-2'
+            'absolute left-0 border border-black rounded-md w-full pl-2',
+            label === undefined ? 'h-[40px] top-0' : 'h-[45px] top-[-5px]'
           )}
         >
           {label !== undefined && (
