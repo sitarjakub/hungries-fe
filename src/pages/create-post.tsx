@@ -1,7 +1,7 @@
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { useToast } from '@/components/ui/use-toast'
-import { ChangeEvent, KeyboardEvent, useEffect, useRef, useState } from 'react'
+import { ChangeEvent, useEffect, useRef, useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
 import { Camera } from 'lucide-react'
@@ -12,8 +12,8 @@ import {
 import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service'
 import { IngredientsService } from '@/services/ingredients/ingredients.service'
-import { HtmlEditor } from '@/components/ui/editor/html-editor.tsx'
 import { TagsService } from '@/services/tags/tags.service.ts'
+import { HtmlEditor } from '@/components/ui/editor/html-editor.tsx'
 
 interface PostData {
   name: string
@@ -23,12 +23,9 @@ interface PostData {
 export const CreatePost = () => {
   const { register, handleSubmit } = useForm<PostData>()
 
-  const [newIngredient, setNewIngredient] = useState<string>('')
   const [multiselectIngredients, setMultiselectIngredients] = useState<
     MultiSelectItem[]
   >([])
-
-  const [newTag, setNewTag] = useState<string>('')
   const [multiselectTags, setMultiselectTags] = useState<MultiSelectItem[]>([])
 
   const [description, setDescription] = useState<string>('')
@@ -95,81 +92,70 @@ export const CreatePost = () => {
     }
   }
 
-  const handleIngredientKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      e.preventDefault()
-
-      if (newIngredient === '') return
-
-      const ingredientExists = multiselectIngredients.some(
+  const createNewIngredient = (newIngredient: string) => {
+    if (
+      multiselectIngredients.some(
         (i) => i.value === newIngredient.toLowerCase()
       )
-      if (ingredientExists) {
-        const newMultiselectItems = multiselectIngredients.map((i) =>
-          i.value === newIngredient.toLowerCase()
-            ? {
-                ...i,
-                selected: true,
-              }
-            : i
-        )
-        setMultiselectIngredients(newMultiselectItems)
-        return
-      }
-
-      IngredientsService.postIngredient({
-        value: newIngredient,
-      })
-        .then((res) => {
-          setMultiselectIngredients((prev) => [
-            ...prev,
-            {
-              value: res.value,
-              label: res.value.charAt(0).toUpperCase() + res.value.slice(1),
+    ) {
+      const newMultiselectItems = multiselectIngredients.map((i) =>
+        i.value === newIngredient.toLowerCase()
+          ? {
+              ...i,
               selected: true,
-            },
-          ])
-          setNewIngredient('')
-        })
-        .catch((err) => {
-          toast({
-            variant: 'error',
-            title: err.message ?? t('common.errors.server'),
-          })
-        })
+            }
+          : i
+      )
+      setMultiselectIngredients(newMultiselectItems)
+      return
     }
+
+    IngredientsService.postIngredient({
+      value: newIngredient,
+    })
+      .then((res) => {
+        setMultiselectIngredients((prev) => [
+          ...prev,
+          {
+            value: res.value,
+            label: res.value.charAt(0).toUpperCase() + res.value.slice(1),
+            selected: true,
+          },
+        ])
+      })
+      .catch((err) => {
+        toast({
+          variant: 'error',
+          title: err.message ?? t('common.errors.server'),
+        })
+      })
   }
 
-  const handleTagKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      e.preventDefault()
-
-      TagsService.createTag({
-        name: newTag,
+  const createNewTag = (newTag: string) => {
+    TagsService.createTag({
+      name: newTag,
+    })
+      .then((res) => {
+        setMultiselectTags((prev) => [
+          ...prev,
+          {
+            value: res._id,
+            label: `#${res.name}`,
+            selected: true,
+            color: res.color,
+          },
+        ])
       })
-        .then((res) => {
-          setMultiselectTags((prev) => [
-            ...prev,
-            {
-              value: res._id,
-              label: `#${res.name}`,
-              selected: true,
-              color: res.color,
-            },
-          ])
-          setNewTag('')
+      .catch((err) => {
+        toast({
+          variant: 'error',
+          title: err.message ?? t('common.errors.server'),
         })
-        .catch((err) => {
-          toast({
-            variant: 'error',
-            title: err.message ?? t('common.errors.server'),
-          })
-        })
-    }
+      })
   }
 
-  useEffect(() => {
-    IngredientsService.getIngredients(newIngredient ?? undefined, 5)
+  const fetchIngredients = (searchIngredient?: string) => {
+    IngredientsService.getIngredients(searchIngredient, 5)
       .then((res) => {
         const newMultiselectItems = multiselectIngredients.filter(
           (i) => i.selected
@@ -193,12 +179,14 @@ export const CreatePost = () => {
           title: err.message ?? t('common.errors.server'),
         })
       })
+  }
 
-    TagsService.getTags(newTag ?? undefined, 5)
+  const fetchTags = (searchIngredient?: string) => {
+    TagsService.getTags(searchIngredient, 5)
       .then((res) => {
         const newMultiselectItems = multiselectTags.filter((i) => i.selected)
         res.forEach((tag) => {
-          if (!newMultiselectItems.some((i) => i.value === tag.name)) {
+          if (!newMultiselectItems.some((i) => i.value === tag._id)) {
             newMultiselectItems.push({
               value: tag._id,
               label: `#${tag.name}`,
@@ -216,9 +204,13 @@ export const CreatePost = () => {
           description: err.message ?? t('common.errors.server'),
         })
       })
+  }
 
+  useEffect(() => {
+    fetchIngredients()
+    fetchTags()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [newIngredient, newTag, t, toast])
+  }, [])
 
   return (
     <div className="flex flex-col h-full justify-center px-8 sm:w-2/3 sm:px-0 mx-auto">
@@ -260,19 +252,17 @@ export const CreatePost = () => {
 
         <MultiSelect
           items={multiselectIngredients}
-          onSelectChange={(items) => setMultiselectIngredients(items)}
-          value={newIngredient}
-          onChange={(e) => setNewIngredient(e.target.value)}
-          onKeyDown={handleIngredientKeyDown}
+          onSelectChange={setMultiselectIngredients}
+          onSearchChange={fetchIngredients}
+          onAddItem={createNewIngredient}
           label={t('pages.createPost.ingredients')}
         />
 
         <MultiSelect
           items={multiselectTags}
-          onSelectChange={(items) => setMultiselectTags(items)}
-          value={newTag}
-          onChange={(e) => setNewTag(e.target.value)}
-          onKeyDown={handleTagKeyDown}
+          onSelectChange={setMultiselectTags}
+          onSearchChange={fetchTags}
+          onAddItem={createNewTag}
           label={t('pages.createPost.tags')}
         />
 

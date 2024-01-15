@@ -16,6 +16,8 @@ import { Button } from '@/components/ui/button/button.tsx'
 import { EditorState } from 'draft-js'
 import { stateFromHTML } from 'draft-js-import-html'
 import { useOpenedPostUrl } from '@/hooks/use-opened-post-url.ts'
+import { IngredientsService } from '@/services/ingredients/ingredients.service.ts'
+import { TagsService } from '@/services/tags/tags.service.ts'
 
 interface IFormData extends Omit<IPostData, 'ingredients' | 'tags'> {}
 
@@ -80,8 +82,124 @@ export const PostEdit = ({ fetchPosts }: { fetchPosts: () => void }) => {
       })
   }
 
+  const createNewIngredient = (newIngredient: string) => {
+    if (
+      multiselectIngredients.some(
+        (i) => i.value === newIngredient.toLowerCase()
+      )
+    ) {
+      const newMultiselectItems = multiselectIngredients.map((i) =>
+        i.value === newIngredient.toLowerCase()
+          ? {
+              ...i,
+              selected: true,
+            }
+          : i
+      )
+      setMultiselectIngredients(newMultiselectItems)
+      return
+    }
+
+    IngredientsService.postIngredient({
+      value: newIngredient,
+    })
+      .then((res) => {
+        setMultiselectIngredients((prev) => [
+          ...prev,
+          {
+            value: res.value,
+            label: res.value.charAt(0).toUpperCase() + res.value.slice(1),
+            selected: true,
+          },
+        ])
+      })
+      .catch((err) => {
+        toast({
+          variant: 'error',
+          title: err.message ?? t('common.errors.server'),
+        })
+      })
+  }
+
+  const createNewTag = (newTag: string) => {
+    TagsService.createTag({
+      name: newTag,
+    })
+      .then((res) => {
+        setMultiselectTags((prev) => [
+          ...prev,
+          {
+            value: res._id,
+            label: `#${res.name}`,
+            selected: true,
+            color: res.color,
+          },
+        ])
+      })
+      .catch((err) => {
+        toast({
+          variant: 'error',
+          title: err.message ?? t('common.errors.server'),
+        })
+      })
+  }
+
+  const fetchIngredients = (searchIngredient?: string) => {
+    IngredientsService.getIngredients(searchIngredient, 5)
+      .then((res) => {
+        const newMultiselectItems = multiselectIngredients.filter(
+          (i) => i.selected
+        )
+        res.forEach((ingredient) => {
+          if (!newMultiselectItems.some((i) => i.value === ingredient.value)) {
+            newMultiselectItems.push({
+              value: ingredient.value,
+              label:
+                ingredient.value.charAt(0).toUpperCase() +
+                ingredient.value.slice(1),
+              selected: false,
+            })
+          }
+        })
+        setMultiselectIngredients(newMultiselectItems)
+      })
+      .catch((err) => {
+        toast({
+          variant: 'error',
+          title: err.message ?? t('common.errors.server'),
+        })
+      })
+  }
+
+  const fetchTags = (searchIngredient?: string) => {
+    TagsService.getTags(searchIngredient, 5)
+      .then((res) => {
+        const newMultiselectItems = multiselectTags.filter((i) => i.selected)
+        res.forEach((tag) => {
+          if (!newMultiselectItems.some((i) => i.value === tag._id)) {
+            newMultiselectItems.push({
+              value: tag._id,
+              label: `#${tag.name}`,
+              selected: false,
+              color: tag.color,
+            })
+          }
+        })
+        setMultiselectTags(newMultiselectItems)
+      })
+      .catch((err) => {
+        toast({
+          variant: 'error',
+          title: err.title ?? t('common.errors.server'),
+          description: err.message ?? t('common.errors.server'),
+        })
+      })
+  }
+
   useEffect(() => {
+    setPost(undefined)
     if (editingPostId === undefined) return
+
     PostService.getSinglePost(editingPostId)
       .then((res) => {
         setPost(res)
@@ -118,6 +236,9 @@ export const PostEdit = ({ fetchPosts }: { fetchPosts: () => void }) => {
           variant: 'error',
         })
       })
+
+    fetchIngredients()
+    fetchTags()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editingPostId])
 
@@ -171,12 +292,16 @@ export const PostEdit = ({ fetchPosts }: { fetchPosts: () => void }) => {
             <MultiSelect
               items={multiselectIngredients}
               onSelectChange={setMultiselectIngredients}
+              onSearchChange={fetchIngredients}
+              onAddItem={createNewIngredient}
               label={t('components.postEdit.ingredients')}
             />
 
             <MultiSelect
               items={multiselectTags}
               onSelectChange={setMultiselectTags}
+              onSearchChange={fetchTags}
+              onAddItem={createNewTag}
               label={t('components.postEdit.tags')}
             />
 

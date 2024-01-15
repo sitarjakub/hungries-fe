@@ -1,4 +1,4 @@
-import { KeyboardEvent, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useToast } from '@/components/ui/use-toast'
 import { PostList } from '@/components/ui/post/post-list.tsx'
 import { useTranslation } from 'react-i18next'
@@ -10,36 +10,10 @@ import { IngredientsService } from '@/services/ingredients/ingredients.service.t
 
 export const Homepage = () => {
   const [ingredients, setIngredients] = useState<MultiSelectItem[]>([])
-  const [newIngredient, setNewIngredient] = useState<string>('')
-
   const { toast } = useToast()
   const { t } = useTranslation()
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      e.preventDefault()
-      if (newIngredient === '') return
-
-      const ingredientExists = ingredients.some(
-        (i) => i.value === newIngredient.toLowerCase()
-      )
-      if (ingredientExists) {
-        const newMultiselectItems = ingredients.map((i) =>
-          i.value === newIngredient.toLowerCase()
-            ? {
-                ...i,
-                selected: true,
-              }
-            : i
-        )
-        setIngredients(newMultiselectItems)
-      }
-
-      setNewIngredient('')
-    }
-  }
-
-  useEffect(() => {
+  const fetchIngredients = (newIngredient?: string) => {
     IngredientsService.getIngredients(newIngredient, 5)
       .then((res) => {
         const newMultiselectItems = ingredients.filter((i) => i.selected)
@@ -62,8 +36,12 @@ export const Homepage = () => {
           title: err.message ?? t('common.errors.server'),
         })
       })
+  }
+
+  useEffect(() => {
+    fetchIngredients()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [newIngredient, t, toast])
+  }, [])
 
   return (
     <div className="flex flex-col h-full justify-center px-8 sm:w-2/3 sm:px-0 mx-auto py-[100px]">
@@ -72,9 +50,7 @@ export const Homepage = () => {
       <MultiSelect
         items={ingredients}
         onSelectChange={setIngredients}
-        value={newIngredient}
-        onChange={(e) => setNewIngredient(e.target.value)}
-        onKeyDown={handleKeyDown}
+        onSearchChange={fetchIngredients}
         label={t('pages.homepage.searchLabel')}
       />
 

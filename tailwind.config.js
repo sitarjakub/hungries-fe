@@ -21,6 +21,7 @@ module.exports = {
         primary: '#963D3D',
         'primary-foreground': '#FFF',
         'text-secondary': '#666',
+        success: '#53CE1A',
       },
       borderRadius: {
         lg: 'var(--radius)',
