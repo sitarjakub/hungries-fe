@@ -9,6 +9,7 @@ import { store } from '@/redux/store'
 import { ProtectedRoute } from '@/router/components/protected-route.tsx'
 import { PageLayout } from '@/router/components/page-layout.tsx'
 import { AuthProvider } from '@/router/components/auth-provider.tsx'
+import { NotFound } from '@/pages/not-found.tsx'
 
 export const Router = () => {
   setInterval(UserService.refreshTokens, 1000 * 60 * 8) // 8 minutes
@@ -36,6 +37,8 @@ export const Router = () => {
               />
             )
           })}
+
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <Toaster />
       </AuthProvider>
