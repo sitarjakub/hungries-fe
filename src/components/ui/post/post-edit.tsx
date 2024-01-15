@@ -264,7 +264,7 @@ export const PostEdit = ({ fetchPosts }: { fetchPosts: () => void }) => {
           <Input
             ref={pictureUploadInput}
             type={'file'}
-            className={'hidden'}
+            containerClassName={'hidden'}
             multiple={false}
             onChange={handlePictureUpload}
           />
