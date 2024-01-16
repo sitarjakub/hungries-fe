@@ -38,7 +38,7 @@ export const Router = () => {
             )
           })}
 
-          <Route path="*" element={<NotFound />} />
+          <Route path="*" element={PageLayout(NotFound)} />
         </Routes>
         <Toaster />
       </AuthProvider>

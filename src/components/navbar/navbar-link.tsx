@@ -30,7 +30,7 @@ export const NavbarLink = ({
       onClick={handleClick}
       className={cn(
         className,
-        path === location.pathname && 'text-primary underline'
+        path === location.pathname && 'text-secondary underline'
       )}
     >
       {title}

@@ -18,10 +18,15 @@ module.exports = {
         body: ['Poppins', 'Roboto', 'sans-serif', 'arial'],
       },
       colors: {
-        primary: '#963D3D',
+        primary: '#F59531',
         'primary-foreground': '#FFF',
+        secondary: '#23355f',
+        'secondary-foreground': '#FFF',
+        success: '#629848',
+        warning: '#FF9F0E',
+        error: '#B54141',
+        text: '#3C3C3C',
         'text-secondary': '#666',
-        success: '#53CE1A',
       },
       borderRadius: {
         lg: 'var(--radius)',

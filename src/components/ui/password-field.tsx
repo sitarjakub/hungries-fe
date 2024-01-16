@@ -36,7 +36,7 @@ const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
           <span
             className={cn(
               'h-1 rounded transition-all duration-300',
-              strongPassword ? 'bg-green-300 w-full' : 'bg-red-300 w-1/2'
+              strongPassword ? 'bg-success w-full' : 'bg-error w-1/2'
             )}
           />
         )}
