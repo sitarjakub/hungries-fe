@@ -108,7 +108,7 @@ export const Sidebar = ({
 
           <div className={cn('flex flex-col items-start pt-4')}>
             {dropdownItems.map((item, index) => (
-              <Button key={index} onClick={item.action}>
+              <Button key={index} onClick={item.action} size={'md'}>
                 {item.label}
               </Button>
             ))}

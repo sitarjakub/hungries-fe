@@ -90,14 +90,14 @@ export const CreatePost = () => {
   }
 
   return (
-    <div className="flex flex-col h-full justify-center px-8 sm:w-2/3 sm:px-0 mx-auto">
+    <div className="flex flex-col h-full justify-center py-24 px-8 sm:w-2/3 sm:px-0 mx-auto">
       <h1 className="text-center text-4xl mb-10">
         {t('pages.createPost.createPost')}
       </h1>
       <form onSubmit={handleSubmit(onSubmit)} className={'flex flex-col gap-6'}>
         <span
           onClick={() => picUploadRef.current?.click()}
-          className="mb-8 mx-auto flex items-center justify-center h-32 w-32 rounded-md bg-gray-100 cursor-pointer bg-center bg-cover"
+          className="mb-8 mx-auto flex items-center justify-center h-64 w-full rounded-md bg-gray-100 cursor-pointer bg-center bg-cover"
           style={{
             backgroundImage:
               uploadedPic !== undefined
