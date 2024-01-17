@@ -14,12 +14,14 @@ export const ProfilePicture = ({
   isLink,
   withDisplayName,
   className,
+  containerClassName,
 }: {
   userId?: string
   size?: 'small' | 'large'
   isLink?: boolean
   withDisplayName?: boolean
   className?: string
+  containerClassName?: string
 }) => {
   const [user, setUser] = useState<IUserBrief | undefined>(undefined)
   const navigate = useNavigate()
@@ -32,7 +34,7 @@ export const ProfilePicture = ({
   }, [userId])
 
   return (
-    <div className={'flex items-center gap-4'}>
+    <div className={cn('flex items-center gap-4', containerClassName)}>
       <div
         className={cx(
           'relative',

@@ -38,7 +38,7 @@ export const Post = ({
     <div className="flex flex-col md:flex-row w-full gap-3 min-h-[200px] shadow-xl rounded-md">
       {post.picture !== undefined ? (
         <div
-          className="md:w-2/5 md:h-full h-64 bg-cover bg-center rounded-t-md md:rounded-l-md cursor-pointer"
+          className="md:w-2/5 md:h-full h-64 bg-cover bg-center rounded-t-md md:rounded-tr-none md:rounded-l-md cursor-pointer"
           style={{
             backgroundImage: `url(${PostService.getPostPicture(post._id)})`,
           }}
@@ -80,7 +80,7 @@ export const Post = ({
           )}
         </div>
 
-        <div className="mt-auto mb-6 md:mb-3 flex justify-between items-center">
+        <div className="mt-6 md:mt-auto mb-1 flex justify-between items-center">
           <div className="flex items-center gap-2">
             {tags.map((tag, index) => {
               return index < 3 ? <Tag key={tag._id} tag={tag} /> : undefined

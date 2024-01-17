@@ -44,7 +44,10 @@ export const NewComment = forwardRef<
 
   return (
     <div className="flex items-center gap-3 w-full">
-      <ProfilePicture userId={currentUser._id} />
+      <ProfilePicture
+        containerClassName={'hidden md:block'}
+        userId={currentUser._id}
+      />
       <div className="flex items-center gap-3 grow">
         <Input
           value={newComment}
@@ -53,8 +56,12 @@ export const NewComment = forwardRef<
           label={t('components.postDetail.writeComment')}
           ref={ref}
         />
-        <Button size={'icon'} onClick={submitComment}>
-          <Send size={'1.2rem'} className="stroke-gray-400" />
+        <Button
+          size={'icon'}
+          onClick={submitComment}
+          className={'bg-primary p-3'}
+        >
+          <Send size={'1.2rem'} className="stroke-white" />
         </Button>
       </div>
     </div>
