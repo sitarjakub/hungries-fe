@@ -13,10 +13,19 @@ export const Homepage = () => {
   const { toast } = useToast()
   const { t } = useTranslation()
 
-  const fetchIngredients = (newIngredient?: string) => {
-    IngredientsService.getIngredients(newIngredient, 5)
+  const fetchIngredients = (
+    newIngredient?: string,
+    currentIngredients?: MultiSelectItem[]
+  ) => {
+    const newIngredients = currentIngredients ?? ingredients
+
+    IngredientsService.getIngredients(
+      newIngredient,
+      5,
+      newIngredients.filter((i) => i.selected).map((i) => i.value)
+    )
       .then((res) => {
-        const newMultiselectItems = ingredients.filter((i) => i.selected)
+        const newMultiselectItems = newIngredients.filter((i) => i.selected)
         res.forEach((ingredient) => {
           if (!newMultiselectItems.some((i) => i.value === ingredient.value)) {
             newMultiselectItems.push({
@@ -49,7 +58,10 @@ export const Homepage = () => {
 
       <MultiSelect
         items={ingredients}
-        onSelectChange={setIngredients}
+        onSelectChange={(newIngredients) => {
+          setIngredients(newIngredients)
+          fetchIngredients(undefined, newIngredients)
+        }}
         onSearchChange={fetchIngredients}
         label={t('pages.homepage.searchLabel')}
       />

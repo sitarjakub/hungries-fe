@@ -144,12 +144,15 @@ export const PostEdit = ({ fetchPosts }: { fetchPosts: () => void }) => {
       })
   }
 
-  const fetchIngredients = (searchIngredient?: string) => {
+  const fetchIngredients = (
+    searchIngredient?: string,
+    currentIngredients?: MultiSelectItem[]
+  ) => {
+    const newIngredients = currentIngredients ?? multiselectIngredients
+
     IngredientsService.getIngredients(searchIngredient, 5)
       .then((res) => {
-        const newMultiselectItems = multiselectIngredients.filter(
-          (i) => i.selected
-        )
+        const newMultiselectItems = newIngredients.filter((i) => i.selected)
         res.forEach((ingredient) => {
           if (!newMultiselectItems.some((i) => i.value === ingredient.value)) {
             newMultiselectItems.push({
