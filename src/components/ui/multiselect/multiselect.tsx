@@ -10,21 +10,10 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover.tsx'
 import { Button } from '@/components/ui/button/button.tsx'
-
-export interface MultiSelectItem {
-  label: string
-  value: string
-  selected: boolean
-  color?: string
-}
-
-export interface MultiSelectProps {
-  label?: string
-  items: MultiSelectItem[]
-  onSelectChange?: (items: MultiSelectItem[]) => void
-  onSearchChange?: (search: string) => void
-  onAddItem?: (item: string) => void
-}
+import {
+  MultiSelectItem,
+  MultiSelectProps,
+} from '@/components/ui/multiselect/multiselect.interface.ts'
 
 export const MultiSelect = ({
   items,

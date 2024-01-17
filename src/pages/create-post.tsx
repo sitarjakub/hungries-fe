@@ -1,19 +1,16 @@
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { useToast } from '@/components/ui/use-toast'
-import { ChangeEvent, useEffect, useRef, useState } from 'react'
+import { ChangeEvent, useRef, useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button/button'
 import { Camera } from 'lucide-react'
-import {
-  MultiSelect,
-  MultiSelectItem,
-} from '@/components/ui/multiselect/multiselect'
 import { useTranslation } from 'react-i18next'
 import { PostService } from '@/services/posts/post.service'
-import { IngredientsService } from '@/services/ingredients/ingredients.service'
-import { TagsService } from '@/services/tags/tags.service.ts'
 import { HtmlEditor } from '@/components/ui/editor/html-editor.tsx'
+import { IngredientMultiselect } from '@/components/ui/multiselect/ingredient-multiselect.tsx'
+import { TagMultiselect } from '@/components/ui/multiselect/tag-multiselect.tsx'
+import { MultiSelectItem } from '@/components/ui/multiselect/multiselect.interface.ts'
 
 interface PostData {
   name: string
@@ -92,133 +89,6 @@ export const CreatePost = () => {
     }
   }
 
-  const createNewIngredient = (newIngredient: string) => {
-    if (
-      multiselectIngredients.some(
-        (i) => i.value === newIngredient.toLowerCase()
-      )
-    ) {
-      const newMultiselectItems = multiselectIngredients.map((i) =>
-        i.value === newIngredient.toLowerCase()
-          ? {
-              ...i,
-              selected: true,
-            }
-          : i
-      )
-      setMultiselectIngredients(newMultiselectItems)
-      return
-    }
-
-    IngredientsService.postIngredient({
-      value: newIngredient,
-    })
-      .then((res) => {
-        setMultiselectIngredients((prev) => [
-          ...prev,
-          {
-            value: res.value,
-            label: res.value.charAt(0).toUpperCase() + res.value.slice(1),
-            selected: true,
-          },
-        ])
-      })
-      .catch((err) => {
-        toast({
-          variant: 'error',
-          title: err.message ?? t('common.errors.server'),
-        })
-      })
-  }
-
-  const createNewTag = (newTag: string) => {
-    TagsService.createTag({
-      name: newTag,
-    })
-      .then((res) => {
-        setMultiselectTags((prev) => [
-          ...prev,
-          {
-            value: res._id,
-            label: `#${res.name}`,
-            selected: true,
-            color: res.color,
-          },
-        ])
-      })
-      .catch((err) => {
-        toast({
-          variant: 'error',
-          title: err.message ?? t('common.errors.server'),
-        })
-      })
-  }
-
-  const fetchIngredients = (
-    searchIngredient?: string,
-    currentIngredients?: MultiSelectItem[]
-  ) => {
-    const newIngredients = currentIngredients ?? multiselectIngredients
-
-    IngredientsService.getIngredients(
-      searchIngredient,
-      5,
-      newIngredients.filter((i) => i.selected).map((i) => i.value)
-    )
-      .then((res) => {
-        const newMultiselectItems = newIngredients.filter((i) => i.selected)
-        res.forEach((ingredient) => {
-          if (!newMultiselectItems.some((i) => i.value === ingredient.value)) {
-            newMultiselectItems.push({
-              value: ingredient.value,
-              label:
-                ingredient.value.charAt(0).toUpperCase() +
-                ingredient.value.slice(1),
-              selected: false,
-            })
-          }
-        })
-        setMultiselectIngredients(newMultiselectItems)
-      })
-      .catch((err) => {
-        toast({
-          variant: 'error',
-          title: err.message ?? t('common.errors.server'),
-        })
-      })
-  }
-
-  const fetchTags = (searchIngredient?: string) => {
-    TagsService.getTags(searchIngredient, 5)
-      .then((res) => {
-        const newMultiselectItems = multiselectTags.filter((i) => i.selected)
-        res.forEach((tag) => {
-          if (!newMultiselectItems.some((i) => i.value === tag._id)) {
-            newMultiselectItems.push({
-              value: tag._id,
-              label: `#${tag.name}`,
-              selected: false,
-              color: tag.color,
-            })
-          }
-        })
-        setMultiselectTags(newMultiselectItems)
-      })
-      .catch((err) => {
-        toast({
-          variant: 'error',
-          title: err.title ?? t('common.errors.server'),
-          description: err.message ?? t('common.errors.server'),
-        })
-      })
-  }
-
-  useEffect(() => {
-    fetchIngredients()
-    fetchTags()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
   return (
     <div className="flex flex-col h-full justify-center px-8 sm:w-2/3 sm:px-0 mx-auto">
       <h1 className="text-center text-4xl mb-10">
@@ -257,22 +127,15 @@ export const CreatePost = () => {
           placeholder={`${t('pages.createPost.description')}...`}
         />
 
-        <MultiSelect
-          items={multiselectIngredients}
-          onSelectChange={(newIngredients) => {
-            setMultiselectIngredients(newIngredients)
-            fetchIngredients(undefined, newIngredients)
-          }}
-          onSearchChange={fetchIngredients}
-          onAddItem={createNewIngredient}
+        <IngredientMultiselect
+          onChange={setMultiselectIngredients}
+          canAdd={true}
           label={t('pages.createPost.ingredients')}
         />
 
-        <MultiSelect
-          items={multiselectTags}
-          onSelectChange={setMultiselectTags}
-          onSearchChange={fetchTags}
-          onAddItem={createNewTag}
+        <TagMultiselect
+          onChange={setMultiselectTags}
+          canAdd={true}
           label={t('pages.createPost.tags')}
         />
 
