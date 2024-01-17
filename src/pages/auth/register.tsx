@@ -82,7 +82,7 @@ export const Register = () => {
           {...register('repeatPassword')}
           label={t('pages.register.repeatPassword')}
         />
-        <Button type="submit" variant="submit" disabled={loading}>
+        <Button type="submit" variant="submit" size="md" disabled={loading}>
           {t('pages.register.register')}
         </Button>
       </form>

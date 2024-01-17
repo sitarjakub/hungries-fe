@@ -160,7 +160,11 @@ export const CreatePost = () => {
   ) => {
     const newIngredients = currentIngredients ?? multiselectIngredients
 
-    IngredientsService.getIngredients(searchIngredient, 5)
+    IngredientsService.getIngredients(
+      searchIngredient,
+      5,
+      newIngredients.filter((i) => i.selected).map((i) => i.value)
+    )
       .then((res) => {
         const newMultiselectItems = newIngredients.filter((i) => i.selected)
         res.forEach((ingredient) => {
@@ -272,7 +276,7 @@ export const CreatePost = () => {
           label={t('pages.createPost.tags')}
         />
 
-        <Button type="submit" disabled={loading} variant={'submit'}>
+        <Button type="submit" disabled={loading} variant={'submit'} size="md">
           {t('pages.createPost.createPost')}
         </Button>
       </form>

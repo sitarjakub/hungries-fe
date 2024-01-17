@@ -150,7 +150,11 @@ export const PostEdit = ({ fetchPosts }: { fetchPosts: () => void }) => {
   ) => {
     const newIngredients = currentIngredients ?? multiselectIngredients
 
-    IngredientsService.getIngredients(searchIngredient, 5)
+    IngredientsService.getIngredients(
+      searchIngredient,
+      5,
+      newIngredients.filter((i) => i.selected).map((i) => i.value)
+    )
       .then((res) => {
         const newMultiselectItems = newIngredients.filter((i) => i.selected)
         res.forEach((ingredient) => {
@@ -308,7 +312,7 @@ export const PostEdit = ({ fetchPosts }: { fetchPosts: () => void }) => {
               label={t('components.postEdit.tags')}
             />
 
-            <Button variant={'submit'} className={'mt-4'}>
+            <Button variant={'submit'} size="md" className={'mt-4'}>
               {t('components.postEdit.submit')}
             </Button>
           </form>

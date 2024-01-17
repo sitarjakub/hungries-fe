@@ -62,7 +62,7 @@ export const Login = () => {
           label={t('pages.login.password')}
         />
 
-        <Button type="submit" variant="submit" disabled={loading}>
+        <Button type="submit" variant="submit" size="md" disabled={loading}>
           {t('pages.login.login')}
         </Button>
       </form>

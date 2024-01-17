@@ -109,8 +109,13 @@ export const MultiSelect = ({
               {items
                 .filter((i) => i.selected)
                 .map((item) => (
-                  <div
+                  <Button
                     key={item.value}
+                    type={'button'}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      selectItem(item)
+                    }}
                     className={cn(
                       'flex gap-1 flex-shrink-0 items-center rounded-sm px-2 py-1 text-xs font-semibold text-gray-700 hover:brightness-90 hover:line-through transition-all cursor-pointer',
                       item.color === undefined
@@ -123,7 +128,7 @@ export const MultiSelect = ({
                     <span onClick={() => selectItem(item)}>
                       <X className="h-4 cursor-pointer" />
                     </span>
-                  </div>
+                  </Button>
                 ))}
             </div>
           )}
