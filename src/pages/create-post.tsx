@@ -97,7 +97,7 @@ export const CreatePost = () => {
       <form onSubmit={handleSubmit(onSubmit)} className={'flex flex-col gap-6'}>
         <span
           onClick={() => picUploadRef.current?.click()}
-          className="mb-8 mx-auto flex items-center justify-center h-64 w-full rounded-md bg-gray-100 cursor-pointer bg-center bg-cover"
+          className="mb-8 mx-auto flex items-center justify-center h-64 w-full rounded-md bg-white cursor-pointer bg-center bg-cover"
           style={{
             backgroundImage:
               uploadedPic !== undefined

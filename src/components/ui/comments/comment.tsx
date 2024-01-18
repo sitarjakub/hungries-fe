@@ -69,7 +69,7 @@ export const Comment = ({ comment }: { comment: IComment }) => {
   return deleted ? undefined : (
     <div className="flex items-start gap-3 w-full">
       <ProfilePicture userId={comment.author} isLink={true} />
-      <div className="relative comment flex-grow bg-gray-100 rounded-md p-2">
+      <div className="relative comment flex-grow bg-white rounded-md p-2">
         <div className="flex items-center justify-between pb-1">
           <p className="text-sm text-gray-500">
             {author?.displayName ?? '...'}
@@ -82,7 +82,7 @@ export const Comment = ({ comment }: { comment: IComment }) => {
 
         <div
           className={cx(
-            'commentActions flex gap-2 absolute right-2 bottom-[-0.5rem] p-1.5 rounded-full bg-gray-100 transition-opacity duration-300',
+            'commentActions flex gap-2 absolute right-2 bottom-[-0.5rem] p-1.5 rounded-full bg-white transition-opacity duration-300',
             !liked && 'opacity-0'
           )}
         >

@@ -73,7 +73,7 @@ export const MultiSelect = ({
           )}
           <fieldset
             className={cn(
-              'absolute left-0 border border-black rounded-md w-full pl-2 transition-colors group-hover:bg-gray-100',
+              'absolute left-0 border border-black rounded-md w-full pl-2 transition-colors',
               label === undefined ? 'h-[45px] top-0' : 'h-[50px] top-[-5px]'
             )}
           >
@@ -89,7 +89,7 @@ export const MultiSelect = ({
           <ChevronsUpDown
             size={'1.3rem'}
             className={
-              'absolute top-1/2 right-4 translate-y-[-50%] stroke-gray-700'
+              'absolute top-1/2 right-4 translate-y-[-50%] stroke-gray-70'
             }
           />
 
@@ -106,10 +106,10 @@ export const MultiSelect = ({
                       selectItem(item)
                     }}
                     className={cn(
-                      'flex gap-1 flex-shrink-0 items-center rounded-sm px-2 py-1 text-xs font-semibold text-gray-700 hover:brightness-90 hover:line-through transition-all cursor-pointer',
+                      'flex gap-1 flex-shrink-0 items-center rounded-sm px-2 py-1 text-xs font-semibold hover:brightness-90 hover:line-through transition-all cursor-pointer',
                       item.color === undefined
-                        ? 'bg-gray-200'
-                        : `bg-[${item.color}]`
+                        ? 'bg-secondary text-secondary-foreground'
+                        : `bg-[${item.color}] text-text-primary`
                     )}
                     style={item.color ? { backgroundColor: item.color } : {}}
                   >

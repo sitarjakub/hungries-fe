@@ -14,7 +14,7 @@ export const Navbar = () => {
 
   return (
     <>
-      <div className="fixed top-0 right-0 z-50 px-8 bg-white h-14 w-full lg:w-3/5">
+      <div className="fixed top-0 right-0 z-50 px-8 bg-background h-14 w-full lg:w-3/5">
         <div className="flex h-full w-full mx-auto items-center justify-between md:hidden">
           <Button size={'icon'} onClick={() => setOpenSidebar((prev) => !prev)}>
             <Menu />

@@ -35,19 +35,19 @@ export const HtmlEditor = ({
 
   const buttons: Array<HTMLEditorButton | HTMLEditorSelect | 'divider'> = [
     {
-      icon: <BoldIcon size={'1rem'} />,
+      icon: <BoldIcon size={'1rem'} className={'stroke-secondary-foreground'} />,
       action: () => {
         setEditorState(RichUtils.toggleInlineStyle(editorState, 'BOLD'))
       },
     },
     {
-      icon: <ItalicIcon size={'1rem'} />,
+      icon: <ItalicIcon size={'1rem'} className={'stroke-secondary-foreground'} />,
       action: () => {
         setEditorState(RichUtils.toggleInlineStyle(editorState, 'ITALIC'))
       },
     },
     {
-      icon: <UnderlineIcon size={'1rem'} />,
+      icon: <UnderlineIcon size={'1rem'} className={'stroke-secondary-foreground'} />,
       action: () => {
         setEditorState(RichUtils.toggleInlineStyle(editorState, 'UNDERLINE'))
       },
@@ -73,7 +73,7 @@ export const HtmlEditor = ({
     },
     'divider',
     {
-      icon: <ListOrderedIcon size={'1rem'} />,
+      icon: <ListOrderedIcon size={'1rem'} className={'stroke-secondary-foreground'} />,
       action: () => {
         setEditorState(
           RichUtils.toggleBlockType(editorState, 'ordered-list-item')
@@ -81,7 +81,7 @@ export const HtmlEditor = ({
       },
     },
     {
-      icon: <List size={'1rem'} />,
+      icon: <List size={'1rem'} className={'stroke-secondary-foreground'} />,
       action: () => {
         setEditorState(
           RichUtils.toggleBlockType(editorState, 'unordered-list-item')
@@ -97,7 +97,7 @@ export const HtmlEditor = ({
   return (
     <div
       className={cn(
-        'flex flex-col border-2 rounded-xl border-gray-100',
+        'flex flex-col border-2 rounded-xl border-secondary',
         className
       )}
     >
