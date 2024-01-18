@@ -42,4 +42,7 @@ export const UserService = {
   followUser: (userId: string): Promise<IUser> => {
     return requestsAuth.post(`users/${userId}/follow`)
   },
+  deleteAccount: () => {
+    return requestsAuth.delete(`users`)
+  },
 }

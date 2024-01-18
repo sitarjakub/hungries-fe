@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { PostList } from '@/components/ui/post/post-list.tsx'
 import { useTranslation } from 'react-i18next'
-import { MultiSelectItem } from '@/components/ui/multiselect/multiselect.tsx'
 import { IngredientMultiselect } from '@/components/ui/multiselect/ingredient-multiselect.tsx'
+import { MultiSelectItem } from '@/components/ui/multiselect/multiselect.interface.ts'
 
 export const Homepage = () => {
   const { t } = useTranslation()

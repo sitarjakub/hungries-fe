@@ -76,7 +76,7 @@ export const Register = () => {
         <PasswordField
           {...register('password')}
           label={t('pages.register.password')}
-          strongPassword={password.length > 6}
+          strongPassword={password.length >= 6}
         />
         <PasswordField
           {...register('repeatPassword')}

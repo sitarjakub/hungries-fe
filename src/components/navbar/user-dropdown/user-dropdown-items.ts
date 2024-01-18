@@ -17,9 +17,19 @@ export const UserDropdownItems = (): UserDropdownItem[] => {
 
   const handleSwitchLanguage = () => {
     if (i18n.resolvedLanguage === 'en') {
-      i18n.changeLanguage('cs')
+      i18n.changeLanguage('cs').catch(() => {
+        toast({
+          title: t('pages.settings.languageChangeError'),
+          variant: 'error',
+        })
+      })
     } else {
-      i18n.changeLanguage('en')
+      i18n.changeLanguage('en').catch(() => {
+        toast({
+          title: t('pages.settings.languageChangeError'),
+          variant: 'error',
+        })
+      })
     }
   }
 
@@ -36,6 +46,10 @@ export const UserDropdownItems = (): UserDropdownItem[] => {
     {
       label: t('components.navbar.dropdown.profile'),
       action: () => navigate('/profile'),
+    },
+    {
+      label: t('components.navbar.dropdown.settings'),
+      action: () => navigate('/settings'),
     },
     {
       label: t('components.navbar.dropdown.createPost'),

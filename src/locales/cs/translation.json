@@ -3,7 +3,8 @@
         "errors": {
             "server": "Chyba serveru",
             "badRequest": "Špatný požadavek",
-            "unauthorized": "Neautorizovaný"
+            "unauthorized": "Neautorizovaný",
+            "languageError": "Při změně jazyka došlo k chybě"
         },
         "notLogged": "Nejste přihlášeni"
     },
@@ -20,6 +21,7 @@
             "account": "Účet",
             "dropdown": {
                 "profile": "Profil",
+                "settings": "Nastavení",
                 "createPost": "Vytvořit příspěvek",
                 "switchLanguage": "Přepnout jazyk",
                 "logout": "Odhlásit se"
@@ -110,6 +112,23 @@
         "notFound": {
             "description": "Tady zatím nic není",
             "backButton": "Zpátky domů"
+        },
+        "settings": {
+            "title": "Nastavení",
+            "language": "Jazyk",
+            "english": "Angličtina",
+            "czech": "Čeština",
+            "deleteAccount": "Smazat účet",
+            "deleteAccountModal": {
+                "title": "Jste si opravdu jistí?",
+                "description": "Po smazání účtu budou všechna Vaše data (včetně příspěvků) nenávratně smazána. Tuto akci nelze vrátit zpět.",
+                "cancel": "Zrušit",
+                "delete": "Smazat účet"
+            },
+            "messages": {
+                "accountDeleted": "Účet smazán",
+                "accountDeleteFailed": "Smazání účtu se pokazilo"
+            }
         }
     }
 }

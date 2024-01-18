@@ -26,7 +26,6 @@ export const NavbarLink = ({
   return (
     <Button
       variant={'link'}
-      size={'auto'}
       onClick={handleClick}
       className={cn(
         className,

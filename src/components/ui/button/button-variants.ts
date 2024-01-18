@@ -10,6 +10,7 @@ export const buttonVariants = cva(
           'bg-primary text-primary-foreground hover:bg-primary/90 font-sans',
         primary: 'bg-gray-100 text-black hover:bg-gray-200',
         link: 'underline-offset-4 hover:underline',
+        outline: 'border border-primary hover:bg-gray-50',
       },
       size: {
         default: 'h-auto w-auto',

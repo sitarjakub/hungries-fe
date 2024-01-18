@@ -3,7 +3,8 @@
         "errors": {
             "server": "Server error",
             "badRequest": "Bad request",
-            "unauthorized": "Unauthorized"
+            "unauthorized": "Unauthorized",
+            "languageError": "Error occurred while changing language"
         },
         "notLogged": "You're not logged in"
     },
@@ -20,6 +21,7 @@
             "account": "Account",
             "dropdown": {
                 "profile": "Profile",
+                "settings": "Settings",
                 "createPost": "Create post",
                 "switchLanguage": "Switch language",
                 "logout": "Logout"
@@ -110,6 +112,23 @@
         "notFound": {
             "description": "There's nothing to see here (yet)",
             "backButton": "Get back on the track"
+        },
+        "settings": {
+            "title": "Settings",
+            "language": "Language",
+            "english": "English",
+            "czech": "Czech",
+            "deleteAccount": "Delete account",
+            "deleteAccountModal": {
+                "title": "Are you absolutely sure?",
+                "description": "After deleting your account all your data (including posts) will be lost. This action is irreversible.",
+                "cancel": "Cancel",
+                "delete": "Delete account"
+            },
+            "messages": {
+                "accountDeleted": "Account deleted",
+                "accountDeleteFailed": "Account deletion failed"
+            }
         }
     }
 }
