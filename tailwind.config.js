@@ -28,6 +28,9 @@ module.exports = {
         'text-primary': 'var(--text-primary)',
         'text-secondary': 'var(--text-secondary)',
         background: 'var(--background)',
+        'background-secondary': 'var(--background-secondary)',
+
+        'gray-100': 'var(--gray-100)',
       },
       borderRadius: {
         lg: 'var(--radius)',

@@ -124,7 +124,7 @@ export const MultiSelect = ({
         </div>
       </PopoverTrigger>
 
-      <PopoverContent className="mt-2 rounded-md bg-white border border-black flex flex-col overflow-y-scroll no-scrollbar z-50 shadow-2xl">
+      <PopoverContent className="mt-2 rounded-md bg-background-secondary border border-black flex flex-col overflow-y-scroll no-scrollbar z-50 shadow-2xl">
         <Input
           value={search}
           onChange={handleSearchChange}

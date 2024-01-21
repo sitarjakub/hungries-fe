@@ -30,6 +30,9 @@
     --text-primary: #243f35;
     --text-secondary: #666;
     --background: #fdfeeb;
+    --background-secondary: #FFF;
+
+    --gray-100: #f3f4f6;
   }
 
   .dark {
@@ -43,6 +46,9 @@
     --text-primary: #FFF;
     --text-secondary: #666;
     --background: #003d53;
+    --background-secondary: #00222e;
+
+    --gray-100: #2b2b2b;
   }
   
   html {

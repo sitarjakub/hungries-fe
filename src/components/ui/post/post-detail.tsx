@@ -115,7 +115,7 @@ export const PostDetail = ({
               <Image className={'stroke-gray-200 h-24 w-24'} />
             )}
           </div>
-          <div className="relative w-full lg:w-3/5 lg:min-h-full px-4 bg-white lg:overflow-y-auto no-scrollbar">
+          <div className="relative w-full lg:w-3/5 lg:min-h-full px-4 bg-background lg:overflow-y-auto no-scrollbar">
             {tags.length > 0 && (
               <div
                 className={'absolute top-20 right-0 flex flex-col items-end'}

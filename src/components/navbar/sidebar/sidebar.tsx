@@ -74,7 +74,7 @@ export const Sidebar = ({
       {currentUser._id !== undefined ? (
         <div
           className={cn(
-            'w-full bg-white rounded-xl py-2 px-4 transition-all duration-500 overflow-hidden',
+            'w-full bg-background rounded-xl py-2 px-4 transition-all duration-500 overflow-hidden',
             userDropdownOpen
               ? `h-[${userDropdownRef?.current?.scrollHeight}px]`
               : 'h-16'
@@ -116,14 +116,18 @@ export const Sidebar = ({
         </div>
       ) : (
         <div
-          className={'flex flex-col items-start gap-4 bg-white rounded-xl p-4'}
+          className={
+            'flex flex-col items-start gap-4 bg-background rounded-xl p-4'
+          }
         >
           <Link to={'/login'}>{t('components.navbar.login')}</Link>
           <Link to={'/register'}>{t('components.navbar.register')}</Link>
         </div>
       )}
 
-      <div className={'w-full flex flex-col gap-8 bg-white rounded-xl p-8'}>
+      <div
+        className={'w-full flex flex-col gap-8 bg-background rounded-xl p-8'}
+      >
         {links.map((link) => (
           <Link
             key={link.to}
