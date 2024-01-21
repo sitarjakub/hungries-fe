@@ -35,19 +35,28 @@ export const HtmlEditor = ({
 
   const buttons: Array<HTMLEditorButton | HTMLEditorSelect | 'divider'> = [
     {
-      icon: <BoldIcon size={'1rem'} className={'stroke-secondary-foreground'} />,
+      icon: (
+        <BoldIcon size={'1rem'} className={'stroke-secondary-foreground'} />
+      ),
       action: () => {
         setEditorState(RichUtils.toggleInlineStyle(editorState, 'BOLD'))
       },
     },
     {
-      icon: <ItalicIcon size={'1rem'} className={'stroke-secondary-foreground'} />,
+      icon: (
+        <ItalicIcon size={'1rem'} className={'stroke-secondary-foreground'} />
+      ),
       action: () => {
         setEditorState(RichUtils.toggleInlineStyle(editorState, 'ITALIC'))
       },
     },
     {
-      icon: <UnderlineIcon size={'1rem'} className={'stroke-secondary-foreground'} />,
+      icon: (
+        <UnderlineIcon
+          size={'1rem'}
+          className={'stroke-secondary-foreground'}
+        />
+      ),
       action: () => {
         setEditorState(RichUtils.toggleInlineStyle(editorState, 'UNDERLINE'))
       },
@@ -73,7 +82,12 @@ export const HtmlEditor = ({
     },
     'divider',
     {
-      icon: <ListOrderedIcon size={'1rem'} className={'stroke-secondary-foreground'} />,
+      icon: (
+        <ListOrderedIcon
+          size={'1rem'}
+          className={'stroke-secondary-foreground'}
+        />
+      ),
       action: () => {
         setEditorState(
           RichUtils.toggleBlockType(editorState, 'ordered-list-item')

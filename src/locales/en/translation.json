@@ -118,6 +118,9 @@
             "language": "Language",
             "english": "English",
             "czech": "Czech",
+            "theme": "Theme",
+            "light": "Light",
+            "dark": "Dark",
             "deleteAccount": "Delete account",
             "deleteAccountModal": {
                 "title": "Are you absolutely sure?",

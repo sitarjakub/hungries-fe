@@ -24,9 +24,11 @@ import { CookieService } from '@/services/cookies/cookies.service.ts'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
 import { removeCurrentUser } from '@/redux/user/user-slice.ts'
+import { useTheme } from '@/hooks/use-theme.ts'
 
 export const Settings = () => {
   const { t, i18n } = useTranslation()
+  const { theme, setTheme } = useTheme()
   const navigate = useNavigate()
   const dispatch = useDispatch()
 
@@ -72,6 +74,16 @@ export const Settings = () => {
           <SelectContent>
             <SelectItem value={'en'}>{t('pages.settings.english')}</SelectItem>
             <SelectItem value={'cs'}>{t('pages.settings.czech')}</SelectItem>
+          </SelectContent>
+        </Select>
+
+        <Select value={theme} onValueChange={setTheme}>
+          <SelectTrigger>
+            <SelectValue placeholder={t('pages.settings.theme')} />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={'light'}>{t('pages.settings.light')}</SelectItem>
+            <SelectItem value={'dark'}>{t('pages.settings.dark')}</SelectItem>
           </SelectContent>
         </Select>
 

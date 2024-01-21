@@ -118,6 +118,9 @@
             "language": "Jazyk",
             "english": "Angličtina",
             "czech": "Čeština",
+            "theme": "Barvy",
+            "light": "Světlé",
+            "dark": "Tmavé",
             "deleteAccount": "Smazat účet",
             "deleteAccountModal": {
                 "title": "Jste si opravdu jistí?",

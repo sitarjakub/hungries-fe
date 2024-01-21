@@ -19,6 +19,32 @@
 }
 
 @layer base {
+  :root {
+    --primary: #f3604e;
+    --primary-foreground: #FFF;
+    --secondary: #f4bf4e;
+    --secondary-foreground: #FFF;
+    --success: #629848;
+    --warning: #FF9F0E;
+    --error: #B54141;
+    --text-primary: #243f35;
+    --text-secondary: #666;
+    --background: #fdfeeb;
+  }
+
+  .dark {
+    --primary: #f15a20;
+    --primary-foreground: #FFF;
+    --secondary: #f4bf4e;
+    --secondary-foreground: #FFF;
+    --success: #629848;
+    --warning: #FF9F0E;
+    --error: #B54141;
+    --text-primary: #FFF;
+    --text-secondary: #666;
+    --background: #003d53;
+  }
+  
   html {
     font-size: 14px;
     @media (min-width: 576px) {
