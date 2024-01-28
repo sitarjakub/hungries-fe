@@ -19,6 +19,7 @@ export const Homepage = () => {
 
       <PostList
         ingredients={ingredients.filter((i) => i.selected).map((i) => i.value)}
+        verified={true}
       />
     </div>
   )

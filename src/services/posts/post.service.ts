@@ -21,7 +21,9 @@ export const PostService = {
         data.ingredients && data.ingredients.length > 0
           ? `ingredients=${data.ingredients.join(',')}&`
           : ''
-      }${data.author ? `author=${data.author}&` : ''}`
+      }${data.author ? `author=${data.author}&` : ''}${
+        data.verified ? `verifiedOnly=${data.verified}` : ''
+      }`
     )
   },
   getSinglePost: (postId: string): Promise<IPost> => {

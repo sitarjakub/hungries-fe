@@ -26,6 +26,7 @@ export interface IPost extends IPostData {
 export interface IPostsFilter {
   ingredients?: string[]
   author?: string
+  verified?: boolean
 }
 
 export interface IPostsResponse {

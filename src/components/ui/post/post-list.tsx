@@ -14,9 +14,11 @@ import { useEditingPostUrl } from '@/hooks/use-editing-post-url.ts'
 export const PostList = ({
   ingredients,
   author,
+  verified,
 }: {
   ingredients?: string[]
   author?: string
+  verified?: boolean
 }) => {
   const [posts, setPosts] = useState<IPost[]>([])
   const { t } = useTranslation()
@@ -27,7 +29,7 @@ export const PostList = ({
   const [focusedComments, setFocusedComments] = useState<boolean>(false)
 
   const fetchPosts = () => {
-    PostService.getPosts({ ingredients, author })
+    PostService.getPosts({ ingredients, author, verified })
       .then((res) => {
         setPosts(res.posts)
       })
