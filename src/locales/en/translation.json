@@ -28,6 +28,7 @@
             }
         },
         "postActions": {
+            "linkCopied": "Link copied to clipboard",
             "postDeleted": "Post deleted"
         },
         "postDetail": {

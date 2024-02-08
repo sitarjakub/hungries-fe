@@ -1,4 +1,4 @@
-import { Heart, MessageCircle, Pencil, Trash2 } from 'lucide-react'
+import { Heart, MessageCircle, Pencil, Share, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button/button'
 import { IPost } from '@/services/posts/posts.interface'
 import { useState } from 'react'
@@ -26,6 +26,16 @@ export const PostActions = ({
     currentUser._id !== undefined && post.likes.includes(currentUser._id)
   )
   const { setEditingPostURL } = useEditingPostUrl()
+
+  const handleCopyLink = () => {
+    navigator.clipboard
+      .writeText(`${window.location.origin}?view=${post._id}`)
+      .then(() => {
+        toast({
+          title: t('components.postActions.linkCopied'),
+        })
+      })
+  }
 
   const likePost = () => {
     if (currentUser._id === undefined)
@@ -68,14 +78,18 @@ export const PostActions = ({
   return (
     <div className={cn('flex gap-3', containerClass)}>
       <Button
-        className={'hover:animate-bounce-once'}
+        className={'group flex gap-1 items-center'}
         size={'icon'}
         onClick={likePost}
       >
         <Heart
           size={'1rem'}
-          className={liked ? 'fill-red-400 stroke-red-400' : 'stroke-gray-400'}
+          className={cn(
+            'group-hover:animate-bounce-once',
+            liked ? 'fill-red-400 stroke-red-400' : 'stroke-text-primary'
+          )}
         />
+        <p>{post.likes.length}</p>
       </Button>
 
       <Button
@@ -83,7 +97,15 @@ export const PostActions = ({
         size={'icon'}
         onClick={commentsAction}
       >
-        <MessageCircle size={'1rem'} className="stroke-gray-400" />
+        <MessageCircle size={'1rem'} className="stroke-text-primary" />
+      </Button>
+
+      <Button
+        className={'hover:animate-bounce-once'}
+        size={'icon'}
+        onClick={handleCopyLink}
+      >
+        <Share size={'1rem'} className="stroke-text-primary" />
       </Button>
 
       {currentUser._id !== undefined && post.author === currentUser._id && (
@@ -93,7 +115,7 @@ export const PostActions = ({
             size={'icon'}
             onClick={() => setEditingPostURL(post._id)}
           >
-            <Pencil size={'1rem'} className="stroke-gray-400" />
+            <Pencil size={'1rem'} className="stroke-text-primary" />
           </Button>
 
           <Button
@@ -101,7 +123,7 @@ export const PostActions = ({
             size={'icon'}
             onClick={deletePost}
           >
-            <Trash2 size={'1rem'} className="stroke-gray-400" />
+            <Trash2 size={'1rem'} className="stroke-text-primary" />
           </Button>
         </>
       )}

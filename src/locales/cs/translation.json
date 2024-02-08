@@ -28,6 +28,7 @@
             }
         },
         "postActions": {
+            "linkCopied": "Odkaz zkopírován",
             "postDeleted": "Příspěvek smazán"
         },
         "postDetail": {
