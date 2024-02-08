@@ -89,7 +89,7 @@ export const PostDetail = ({
   }, [focusedComments])
 
   return (
-    <DialogContent className="w-11/12 h-[80vh] bg-transparent rounded-lg lg:w-2/3 noCloseButton overflow-y-auto no-scrollbar">
+    <DialogContent className="w-11/12 h-[80vh] bg-background-secondary/[.85] rounded-lg lg:w-2/3 noCloseButton overflow-y-auto no-scrollbar">
       <Button
         size={'icon'}
         className={'absolute top-2 right-2 z-10 lg:hidden'}
@@ -98,10 +98,10 @@ export const PostDetail = ({
         <X className={'stroke-white'} />
       </Button>
       {post !== undefined ? (
-        <div className="flex flex-col lg:flex-row max-h-[80vh]">
+        <div className="flex flex-col lg:flex-row-reverse max-h-[80vh] overflow-y-auto lg:overflow-y-visible no-scrollbar">
           <div
             className={cn(
-              'w-full lg:w-2/5 min-h-[200px] h-full bg-cover bg-center rounded-t-lg lg:rounded-t-none lg:rounded-l-lg brightness-75 lg:brightness-100',
+              'w-full lg:w-2/5 min-h-[200px] h-full bg-cover bg-center rounded-t-lg lg:rounded-t-none lg:rounded-r-lg brightness-75 lg:brightness-100',
               post.picture === undefined &&
                 'bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center'
             )}
@@ -115,56 +115,49 @@ export const PostDetail = ({
               <Image className={'stroke-gray-200 h-24 w-24'} />
             )}
           </div>
-          <div className="relative w-full lg:w-3/5 lg:min-h-full px-4 bg-background lg:overflow-y-auto no-scrollbar">
-            {tags.length > 0 && (
-              <div
-                className={'absolute top-20 right-0 flex flex-col items-end'}
-              >
-                {tags.map((tag) => (
-                  <Tag
-                    tag={tag}
-                    key={tag._id}
-                    className={'rounded-r-none rounded-l-xl text-xs p-1.5'}
-                  />
-                ))}
-              </div>
-            )}
+          <div className="relative w-full lg:w-3/5 lg:min-h-full px-8 lg:overflow-y-auto no-scrollbar">
+            <div className="relative lg:min-h-full pt-4 pb-16">
+              <ProfilePicture
+                userId={post.author}
+                isLink={true}
+                withDisplayName={true}
+              />
 
-            <div className="relative flex flex-col gap-12 lg:min-h-full pt-4 pb-16">
-              <div className="flex justify-between items-center">
-                <ProfilePicture
-                  userId={post.author}
-                  isLink={true}
-                  withDisplayName={true}
-                />
+              <h4 className={'text-2xl text-text-secondary mt-6 md:mt-12'}>
+                {post.name}
+              </h4>
 
+              {post.ingredients.length > 0 && (
+                <ul className={'list-disc list-inside mt-3'}>
+                  {post.ingredients.map((ingredient) => (
+                    <li key={`${post._id}-${ingredient}`}>{ingredient}</li>
+                  ))}
+                </ul>
+              )}
+
+              {tags.length > 0 && (
+                <div className={'flex flex-col items-start my-5'}>
+                  {tags.map((tag) => (
+                    <Tag tag={tag} key={tag._id} />
+                  ))}
+                </div>
+              )}
+
+              {post.description && (
+                <div
+                  className={'html-container'}
+                  dangerouslySetInnerHTML={{
+                    __html: post.description,
+                  }}
+                ></div>
+              )}
+
+              <div className={'absolute bottom-4 left-0'}>
                 <PostActions
                   post={post}
                   commentsAction={() => setFocusedComments(true)}
-                  containerClass="ml-auto"
                   fetchPosts={fetchPosts}
                 />
-              </div>
-
-              <div>
-                <h4 className="font-bold text-xl">{post.name}</h4>
-
-                {post.ingredients.length > 0 && (
-                  <ul className="ml-4 my-4 list-disc">
-                    {post.ingredients.map((ingredient) => {
-                      return <li key={ingredient}>{ingredient}</li>
-                    })}
-                  </ul>
-                )}
-
-                {post.description && (
-                  <div
-                    className={'html-container'}
-                    dangerouslySetInnerHTML={{
-                      __html: post.description,
-                    }}
-                  ></div>
-                )}
               </div>
             </div>
             <div ref={commentsRef} className="pb-10">

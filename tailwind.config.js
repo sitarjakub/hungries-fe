@@ -18,19 +18,21 @@ module.exports = {
         body: ['Poppins', 'Roboto', 'sans-serif', 'arial'],
       },
       colors: {
-        primary: 'var(--primary)',
-        'primary-foreground': 'var(--primary-foreground)',
-        secondary: 'var(--secondary)',
-        'secondary-foreground': 'var(--secondary-foreground)',
-        success: 'var(--success)',
-        warning: 'var(--warning)',
-        error: 'var(--error)',
-        'text-primary': 'var(--text-primary)',
-        'text-secondary': 'var(--text-secondary)',
-        background: 'var(--background)',
-        'background-secondary': 'var(--background-secondary)',
+        primary: 'rgb(var(--primary) / <alpha-value>)',
+        'primary-foreground': 'rgb(var(--primary-foreground) / <alpha-value>)',
+        secondary: 'rgb(var(--secondary) / <alpha-value>)',
+        'secondary-foreground':
+          'rgb(var(--secondary-foreground) / <alpha-value>)',
+        success: 'rgb(var(--success) / <alpha-value>)',
+        warning: 'rgb(var(--warning) / <alpha-value>)',
+        error: 'rgb(var(--error) / <alpha-value>)',
+        'text-primary': 'rgb(var(--text-primary) / <alpha-value>)',
+        'text-secondary': 'rgb(var(--text-secondary) / <alpha-value>)',
+        background: 'rgb(var(--background) / <alpha-value>)',
+        'background-secondary':
+          'rgb(var(--background-secondary) / <alpha-value>)',
 
-        'gray-100': 'var(--gray-100)',
+        'gray-100': 'rgb(var(--gray-100) / <alpha-value>)',
       },
       borderRadius: {
         lg: 'var(--radius)',
