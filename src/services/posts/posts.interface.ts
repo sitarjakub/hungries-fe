@@ -21,6 +21,7 @@ export interface IPost extends IPostData {
   picture?: string
   likes: string[]
   comments: string[]
+  createdAt: number
 }
 
 export interface IPostsFilter {

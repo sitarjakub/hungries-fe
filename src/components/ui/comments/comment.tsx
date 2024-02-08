@@ -10,6 +10,7 @@ import { toast } from '@/components/ui/use-toast.ts'
 import { useTranslation } from 'react-i18next'
 import { cx } from 'class-variance-authority'
 import { ProfilePicture } from '@/components/ui/profile-picture.tsx'
+import { formatDate } from '@/services/format/format-date.ts'
 
 export const Comment = ({ comment }: { comment: IComment }) => {
   const currentUser = useAppSelector((state) => state.user)
@@ -68,14 +69,20 @@ export const Comment = ({ comment }: { comment: IComment }) => {
 
   return deleted ? undefined : (
     <div className="flex items-start gap-3 w-full">
-      <ProfilePicture userId={comment.author} isLink={true} />
-      <div className="relative comment flex-grow bg-white rounded-md p-2">
+      <ProfilePicture
+        userId={comment.author}
+        isLink={true}
+        className={'mt-2'}
+        containerClassName={'hidden md:flex'}
+      />
+
+      <div className="relative comment flex-grow bg-white rounded-xl py-3 px-4">
         <div className="flex items-center justify-between pb-1">
           <p className="text-sm text-gray-500">
             {author?.displayName ?? '...'}
           </p>
-          <p className="text-sm text-gray-500 italic">
-            {new Date(comment.createdAt).toLocaleString()}
+          <p className="text-xs text-gray-500 italic">
+            {formatDate(comment.createdAt)}
           </p>
         </div>
         <p className="text-sm flex-grow">{comment.content}</p>

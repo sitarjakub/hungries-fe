@@ -59,9 +59,9 @@ export const NewComment = forwardRef<
         <Button
           size={'icon'}
           onClick={submitComment}
-          className={'bg-primary p-3'}
+          className={'bg-primary hover:brightness-90 transition-all p-2'}
         >
-          <Send size={'1.2rem'} className="stroke-white" />
+          <Send size={'1rem'} className="stroke-white mt-[1px] mr-[1px]" />
         </Button>
       </div>
     </div>

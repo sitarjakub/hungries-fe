@@ -15,6 +15,9 @@ import { useOpenedPostUrl } from '@/hooks/use-opened-post-url.ts'
 import { ProfilePicture } from '@/components/ui/profile-picture.tsx'
 import { Button } from '@/components/ui/button/button.tsx'
 import { Tag } from '@/components/ui/tag.tsx'
+import { IUserBrief } from '@/services/users/users.interface.ts'
+import { UserService } from '@/services/users/users.service.ts'
+import { formatDate } from '@/services/format/format-date.ts'
 
 export const PostDetail = ({
   fetchPosts,
@@ -29,6 +32,7 @@ export const PostDetail = ({
   const { openedPostId, removeOpenedPostURL } = useOpenedPostUrl()
 
   const [post, setPost] = useState<IPost>()
+  const [author, setAuthor] = useState<IUserBrief>()
 
   const [tags, setTags] = useState<ITag[]>([])
 
@@ -54,6 +58,18 @@ export const PostDetail = ({
             toast({
               title: err.title,
               description: err.message,
+              variant: 'error',
+            })
+          })
+
+        UserService.getUserBrief(res.author)
+          .then((res) => {
+            setAuthor(res)
+          })
+          .catch((err) => {
+            toast({
+              title: err.title,
+              description: err.description,
               variant: 'error',
             })
           })
@@ -89,10 +105,10 @@ export const PostDetail = ({
   }, [focusedComments])
 
   return (
-    <DialogContent className="w-11/12 h-[80vh] bg-background-secondary/[.85] rounded-lg lg:w-2/3 noCloseButton overflow-y-auto no-scrollbar">
+    <DialogContent className="w-11/12 h-[80vh] bg-background-secondary/[.85] border-2 border-text-primary rounded-lg lg:w-2/3 noCloseButton overflow-y-auto no-scrollbar">
       <Button
         size={'icon'}
-        className={'absolute top-2 right-2 z-10 lg:hidden'}
+        className={'absolute top-2 right-2 z-10 lg:hidden p-1 bg-black/20'}
         onClick={removeOpenedPostURL}
       >
         <X className={'stroke-white'} />
@@ -117,11 +133,17 @@ export const PostDetail = ({
           </div>
           <div className="relative w-full lg:w-3/5 lg:min-h-full px-8 lg:overflow-y-auto no-scrollbar">
             <div className="relative lg:min-h-full pt-4 pb-16">
-              <ProfilePicture
-                userId={post.author}
-                isLink={true}
-                withDisplayName={true}
-              />
+              {author !== undefined && (
+                <div className={'flex items-center gap-2'}>
+                  <ProfilePicture userData={author} isLink={true} />
+                  <div>
+                    <p className={'text-xs'}>{author.displayName}</p>
+                    <p className={'ml-2 text-xs italic text-text-secondary'}>
+                      {formatDate(post.createdAt)}
+                    </p>
+                  </div>
+                </div>
+              )}
 
               <h4 className={'text-2xl text-text-secondary mt-6 md:mt-12'}>
                 {post.name}
@@ -136,7 +158,11 @@ export const PostDetail = ({
               )}
 
               {tags.length > 0 && (
-                <div className={'flex flex-col items-start my-5'}>
+                <div
+                  className={
+                    'flex gap-3 items-center my-5 w-full overflow-x-auto no-scrollbar'
+                  }
+                >
                   {tags.map((tag) => (
                     <Tag tag={tag} key={tag._id} />
                   ))}
@@ -160,14 +186,19 @@ export const PostDetail = ({
                 />
               </div>
             </div>
+
             <div ref={commentsRef} className="pb-10">
               <NewComment
                 ref={newCommentRef}
                 postId={post._id}
                 onSubmit={handleAddComment}
               />
-              <p className="my-3">{t('components.postDetail.comments')}</p>
-              <CommentsList comments={comments} />
+              {comments.length > 0 && (
+                <>
+                  <p className="my-3">{t('components.postDetail.comments')}</p>
+                  <CommentsList comments={comments} />
+                </>
+              )}
             </div>
           </div>
         </div>

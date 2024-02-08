@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils.ts'
 
 export const ProfilePicture = ({
   userId,
+  userData,
   size,
   isLink,
   withDisplayName,
@@ -17,6 +18,7 @@ export const ProfilePicture = ({
   containerClassName,
 }: {
   userId?: string
+  userData?: IUserBrief
   size?: 'small' | 'large'
   isLink?: boolean
   withDisplayName?: boolean
@@ -27,11 +29,16 @@ export const ProfilePicture = ({
   const navigate = useNavigate()
 
   useEffect(() => {
-    userId &&
+    if (userData !== undefined) {
+      setUser(userData)
+      return
+    }
+    if (userId !== undefined) {
       UserService.getUserBrief(userId).then((res) => {
         setUser(res)
       })
-  }, [userId])
+    }
+  }, [userId, userData])
 
   return (
     <div className={cn('flex items-center gap-4', containerClassName)}>
