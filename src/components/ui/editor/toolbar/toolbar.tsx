@@ -10,7 +10,7 @@ import {
 
 export const Toolbar = ({ buttons }: HTMLEditorToolbar) => {
   return (
-    <div className={'flex items-center gap-4 p-2 bg-secondary'}>
+    <div className={'flex items-center gap-4 p-2 bg-secondary rounded-t-lg'}>
       {buttons.map((item, index) => {
         if (item === 'divider') {
           return (
@@ -53,6 +53,7 @@ export const Toolbar = ({ buttons }: HTMLEditorToolbar) => {
               e.preventDefault()
               item.action()
             }}
+            className={'hover:scale-125 transition-transform'}
           >
             {item.icon}
           </Button>

@@ -35,7 +35,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label !== undefined && (
           <label
             className={
-              'absolute top-0 left-0 z-20 text-[12px] translate-x-[14px] translate-y-[-9px] transition-transform text-gray-500'
+              'absolute top-0 left-0 z-20 text-[12px] translate-x-[14px] translate-y-[-9px] transition-transform text-text-primary'
             }
           >
             {label}
@@ -53,7 +53,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         />
         <fieldset
           className={cn(
-            'absolute left-0 border border-black rounded-md w-full pl-2',
+            'absolute left-0 border border-text-primary rounded-md w-full pl-2',
             label === undefined ? 'h-[45px] top-0' : 'h-[50px] top-[-5px]',
             fieldSetClassName
           )}
