@@ -1,4 +1,4 @@
-import { IComment } from '@/services/posts/posts.interface'
+import { IComment } from '@/services/posts/posts.interface.ts'
 import { UserService } from '@/services/users/users.service.ts'
 import { useEffect, useState } from 'react'
 import { IUserBrief } from '@/services/users/users.interface.ts'

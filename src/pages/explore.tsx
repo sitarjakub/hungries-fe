@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PostList } from '@/components/ui/post/post-list.tsx'
+import { PostList } from '@/components/post/post-list.tsx'
 import { useTranslation } from 'react-i18next'
 import { IngredientMultiselect } from '@/components/ui/multiselect/ingredient-multiselect.tsx'
 import { MultiSelectItem } from '@/components/ui/multiselect/multiselect.interface.ts'

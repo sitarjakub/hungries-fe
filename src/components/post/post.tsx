@@ -1,6 +1,6 @@
-import { IPost } from '@/services/posts/posts.interface'
-import { Skeleton } from '@/components/ui/skeleton'
-import { PostActions } from '@/components/ui/post/post-actions.tsx'
+import { IPost } from '@/services/posts/posts.interface.ts'
+import { Skeleton } from '@/components/ui/skeleton.tsx'
+import { PostActions } from '@/components/post/post-actions.tsx'
 import { PostService } from '@/services/posts/post.service.ts'
 
 export const Post = ({

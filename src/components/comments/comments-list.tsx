@@ -1,5 +1,5 @@
-import { IComment } from '@/services/posts/posts.interface'
-import { Comment } from '@/components/ui/comments/comment.tsx'
+import { IComment } from '@/services/posts/posts.interface.ts'
+import { Comment } from '@/components/comments/comment.tsx'
 import { useTranslation } from 'react-i18next'
 
 export const CommentsList = ({ comments }: { comments: IComment[] }) => {
