@@ -1,5 +1,6 @@
 import {
   IComment,
+  ICommentsResponse,
   IPost,
   IPostData,
   IPostsFilter,
@@ -44,8 +45,16 @@ export const PostService = {
       formData as FormData
     )
   },
-  getPostComments: (postId: string): Promise<IComment[]> => {
-    return requests.get(`posts/${postId}/comments`)
+  getPostComments: (
+    postId: string,
+    page?: number,
+    limit?: number
+  ): Promise<ICommentsResponse> => {
+    return requests.get(
+      `posts/${postId}/comments?${page !== undefined ? `page=${page}&` : ''}${
+        limit !== undefined ? `limit=${limit}` : ''
+      }`
+    )
   },
   postComment: (postId: string, content: string): Promise<IComment> => {
     return requestsAuth.post(`posts/${postId}/comments`, { content })

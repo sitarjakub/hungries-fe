@@ -37,3 +37,9 @@ export interface IPostsResponse {
   page: number
   totalPage: number
 }
+
+export interface ICommentsResponse {
+  comments: IComment[]
+  page: number
+  totalPage: number
+}

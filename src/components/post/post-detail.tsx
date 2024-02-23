@@ -30,6 +30,7 @@ export const PostDetail = ({
 }) => {
   const { t } = useTranslation()
   const { openedPostId, removeOpenedPostURL } = useOpenedPostUrl()
+  const containerRef = useRef<HTMLDivElement>(null)
 
   const [post, setPost] = useState<IPost>()
   const [author, setAuthor] = useState<IUserBrief>()
@@ -40,8 +41,57 @@ export const PostDetail = ({
   const newCommentRef = useRef<HTMLInputElement>(null)
   const [comments, setComments] = useState<IComment[]>([])
 
+  const [commentsPage, setCommentsPage] = useState(0)
+  const [commentsLastPage, setCommentsLastPage] = useState(1)
+  const [commentsLoading, setCommentsLoading] = useState(false)
+
   const handleAddComment = (comment: IComment) => {
     setComments((prev) => [...prev, comment])
+  }
+
+  const fetchComments = (page: number = 1) => {
+    if (post === undefined) return
+
+    setCommentsLoading(true)
+    PostService.getPostComments(post._id, page, 5)
+      .then((res) => {
+        setComments((prev) =>
+          page === 1 ? res.comments : [...prev, ...res.comments]
+        )
+        setCommentsPage(res.page)
+        setCommentsLastPage(res.totalPage)
+      })
+      .catch((err) => {
+        toast({
+          title: err.title,
+          description: err.message,
+          variant: 'error',
+        })
+      })
+      .finally(() => setCommentsLoading(false))
+  }
+
+  const handleScroll = () => {
+    console.log({
+      undefinedPost: post !== undefined,
+      commentsLoading: !commentsLoading,
+      lastPage: commentsLastPage > commentsPage,
+      containerNull: containerRef.current !== null,
+      atBottom:
+        containerRef.current !== null &&
+        containerRef.current.clientHeight - containerRef.current.scrollTop <=
+          containerRef.current.clientHeight + 50,
+    })
+
+    if (
+      post !== undefined &&
+      !commentsLoading &&
+      commentsLastPage > commentsPage &&
+      containerRef.current !== null &&
+      containerRef.current.clientHeight - containerRef.current.scrollTop <=
+        containerRef.current.clientHeight + 50
+    )
+      fetchComments(commentsPage + 1)
   }
 
   useEffect(() => {
@@ -73,18 +123,6 @@ export const PostDetail = ({
               variant: 'error',
             })
           })
-
-        PostService.getPostComments(res._id)
-          .then((res) => {
-            setComments(res)
-          })
-          .catch((err) => {
-            toast({
-              title: err.title,
-              description: err.message,
-              variant: 'error',
-            })
-          })
       })
       .catch((err) => {
         toast({
@@ -103,6 +141,20 @@ export const PostDetail = ({
       newCommentRef.current?.focus()
     }
   }, [focusedComments])
+
+  useEffect(() => {
+    handleScroll()
+
+    const currentContainer = containerRef.current
+    if (currentContainer !== null)
+      currentContainer.addEventListener('scroll', handleScroll)
+
+    return () => {
+      if (currentContainer !== null)
+        currentContainer.removeEventListener('scroll', handleScroll)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [commentsPage, commentsLoading, post])
 
   return (
     <DialogContent className="w-11/12 h-[80vh] bg-background-secondary/[.85] border-2 border-text-primary rounded-lg lg:w-2/3 noCloseButton overflow-y-auto no-scrollbar">
@@ -131,7 +183,10 @@ export const PostDetail = ({
               <Image className={'stroke-gray-200 h-24 w-24'} />
             )}
           </div>
-          <div className="relative w-full lg:w-3/5 lg:min-h-full px-8 lg:overflow-y-auto no-scrollbar">
+          <div
+            ref={containerRef}
+            className="relative w-full lg:w-3/5 lg:min-h-full px-8 lg:overflow-y-auto no-scrollbar"
+          >
             <div className="relative lg:min-h-full pt-4 pb-16">
               {author !== undefined && (
                 <div className={'flex items-center gap-2'}>

@@ -72,10 +72,8 @@ export const PostList = ({
       fetchPosts(currentPage + 1)
   }
 
-  useEffect(() => {
-    fetchPosts()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ingredients, author])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(fetchPosts, [ingredients, author])
 
   useEffect(() => {
     handleScroll()
