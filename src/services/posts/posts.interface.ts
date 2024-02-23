@@ -25,11 +25,15 @@ export interface IPost extends IPostData {
 }
 
 export interface IPostsFilter {
+  page?: number
   ingredients?: string[]
   author?: string
   verified?: boolean
+  limit?: number
 }
 
 export interface IPostsResponse {
   posts: IPost[]
+  page: number
+  totalPage: number
 }

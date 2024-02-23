@@ -16,15 +16,17 @@ export const PostService = {
     return requestsAuth.post('posts', data)
   },
   getPosts: (data: IPostsFilter): Promise<IPostsResponse> => {
-    return requests.get(
-      `posts?${
-        data.ingredients && data.ingredients.length > 0
-          ? `ingredients=${data.ingredients.join(',')}&`
-          : ''
-      }${data.author ? `author=${data.author}&` : ''}${
-        data.verified ? `verifiedOnly=${data.verified}` : ''
-      }`
-    )
+    const endpoint = `posts?${
+      data.page !== undefined ? `page=${data.page}&` : ''
+    }${
+      data.ingredients && data.ingredients.length > 0
+        ? `ingredients=${data.ingredients.join(',')}&`
+        : ''
+    }${data.author ? `author=${data.author}&` : ''}${
+      data.verified ? `verifiedOnly=${data.verified}&` : ''
+    }${data.limit !== undefined ? `limit=${data.limit}` : ''}`
+
+    return requests.get(endpoint)
   },
   getSinglePost: (postId: string): Promise<IPost> => {
     return requests.get(`posts/${postId}`)

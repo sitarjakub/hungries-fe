@@ -28,10 +28,17 @@ export const PostList = ({
   const { editingPostId, removeEditingPostURL } = useEditingPostUrl()
   const [focusedComments, setFocusedComments] = useState<boolean>(false)
 
-  const fetchPosts = () => {
-    PostService.getPosts({ ingredients, author, verified })
+  const [currentPage, setCurrentPage] = useState(0)
+  const [totalPage, setTotalPage] = useState(1)
+  const [loading, setLoading] = useState(false)
+
+  const fetchPosts = (page: number = 1) => {
+    setLoading(true)
+    PostService.getPosts({ page, limit: 10, ingredients, author, verified })
       .then((res) => {
-        setPosts(res.posts)
+        setPosts((prev) => (page === 1 ? res.posts : [...prev, ...res.posts]))
+        setCurrentPage(res.page)
+        setTotalPage(res.totalPage)
       })
       .catch((err) => {
         toast({
@@ -39,6 +46,7 @@ export const PostList = ({
           title: err.message ?? t('common.errors.server'),
         })
       })
+      .finally(() => setLoading(false))
   }
 
   const handleOpenChange = (open: boolean) => {
@@ -52,10 +60,32 @@ export const PostList = ({
     if (!open) removeEditingPostURL()
   }
 
+  const handleScroll = () => {
+    if (
+      !loading &&
+      currentPage < totalPage &&
+      (window.innerHeight + document.documentElement.scrollTop ===
+        document.documentElement.offsetHeight ||
+        document.documentElement.offsetHeight <=
+          window.innerHeight + document.documentElement.scrollTop)
+    )
+      fetchPosts(currentPage + 1)
+  }
+
   useEffect(() => {
     fetchPosts()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ingredients, author])
+
+  useEffect(() => {
+    handleScroll()
+    window.addEventListener('scroll', handleScroll)
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentPage, loading, posts])
 
   return (
     <div className="flex flex-col w-full gap-8 mt-10">
