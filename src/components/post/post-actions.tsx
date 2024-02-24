@@ -22,10 +22,12 @@ export const PostActions = ({
 }) => {
   const currentUser = useAppSelector((state) => state.user)
   const { t } = useTranslation()
+  const { setEditingPostURL } = useEditingPostUrl()
+
   const [liked, setLiked] = useState<boolean>(
     currentUser._id !== undefined && post.likes.includes(currentUser._id)
   )
-  const { setEditingPostURL } = useEditingPostUrl()
+  const [likesCount, setLikesCount] = useState<number>(post.likes.length)
 
   const handleCopyLink = () => {
     navigator.clipboard
@@ -48,10 +50,12 @@ export const PostActions = ({
     setLiked((prev) => !prev)
     PostService.likePost(post._id)
       .then((newPost) => {
-        setLiked(
+        const isLiked =
           currentUser._id !== undefined &&
-            newPost.likes.includes(currentUser._id)
-        )
+          newPost.likes.includes(currentUser._id)
+
+        setLiked(isLiked)
+        if (isLiked) setLikesCount((prev) => prev + 1)
       })
       .catch((err) => {
         toast({
@@ -89,7 +93,7 @@ export const PostActions = ({
             liked ? 'fill-red-400 stroke-red-400' : 'stroke-text-primary'
           )}
         />
-        <p>{post.likes.length}</p>
+        <p>{likesCount}</p>
       </Button>
 
       <Button
