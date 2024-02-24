@@ -80,6 +80,7 @@ export const Profile = () => {
                 variant="primary"
                 onClick={handleFollow}
                 className={cx(
+                  'px-8 py-2',
                   !following && 'bg-blue-700 text-white hover:bg-blue-500'
                 )}
               >
@@ -87,9 +88,9 @@ export const Profile = () => {
                   ? t('pages.userProfile.following')
                   : t('pages.userProfile.follow')}
               </Button>
-              <Button variant="primary">
-                {t('pages.userProfile.message')}
-              </Button>
+              {/*<Button variant="primary" className={'px-8 py-2'}>*/}
+              {/*  {t('pages.userProfile.message')}*/}
+              {/*</Button>*/}
             </div>
           </div>
         </div>
