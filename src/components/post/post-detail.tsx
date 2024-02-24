@@ -56,7 +56,14 @@ export const PostDetail = ({
     PostService.getPostComments(post._id, page, 5)
       .then((res) => {
         setComments((prev) =>
-          page === 1 ? res.comments : [...prev, ...res.comments]
+          page === 1
+            ? res.comments
+            : [
+                ...prev,
+                ...res.comments.filter(
+                  (c) => !prev.some((p) => p._id === c._id)
+                ),
+              ]
         )
         setCommentsPage(res.page)
         setCommentsLastPage(res.totalPage)
@@ -90,9 +97,7 @@ export const PostDetail = ({
         setPost(res)
 
         PostService.getPostsTags(res._id)
-          .then((res) => {
-            setTags(res)
-          })
+          .then(setTags)
           .catch((err) => {
             toast({
               title: err.title,
@@ -144,6 +149,9 @@ export const PostDetail = ({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [commentsPage, commentsLoading, post])
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(fetchComments, [post?._id])
 
   return (
     <DialogContent className="w-11/12 h-[80vh] bg-background-secondary/[.85] border-2 border-text-primary rounded-lg lg:w-2/3 noCloseButton overflow-y-auto no-scrollbar">
