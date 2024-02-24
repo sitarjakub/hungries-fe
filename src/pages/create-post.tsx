@@ -94,27 +94,25 @@ export const CreatePost = () => {
       <h1 className="text-center text-4xl mb-10">
         {t('pages.createPost.createPost')}
       </h1>
+      <div
+        className="mb-8 mx-auto flex items-center justify-center h-64 w-full rounded-md bg-white cursor-pointer bg-center bg-cover"
+        onClick={() => picUploadRef.current?.click()}
+      >
+        {uploadedPic !== undefined ? (
+          <img
+            src={URL.createObjectURL(uploadedPic)}
+            alt="Uploaded image"
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <Camera className="stroke-gray-300" size={'4rem'} />
+        )}
+      </div>
       <form onSubmit={handleSubmit(onSubmit)} className={'flex flex-col gap-6'}>
-        <span
-          onClick={() => picUploadRef.current?.click()}
-          className="mb-8 mx-auto flex items-center justify-center h-64 w-full rounded-md bg-white cursor-pointer bg-center bg-cover"
-          style={{
-            backgroundImage:
-              uploadedPic !== undefined
-                ? `url(${URL.createObjectURL(uploadedPic)})`
-                : 'none',
-          }}
-        >
-          {uploadedPic === undefined && (
-            <Camera className="stroke-gray-300" size={'4rem'} />
-          )}
-        </span>
         <input
           id="uploadPicInput"
           ref={picUploadRef}
-          onChange={(e) => {
-            handlePicChange(e)
-          }}
+          onChange={(e) => handlePicChange(e)}
           type="file"
           multiple={false}
           className="hidden"

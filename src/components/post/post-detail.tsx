@@ -72,17 +72,6 @@ export const PostDetail = ({
   }
 
   const handleScroll = () => {
-    console.log({
-      undefinedPost: post !== undefined,
-      commentsLoading: !commentsLoading,
-      lastPage: commentsLastPage > commentsPage,
-      containerNull: containerRef.current !== null,
-      atBottom:
-        containerRef.current !== null &&
-        containerRef.current.clientHeight - containerRef.current.scrollTop <=
-          containerRef.current.clientHeight + 50,
-    })
-
     if (
       post !== undefined &&
       !commentsLoading &&
