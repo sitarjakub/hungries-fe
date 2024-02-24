@@ -55,7 +55,7 @@ export const PostActions = ({
           newPost.likes.includes(currentUser._id)
 
         setLiked(isLiked)
-        if (isLiked) setLikesCount((prev) => prev + 1)
+        setLikesCount((prev) => (isLiked ? prev + 1 : prev - 1))
       })
       .catch((err) => {
         toast({
