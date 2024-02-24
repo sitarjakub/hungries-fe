@@ -1,4 +1,4 @@
-import { Heart, Pencil, Share, Trash2 } from 'lucide-react'
+import { Heart, Pencil, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button/button.tsx'
 import { IPost } from '@/services/posts/posts.interface.ts'
 import { useState } from 'react'
@@ -28,15 +28,15 @@ export const PostActions = ({
   )
   const [likesCount, setLikesCount] = useState<number>(post.likes.length)
 
-  const handleCopyLink = () => {
-    navigator.clipboard
-      .writeText(`${window.location.origin}?view=${post._id}`)
-      .then(() => {
-        toast({
-          title: t('components.postActions.linkCopied'),
-        })
-      })
-  }
+  // const handleCopyLink = () => {
+  //   navigator.clipboard
+  //     .writeText(`${window.location.origin}?view=${post._id}`)
+  //     .then(() => {
+  //       toast({
+  //         title: t('components.postActions.linkCopied'),
+  //       })
+  //     })
+  // }
 
   const likePost = () => {
     if (currentUser._id === undefined)
@@ -103,13 +103,13 @@ export const PostActions = ({
       {/*  <MessageCircle size={'1rem'} className="stroke-text-primary" />*/}
       {/*</Button>*/}
 
-      <Button
-        className={'hover:animate-bounce-once'}
-        size={'icon'}
-        onClick={handleCopyLink}
-      >
-        <Share size={'1rem'} className="stroke-text-primary" />
-      </Button>
+      {/*<Button*/}
+      {/*  className={'hover:animate-bounce-once'}*/}
+      {/*  size={'icon'}*/}
+      {/*  onClick={handleCopyLink}*/}
+      {/*>*/}
+      {/*  <Share size={'1rem'} className="stroke-text-primary" />*/}
+      {/*</Button>*/}
 
       {currentUser._id !== undefined && post.author === currentUser._id && (
         <>
