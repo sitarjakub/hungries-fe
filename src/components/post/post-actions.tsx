@@ -1,4 +1,4 @@
-import { Heart, MessageCircle, Pencil, Share, Trash2 } from 'lucide-react'
+import { Heart, Pencil, Share, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button/button.tsx'
 import { IPost } from '@/services/posts/posts.interface.ts'
 import { useState } from 'react'
@@ -11,7 +11,6 @@ import { useEditingPostUrl } from '@/hooks/use-editing-post-url.ts'
 
 export const PostActions = ({
   post,
-  commentsAction,
   containerClass,
   fetchPosts,
 }: {
@@ -96,13 +95,13 @@ export const PostActions = ({
         <p>{likesCount}</p>
       </Button>
 
-      <Button
-        className={'hover:animate-bounce-once'}
-        size={'icon'}
-        onClick={commentsAction}
-      >
-        <MessageCircle size={'1rem'} className="stroke-text-primary" />
-      </Button>
+      {/*<Button*/}
+      {/*  className={'hover:animate-bounce-once'}*/}
+      {/*  size={'icon'}*/}
+      {/*  onClick={commentsAction}*/}
+      {/*>*/}
+      {/*  <MessageCircle size={'1rem'} className="stroke-text-primary" />*/}
+      {/*</Button>*/}
 
       <Button
         className={'hover:animate-bounce-once'}
