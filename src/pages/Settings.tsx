@@ -25,6 +25,7 @@ import { useNavigate } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
 import { removeCurrentUser } from '@/redux/user/user-slice.ts'
 import { useTheme } from '@/hooks/use-theme.ts'
+import { Label } from '@/components/ui/label.tsx'
 
 export const Settings = () => {
   const { t, i18n } = useTranslation()
@@ -67,25 +68,35 @@ export const Settings = () => {
       </h1>
 
       <div className={'flex flex-col gap-4 justify-center'}>
-        <Select value={i18n.language} onValueChange={handleLanguageChange}>
-          <SelectTrigger>
-            <SelectValue placeholder={t('pages.settings.language')} />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={'en'}>{t('pages.settings.english')}</SelectItem>
-            <SelectItem value={'cs'}>{t('pages.settings.czech')}</SelectItem>
-          </SelectContent>
-        </Select>
+        <div className={'w-full'}>
+          <Label>{t('pages.settings.language')}</Label>
+          <Select value={i18n.language} onValueChange={handleLanguageChange}>
+            <SelectTrigger className={'w-full'}>
+              <SelectValue placeholder={t('pages.settings.language')} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={'en'}>
+                {t('pages.settings.english')}
+              </SelectItem>
+              <SelectItem value={'cs'}>{t('pages.settings.czech')}</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
 
-        <Select value={theme} onValueChange={setTheme}>
-          <SelectTrigger>
-            <SelectValue placeholder={t('pages.settings.theme')} />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={'light'}>{t('pages.settings.light')}</SelectItem>
-            <SelectItem value={'dark'}>{t('pages.settings.dark')}</SelectItem>
-          </SelectContent>
-        </Select>
+        <div className={'w-full'}>
+          <Label>{t('pages.settings.theme')}</Label>
+          <Select value={theme} onValueChange={setTheme}>
+            <SelectTrigger className={'w-full'}>
+              <SelectValue placeholder={t('pages.settings.theme')} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={'light'}>
+                {t('pages.settings.light')}
+              </SelectItem>
+              <SelectItem value={'dark'}>{t('pages.settings.dark')}</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
 
         <AlertDialog>
           <AlertDialogTrigger asChild>
