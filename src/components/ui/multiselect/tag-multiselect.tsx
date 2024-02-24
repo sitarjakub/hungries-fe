@@ -67,9 +67,10 @@ export const TagMultiselect = ({
   }
 
   useEffect(() => {
-    fetchTags()
+    setTags(defaultValue ?? [])
+    fetchTags(undefined, defaultValue)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [defaultValue])
 
   return (
     <MultiSelect

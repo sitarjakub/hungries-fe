@@ -15,7 +15,6 @@ import { useOpenedPostUrl } from '@/hooks/use-opened-post-url.ts'
 import { IngredientMultiselect } from '@/components/ui/multiselect/ingredient-multiselect.tsx'
 import { TagMultiselect } from '@/components/ui/multiselect/tag-multiselect.tsx'
 import { MultiSelectItem } from '@/components/ui/multiselect/multiselect.interface.ts'
-import { ITag } from '@/services/tags/tags.interface.ts'
 
 interface IFormData extends Omit<IPostData, 'ingredients' | 'tags'> {}
 
@@ -26,7 +25,6 @@ export const PostEdit = ({ fetchPosts }: { fetchPosts: () => void }) => {
   const { editingPostId, removeEditingPostURL } = useEditingPostUrl()
   const { setOpenedPostURL } = useOpenedPostUrl()
   const [post, setPost] = useState<IPost>()
-  const [postTags, setPostTags] = useState<ITag[]>([])
 
   const [multiselectIngredients, setMultiselectIngredients] = useState<
     MultiSelectItem[]
@@ -88,11 +86,27 @@ export const PostEdit = ({ fetchPosts }: { fetchPosts: () => void }) => {
     PostService.getSinglePost(editingPostId)
       .then((res) => {
         setPost(res)
+        setMultiselectIngredients(
+          res.ingredients.map((i) => ({
+            value: i,
+            label: i.charAt(0).toUpperCase() + i.slice(1),
+            selected: true,
+          }))
+        )
         setValue('name', res.name)
         setValue('description', res.description)
 
         PostService.getPostsTags(res._id)
-          .then(setPostTags)
+          .then((tagRes) => {
+            setMultiselectTags(
+              tagRes.map((i) => ({
+                value: i._id,
+                label: i.name,
+                color: i.color,
+                selected: true,
+              }))
+            )
+          })
           .catch((err) => {
             toast({
               title: t('components.taskEdit.errors.tagsNotFound'),
@@ -159,23 +173,14 @@ export const PostEdit = ({ fetchPosts }: { fetchPosts: () => void }) => {
             />
 
             <IngredientMultiselect
-              defaultValue={post.ingredients.map((i) => ({
-                value: i,
-                label: i.charAt(0).toUpperCase() + i.slice(1),
-                selected: true,
-              }))}
+              defaultValue={multiselectIngredients}
               onChange={setMultiselectIngredients}
               canAdd={true}
               label={t('components.postEdit.ingredients')}
             />
 
             <TagMultiselect
-              defaultValue={postTags.map((i) => ({
-                value: i._id,
-                label: i.name,
-                color: i.color,
-                selected: true,
-              }))}
+              defaultValue={multiselectTags}
               onChange={setMultiselectTags}
               canAdd={true}
               label={t('components.postEdit.tags')}
