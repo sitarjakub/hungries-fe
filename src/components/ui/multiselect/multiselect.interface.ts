@@ -17,4 +17,5 @@ export interface SpecificMultiSelectProps {
   label?: string
   onChange?: (newIngredients: MultiSelectItem[]) => void
   canAdd?: boolean
+  defaultValue?: MultiSelectItem[]
 }

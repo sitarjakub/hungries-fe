@@ -11,10 +11,11 @@ import { TagsService } from '@/services/tags/tags.service.ts'
 export const TagMultiselect = ({
   canAdd,
   onChange,
+  defaultValue,
   ...props
 }: SpecificMultiSelectProps) => {
   const { t } = useTranslation()
-  const [tags, setTags] = useState<MultiSelectItem[]>([])
+  const [tags, setTags] = useState<MultiSelectItem[]>(defaultValue ?? [])
 
   const createNewTag = (newTag: string) => {
     TagsService.createTag({

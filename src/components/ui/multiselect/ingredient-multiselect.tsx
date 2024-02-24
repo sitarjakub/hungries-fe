@@ -11,10 +11,13 @@ import {
 export const IngredientMultiselect = ({
   canAdd,
   onChange,
+  defaultValue,
   ...props
 }: SpecificMultiSelectProps) => {
   const { t } = useTranslation()
-  const [ingredients, setIngredients] = useState<MultiSelectItem[]>([])
+  const [ingredients, setIngredients] = useState<MultiSelectItem[]>(
+    defaultValue ?? []
+  )
 
   const createNewIngredient = (newIngredient: string) => {
     if (ingredients.some((i) => i.value === newIngredient.toLowerCase())) {
